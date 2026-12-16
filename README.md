@@ -6,7 +6,7 @@
 
 ![Mac capture and SSH transport feed separate speech and vision encoders, then one ordered decoder on GB10.](assets/architecture.svg)
 
-[Italiano](docs/italiano.md) · [Install](docs/setup.md) · [Native code](native/) · [Evaluation](docs/design.md) · [Measurements](results/README.md)
+[Italiano](docs/italiano.md) · [Install](docs/setup.md) · [Native code](native/) · [Design](docs/design.md) · [Fidelity suite](docs/fidelity.md) · [Measurements](results/README.md)
 
 ## What we built
 
@@ -17,6 +17,8 @@
 The client, transport and replay tools can carry over to another model. The [encoder graphs, token conventions and decoder](docs/design.md#what-carries-over-to-another-model) need a model-specific adapter.
 
 ## What the tests establish
+
+Run `python3 -m native.diagnostics.suite` to [rescore saved experiments](docs/fidelity.md) offline and see which comparisons are still missing.
 
 | Evidence | Result |
 |---|---|

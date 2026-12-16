@@ -40,6 +40,17 @@ def compare(reference, replay):
                 gap_shift=round(mean(gap(b)-gap(a) for a, b in pairs), 3))
 
 
+def substitution(reference, baseline, variant):
+    """Count changes in either direction when replacing one input to C++."""
+    if len(reference) != len(baseline) or len(reference) != len(variant):
+        raise ValueError("Incomplete substitution")
+    changed = [(a["top"], b["top"], c["top"]) for a, b, c in zip(reference, baseline, variant)
+               if b["top"] != c["top"]]
+    return dict(switched=len(changed), lost=sum(a == b for a, b, c in changed),
+                restored=sum(a == c for a, b, c in changed),
+                different_mismatch=sum(a != b and a != c for a, b, c in changed))
+
+
 def generated(rows):
     return dict(**choices(rows), text_blocks=sum(bool(r["text"].strip()) for r in rows),
                 speak_without_text=sum(r["top"] == SPEAK and not r["text"].strip() for r in rows))
@@ -62,6 +73,8 @@ def study(directory, period):
                 raise ValueError(f"Incomplete or unordered replay for {prefix}")
         info = dict(first_raw_difference=next((a["step"] for a, b in zip(ref, groups[3])
                                                if a["top"] != b["top"]), None))
+        info["first_decoder_difference"] = next((a["step"] for a, b in zip(ref, groups[0])
+                                                 if a["top"] != b["top"]), None)
         if current:
             info["first_text_difference"] = next((a["step"] for a, b in zip(ref, current)
                                                   if a["text"] != b["text"]), None)
@@ -76,6 +89,11 @@ def study(directory, period):
     report = dict(steps=len(reference), reference=generated(reference),
                   paired={key: compare(reference, rows) for key, rows in zip(ARMS, arms)},
                   scenes=scenes)
+    report["substitutions"] = {
+        label: substitution(reference, arms[base], arms[variant])
+        for label, base, variant in (("vision", 0, 1), ("audio", 0, 2),
+                                     ("audio_cadence", 0, 4), ("audio_at_100ms", 4, 2))
+    }
     report["audio_100ms"] = dict(
         upstream_cadence_changes=sum(a["top"] != b["top"] for a, b in zip(arms[0], arms[4])),
         mean_relative_l2_vs_long=round(mean(r["audio_l2"] for r in arms[4]), 5),

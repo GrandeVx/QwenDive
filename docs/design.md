@@ -29,12 +29,6 @@ The [kernel experiment](../results/native.md#whole-model-with-serial-input) illu
 
 [OpenAI's Skydive report](https://openai.com/index/meet-skydive/) motivated the same-model comparison. We have no access to the private scheduler or a head-to-head measurement against GPT‑6.1 Terra. [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) uses partial transcripts. [Open Skydive's voice controller](https://github.com/Valen-Team/open-skydive/blob/main/desktop/voice-flow.mjs) also uses language-specific patterns for early execution. Our Venus worker takes audio directly. The host checks command syntax and freshness, leaving language interpretation to Venus. This choice also exposes the model's mistakes.
 
-## The next test
+## Evaluation
 
-Freeze the checkpoint, prompts, schedule and scoring rules before collecting new examples. Reserve unfamiliar apps, speakers and layouts for evaluation. Keep related screenshots in the same split. A screen used to choose a configuration belongs to development from then on.
-
-- Ask the model to read a label, point to it, activate it in a disposable copy and verify the resulting state. Record the first failed step. Include missing targets, corrections and unrelated conversation.
-- Score the intended state change and absence of extra changes using an independent check. Keep silence, incorrect actions, rejected proposals and timeouts in the denominator. Report human intervention separately.
-- Measure time from the end of speech or appearance of a target to the first **correct** effect. Report completion rate alongside latency. Repeat with the same model and different scheduling policies.
-
-This evaluation is still outstanding. The existing replays are development tests.
+The [fidelity suite](fidelity.md) separates decoder drift, encoder substitutions, conversational memory and verified actions. It lists the checks available offline and the proposed held-out trials.
