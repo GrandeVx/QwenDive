@@ -42,7 +42,7 @@ final class Desktop: NSObject, NSWindowDelegate {
     let display = NSPopUpButton()
     let toggle = NSButton()
     let profile = NSPopUpButton()
-    let modes = [("Live HD · puntatore", "live"), ("Conversazione", "default"), ("Duplex 500 ms · beta", "duplex"),
+    let modes = ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [("Live HD · GB10 nativo", "live")] : [("Live HD · puntatore", "live"), ("Conversazione", "default"), ("Duplex 500 ms · beta", "duplex"),
                  ("Flussi separati · beta", "split"), ("Audio progressivo · lab", "progressive"),
                  ("Memoria visiva · lab", "flow"), ("Note vocali · beta", "notes"),
                  ("Flusso integrale", "raw"), ("Video anticipato · BF16", "stage"),

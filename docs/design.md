@@ -63,7 +63,7 @@ Memory is bounded. An embedding cache accelerates repeated pixels. The language 
 
 Our [first native backend experiment](../native/README.md) isolates the dominant projection work. The native entry point takes borrowed device pointers and the active CUDA stream. The existing model adapter owns tensor lifetimes and handles other shapes. This keeps both backends available on the same weights and lets the test replace all 36 feed-forward blocks between sessions. [Measurements](../results/native.md) show that the fastest single-token implementation and the fastest full replay can differ.
 
-The Swift client handles windowing and screen capture. Python owns session control, queues, transport and model integration. PyTorch, CUDA and FlashAttention perform the heavy tensor operations. The older HyperFlare patches target the separate Qwen runtime.
+The Swift client handles windowing and screen capture. Python owns the Mac controller and the reference backend. The optional [native runtime](../native/README.md) runs a separate C++ executable for each SSH connection. The C++ process owns all inference queues, PCM and PNG preprocessing, the two GPU encoders, token choice, causal history and cancellation. Frozen TorchScript graphs provide the encoder operations. LibTorch supplies ATen tensor operations and FlashAttention. The custom CUDA kernels handle the single-vector MLP. [Full-session tests](../results/runtime.md) check the packet boundary and model output separately. The older HyperFlare patches target the separate Qwen runtime.
 
 | Observation | Engineering decision | Next controlled test |
 |---|---|---|

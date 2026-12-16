@@ -47,6 +47,12 @@ On macOS, double-click [demo.command](demo.command) for the launcher. Each optio
 | `./demo.command studio` | Runs Venus in the fictional Harbor Journal workspace | That page's pixels and microphone audio |
 | `./demo.command desktop` | Shows captions, local notes and a virtual pointer over one display | The selected display and microphone audio |
 
+### Native GB10 runtime
+
+The [native inference path](native/README.md) runs speech, vision, scheduling, memory and generation in C++ and CUDA on the Spark. The Mac app uses the same Swift controls and Python transport. Python converts the checkpoint once. The native worker starts directly over SSH and releases its GPU memory when the session ends.
+
+After provisioning below, run `bash native/install.sh` once on the Mac. Choose **6** or **7** in the launcher, or run `./demo.command native-studio` or `./demo.command native-desktop`. The two original modes keep the reference backend. Read the [end-to-end measurements and failed tasks](results/runtime.md) before relying on model output.
+
 ### With a Mac and a Spark
 
 Tested with macOS, Swift, Python 3.9 and an NVIDIA GB10 machine running the NVIDIA PyTorch 26.07 container. Use macOS 14 or newer with Xcode Command Line Tools. The remote Linux account needs Python 3.9+, curl, Docker with GPU access and permission to pull the NVIDIA image. Allow **20.1 GB for the checkpoint alone**, plus space for the container, wheels and runtime. See [installation and trust boundaries](docs/setup.md) before first use.
@@ -109,7 +115,7 @@ The long-term deliverable is the runtime and a set of repeatable tests for the n
 | [demo.command](demo.command) · [setup.sh](setup.sh) | One launcher and provisioning for the two machines |
 | [desktop.py](desktop.py) · [studio.py](studio.py) · [mac/](mac/) | Capture, session control, Swift UI and the isolated action surface |
 | [realtime/](realtime/) | Private SSH transport, service, scheduler, Venus adapter and GPU experiments |
-| [native/](native/) | Experimental CUDA C++ decoder kernels and isolated GB10 replays |
+| [native/](native/) | C++/CUDA GB10 runtime, offline weight conversion and isolated operator replays |
 | [fixtures/](fixtures/) · [tests/](tests/) | Fictional applications, [Spark Flow screenshots and license](fixtures/spark-flow/) and regression tests |
 | [lab/](lab/) · [omni/](omni/) · [patches/](patches/) | Replay tools, shared model loader, MiniCPM-o and experimental HyperFlare patches |
 | [results/](results/README.md) · [EXPERIMENTS.md](EXPERIMENTS.md) | Measurements, failures, selected traces and earlier Qwen launch instructions |

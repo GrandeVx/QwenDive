@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import select
+import struct
 import subprocess
 import time
 from collections import deque
@@ -69,13 +70,19 @@ class Link:
         self.progressive = profile in PROGRESSIVE
         self.split = profile in SPLIT
 
+    def media(self, op, number, payload):
+        if op == "video":
+            self.send(op, frame=number, image=base64.b64encode(payload).decode())
+        else:
+            self.send(op, frame=self.frame, index=number, audio=base64.b64encode(payload).decode())
+
     def video(self, image):
         if not self.split or not image:
             raise ValueError("Flusso video non disponibile")
         digest = hashlib.sha256(image).digest()
         if digest != self.previous:
             self.frame += 1
-            self.send("video", frame=self.frame, image=base64.b64encode(image).decode())
+            self.media("video", self.frame, image)
             self.previous = digest
         return self.frame
 
@@ -85,7 +92,7 @@ class Link:
         if len(self.pending) >= 25:
             raise RuntimeError("Coda inferenza piena")
         self.index += 1
-        self.send("sample", frame=self.frame, index=self.index, audio=base64.b64encode(pcm).decode())
+        self.media("sample", self.index, pcm)
         if self.index % 5:
             return False
         self.seq += 1
@@ -153,17 +160,32 @@ class Link:
         return reply
 
 
+class NativeLink(Link):
+    """Binary media to the private GB10 process. Responses share the v1 schema."""
+    def send(self, op, **data):
+        if op != "start" or data["profile"] not in ("live", "studio"):
+            raise ValueError("Il motore nativo supporta Live HD e Studio")
+        self.media("start", int(data["profile"] == "studio"), b"")
+
+    def media(self, op, number, payload):
+        code = {"start": 1, "video": 2, "sample": 3}[op]
+        self.process.stdin.write(struct.pack("<III", code, number, len(payload)) + payload)
+        self.process.stdin.flush()
+
+
 @contextmanager
 def connect(on_open=None):
     host = os.environ.get("OMNI_HOST", "qwendive-spark")
+    native = os.environ.get("QWENDIVE_NATIVE") == "1"
+    command = "bash qwendive-native/run.sh" if native else "python3 -u qwendive-realtime/connect.py"
     with subprocess.Popen(["ssh", "-T", "-oBatchMode=yes", "-oConnectTimeout=8",
                            "-oServerAliveInterval=10", "-oServerAliveCountMax=2",
-                           "--", host, "python3 -u qwendive-realtime/connect.py"],
+                           "--", host, command],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
         try:
             if on_open:
                 on_open(process)
-            yield Link(process)
+            yield (NativeLink if native else Link)(process)
         finally:
             try:
                 process.stdin.close()

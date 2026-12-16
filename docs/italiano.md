@@ -14,6 +14,12 @@ Il Mac continua a catturare audio e schermo durante la generazione. L'audio arri
 
 Finché rileva voce, o se manca una richiesta vocale in sospeso, il software impone l'ascolto. Una novità sullo schermo da sola non può provocare una risposta. Anche una frase rivolta a un'altra persona può interrompere la generazione. Vogliamo misurare come conservare gli eventi brevi e lasciare al modello maggiore autonomia nel decidere quando intervenire. I [risultati sul movimento](../results/flow.md) distinguono i tempi interni dall'attesa percepita.
 
+## Motore C++ e CUDA su GB10
+
+Il [percorso nativo](../native/README.md) esegue sulla Spark sia gli encoder sia la generazione, con memoria e gestione delle interruzioni nello stesso processo C++. Il Mac usa ancora Swift e Python. La conversione iniziale dei pesi richiede Python sulla Spark. La sessione successiva parte via SSH senza interprete sul server.
+
+Dopo la configurazione iniziale esegui una sola volta `bash native/install.sh`. Apri [Studio nativo](../mac/native-studio.command) per provare le azioni sulla pagina fittizia o [Desktop nativo](../mac/native-live.command) per osservare uno schermo e mostrare il puntatore. Il microfono parte solo dopo il tuo consenso nell’interfaccia. Il modello lavora meglio in inglese. Le [misure e gli errori osservati](../results/runtime.md) distinguono la continuità del flusso dalla qualità delle azioni.
+
 ## Primo componente nativo su GB10
 
 Nel [confronto CUDA](../results/native.md) abbiamo sostituito il calcolo di un blocco della rete durante la generazione di un token alla volta. Con pesi FP8 il tempo del singolo blocco è sceso del 62%, mentre il tempo totale delle 75 richieste è sceso dell'8%. La versione FP8 di PyTorch è risultata più veloce sul totale. Il codice nativo è sperimentale e rimane separato dal servizio usato nella demo.

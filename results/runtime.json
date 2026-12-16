@@ -1,0 +1,203 @@
+{
+  "motion": {
+    "updates": 160,
+    "boundaries": 32,
+    "aligned": 32,
+    "audio_ms": {
+      "p50": 9.98519,
+      "p95": 53.3536,
+      "p100": 68.3966
+    },
+    "max_context": 2986,
+    "evictions": [],
+    "text": [
+      {
+        "seq": 90,
+        "text": "Lily Adams"
+      },
+      {
+        "seq": 145,
+        "text": "Nora Scott"
+      }
+    ],
+    "ends": [
+      100,
+      150
+    ],
+    "stalls": [],
+    "turns": {
+      "quiet": {
+        "text": "",
+        "ends": 0,
+        "match": true,
+        "first_text_ms": null
+      },
+      "first": {
+        "text": "Lily Adams",
+        "ends": 1,
+        "match": true,
+        "first_text_ms": 2706.07
+      },
+      "followup": {
+        "text": "Nora Scott",
+        "ends": 1,
+        "match": true,
+        "first_text_ms": 2346.59
+      }
+    },
+    "startup_s": 5.01,
+    "packet_ack_delay_ms": {
+      "p50": 126.76,
+      "p95": 609.29,
+      "p100": 908.93
+    }
+  },
+  "long": {
+    "updates": 750,
+    "boundaries": 150,
+    "aligned": 150,
+    "audio_ms": {
+      "p50": 8.58879,
+      "p95": 48.5693,
+      "p100": 75.5648
+    },
+    "max_context": 8046,
+    "evictions": [
+      [
+        425,
+        1522
+      ],
+      [
+        495,
+        1609
+      ],
+      [
+        570,
+        1644
+      ],
+      [
+        660,
+        1616
+      ],
+      [
+        750,
+        1608
+      ]
+    ],
+    "text": [
+      {
+        "seq": 90,
+        "text": "Lily Adams"
+      },
+      {
+        "seq": 145,
+        "text": "Nora Scott"
+      },
+      {
+        "seq": 200,
+        "text": "Paul Brown"
+      },
+      {
+        "seq": 280,
+        "text": "David Day"
+      },
+      {
+        "seq": 285,
+        "text": "Read the last customer's"
+      },
+      {
+        "seq": 290,
+        "text": " name from the list."
+      },
+      {
+        "seq": 360,
+        "text": "Alex Lake, John"
+      },
+      {
+        "seq": 370,
+        "text": " West, Amy Bell"
+      },
+      {
+        "seq": 450,
+        "text": "Simon Page"
+      },
+      {
+        "seq": 525,
+        "text": "Simon Page"
+      },
+      {
+        "seq": 585,
+        "text": "Alex Lake"
+      },
+      {
+        "seq": 650,
+        "text": "Lily Adams"
+      },
+      {
+        "seq": 720,
+        "text": "Lily Adams"
+      }
+    ],
+    "ends": [
+      100,
+      150,
+      210,
+      300,
+      375,
+      465,
+      535
+    ],
+    "stalls": [
+      680,
+      750
+    ],
+    "startup_s": 5.0,
+    "packet_ack_delay_ms": {
+      "p50": 107.29,
+      "p95": 526.39,
+      "p100": 766.28
+    }
+  },
+  "studio": [
+    {
+      "question": "How many subscribers are there? Just say the number.",
+      "caption": null,
+      "action": null,
+      "execution": null,
+      "ends": 0,
+      "phase": "idle"
+    },
+    {
+      "question": "Please point to the New task field.",
+      "caption": null,
+      "action": "POINT|170|0",
+      "execution": "Point indicated",
+      "ends": 1,
+      "phase": "idle"
+    },
+    {
+      "question": "Write Call Alex in the New task field.",
+      "caption": null,
+      "action": "WRITE|100|250|Call Alex",
+      "execution": "No matching control at this position",
+      "ends": 1,
+      "phase": "idle"
+    },
+    {
+      "question": "Click the first task on the checklist.",
+      "caption": null,
+      "action": null,
+      "execution": null,
+      "ends": 1,
+      "phase": "idle"
+    },
+    {
+      "question": "Pin a note saying Call Maya.",
+      "caption": null,
+      "action": "NOTE|Call my aunt.Pin a note saying 'Call my aunt.'",
+      "execution": "Note pinned",
+      "ends": 1,
+      "phase": "idle"
+    }
+  ]
+}

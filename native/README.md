@@ -1,10 +1,51 @@
-# First native target on NVIDIA GB10
+# Native realtime inference on GB10
 
-[Experiment and results](../results/native.md) · [Inference architecture](../docs/design.md) · [Python reference](../realtime/venus_stream.py)
+[Live measurements](../results/runtime.md) · [Inference architecture](../docs/design.md) · [Python reference](../realtime/venus_stream.py)
 
-This directory is an opt-in CUDA C++ experiment. The live worker never imports it. The Mac needs no compiler for this path. The probe builds a temporary shared library on the Spark using the existing NVIDIA PyTorch image. No service is replaced. Only synthetic speech and fictional screen images enter the probe.
+This is the optional inference process for **Native Desktop** and **Native Studio**. It runs the Venus speech encoder, visual encoder and language decoder in a single C++ process with CUDA. The Mac retains its Swift interface and Python media controller. The Spark needs Python during conversion. It starts the compiled executable directly for each native session.
 
-## Run
+## Install on a provisioned Spark
+
+Follow the [setup guide](../docs/setup.md) first. Use the same NVIDIA image, checkpoint and trusted SSH destination. Allow around 20 GiB additional free storage plus headroom. The installer targets SM 12.1, the PyTorch 26.07 container and the exact Venus geometry checked in [export.py](export.py). The encoder graphs and LibTorch operators are version-specific. Re-export and retest after changes to the checkpoint or image.
+
+```sh
+bash native/install.sh
+./demo.command native-studio
+./demo.command native-desktop
+```
+
+Launch one mode at a time. Native Studio waits for a button before enabling the microphone. Native Desktop shares one display only after confirmation. The original `studio` and `desktop` commands still select the reference service. Closing the SSH connection stops the native process. There is no listener or automatic fallback.
+
+The [installer](install.sh) refuses to overwrite an existing installation. It compiles in a private staging directory, converts weights offline, checks startup and moves the result to `~/qwendive-native`. Keep the converted files private. Treat the checkpoint, conversion code and generated TorchScript modules as trusted executable inputs. The [launcher](run.sh) uses an exclusive lock, a read-only mount and a container without IP networking. A second native session receives a busy response. The reference service uses a separate lock, so avoid running both on a busy GPU.
+
+## Runtime boundary
+
+1. [NativeLink](../realtime/link.py) sends binary media over SSH. Three unsigned little-endian 32-bit words encode operation, index and byte count. Operation 1 starts or resets a session (0 for Live, 1 for Studio). Operation 2 carries a changed RGB-compatible PNG up to 1280 pixels on either edge. Operation 3 carries exactly 320 mono PCM16 samples. Video and audio indices start at one. Replies use the existing newline-delimited JSON protocol.
+2. [The executable](main.cpp) warms the encoders before the client starts capture. [The scheduler](session.h) runs separate speech, vision and history threads on distinct CUDA streams. Every 100 ms it acknowledges five ordered packets. Up to 25 audio updates may be outstanding. Backpressure fails visibly. A pending preview may be replaced. The image at each 500 ms decision boundary is pinned, even when the writer falls behind.
+3. [The encoders](media.h) use frozen tensor graphs with LibTorch. A rolling STFT revisits only the audio overlap except at the 30 s window slide. The speech cache advances by five Whisper positions per update and resets before its 1,500-position capacity. Vision resizes to a fixed 602 × 336 grid, with a 64-token overview and up to four additional 64-token tiles after speech. This can distort tall displays. Four encoded images can be reused by exact byte comparison.
+4. [The decoder](language.h) implements 36 Qwen3 layers, rotary positions, grouped FlashAttention and a fixed KV cache. Multi-token MLP projections use FP8 scaled matrix multiplication. Single-vector calls use the two [CUDA kernels](venus_mlp.cu) with per-row FP8 weights. The two weight layouts coexist. Compression removes whole units and shifts retained RoPE keys while preserving the system prefix. A new picture can replace the provisional portion of the current unit.
+5. The model receives audio directly. A speech-energy gate controls listening and revokes unpublished generation on a new onset. Only a model-initiated POINT prefix constrains coordinates. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Clicks and writes are confined to the fictional Studio page.
+
+The model answers with captions and optional commands. Speech output is disabled. The token table decodes individual tokens, so split multibyte characters can render incorrectly. The 500 ms decision cadence, loss of short visual events, acoustic interruptions and grounding errors remain research limitations.
+
+## Replays
+
+Use a fresh output filename and the synthetic fixture directory produced by the isolated probe below. The Studio runs use macOS speech synthesis and their own WebKit window. No microphone or display capture is used.
+
+```sh
+source realtime/host.sh
+.venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-motion.jsonl
+.venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-long.jsonl --source-images --seconds 75
+.venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-interrupt.jsonl --interrupt
+QWENDIVE_NATIVE=1 .venv/bin/python -m lab.studio_check
+.venv/bin/python -m lab.native_studio
+```
+
+The interruption probe injects sustained PCM energy at 9.18 s. It expects to overlap the first decode. A timing miss returns failure. The two-request Studio test also returns failure when the model gives an incorrect answer or fails to save the requested note.
+
+## Original isolated operator probe
+
+The [first experiment](../results/native.md) keeps the Python engine and substitutes only the MLP. It remains available for attribution and regression checks.
 
 After [provisioning Venus](../docs/setup.md), use an idle GB10 with room for an additional model copy. Choose an unused directory. The command performs a native build, runs serial and paced replays and retrieves the measurement files. The remote container has no IP network and mounts the checkpoint read-only.
 

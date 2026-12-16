@@ -1,15 +1,17 @@
 """Feed the actual Live HD server scheduler, paced by a synthetic media clock."""
+import argparse
 import base64
 import json
 import threading
 import time
-from contextlib import nullcontext
+from contextlib import ExitStack
 from pathlib import Path
 
 import torch
 
 from adapter import install, library
 from pipeline import Lane
+from low_precision import precision
 from venus import Venus
 
 
@@ -28,8 +30,12 @@ def run(engine, lib, samples, images, mode):
         errors.append(exc)
         done.set()
 
-    module = install(engine.model.llm, lib, mode == "cuda_w8") if mode.startswith("cuda_") else nullcontext([])
-    with module as layers:
+    with ExitStack() as stack:
+        layers = []
+        if mode.startswith("cuda_"):
+            layers = stack.enter_context(install(engine.model.llm, lib, mode != "cuda_bf16"))
+        if mode in ("cuda_hybrid", "torch_mlp8"):
+            stack.enter_context(precision(engine.model.llm, "mlp8", native=bool(layers)))
         engine.reset("live")
         lane = Lane(engine.stream(), emit, abort, progressive=True, preempt=True, visual=True)
         try:
@@ -62,6 +68,9 @@ def run(engine, lib, samples, images, mode):
 
 @torch.inference_mode()
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hybrid", action="store_true")
+    args = parser.parse_args()
     packets = [json.loads(line) for line in Path("media.jsonl").read_text().splitlines()][:16]
     pcm = b"".join(base64.b64decode(r["audio"]) for r in packets)
     samples = [base64.b64encode(pcm[i:i+640]).decode() for i in range(0, len(pcm), 640)]
@@ -70,7 +79,10 @@ def main():
         raise ValueError("Expected 16 s of PCM and 80 distinct images")
     lib = library("/out/venus_mlp.so")
     engine = Venus()
-    for label in ("torch_bf16", "cuda_bf16", "cuda_w8", "torch_bf16_repeat"):
+    modes = ("torch_bf16", "cuda_bf16", "cuda_w8", "torch_bf16_repeat")
+    if args.hybrid:
+        modes = ("torch_mlp8", "cuda_hybrid", "cuda_hybrid_repeat", "torch_mlp8_repeat")
+    for label in modes:
         item = run(engine, lib, samples, images, label.removesuffix("_repeat"))
         Path(f"/out/live-{label}.json").write_text(json.dumps(item))
         print(label, item["native_calls"], [(r["seq"],r["text"]) for r in item["rows"] if r["text"]], flush=True)

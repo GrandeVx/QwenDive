@@ -46,7 +46,7 @@ class Projection(torch.nn.Module):
 
 
 @contextmanager
-def precision(llm, mode):
+def precision(llm, mode, *, native=False):
     """Only call between sessions. Retain the exact source modules for A/B replays."""
     if mode not in ("bf16", "fp8", "fp4", "mlp8", "mixed"):
         raise ValueError(mode)
@@ -58,7 +58,7 @@ def precision(llm, mode):
                 if mode in ("fp8", "fp4", "mixed"):
                     targets.append((block.self_attn, ("q_proj", "k_proj", "v_proj", "o_proj")))
                 if mode != "bf16":
-                    targets.append((block.mlp, ("gate_proj", "up_proj", "down_proj")))
+                    targets.append((block.mlp.base if native else block.mlp, ("gate_proj", "up_proj", "down_proj")))
                 for owner, names in targets:
                     for name in names:
                         layer = getattr(owner, name)
