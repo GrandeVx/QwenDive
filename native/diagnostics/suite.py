@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from lab.density_report import summarize
-from native.diagnostics import n1
+from native.diagnostics import n1, n2
 from native.diagnostics.report import study
 
 RESULTS = Path("results")
@@ -66,7 +66,7 @@ def dialogue(data):
                 before=data["before_first_drop"], after=data["from_first_drop"])
 
 
-def evaluate(logits, conversation, density, fixed=None):
+def evaluate(logits, conversation, density, fixed=None, tokens=None):
     numerical, perception = {}, {}
     for period in (500, 1000):
         result = study(logits, period)
@@ -95,7 +95,17 @@ def evaluate(logits, conversation, density, fixed=None):
         sources["n1"] = str(fixed)
     else:
         missing.insert(0, "fixed_history_across_eviction")
-    return dict(suite="venus-development-v1", sources=sources, fixed_history=long_run,
+    token_run = None
+    if tokens is None:
+        missing.insert(0, "complete_generation")
+    elif fixed is None:
+        raise ValueError("N2 requires the corresponding N1 trace")
+    else:
+        token_run = n2.summary(json.loads(tokens.read_text()), trace)
+        for label in n2.MODES:
+            token_run[label].pop("windows")
+        sources["n2"] = str(tokens)
+    return dict(suite="venus-development-v1", sources=sources, fixed_history=long_run, tokens=token_run,
                 numerical_ms=numerical, substitutions_ms=perception,
                 visible_dialogue=dialogue(comparison),
                 density_follow_up=points, unmeasured=missing)
@@ -107,7 +117,10 @@ if __name__ == "__main__":
     parser.add_argument("--dialogue", type=Path, default=RESULTS/"fidelity.json")
     parser.add_argument("--density", type=Path, default=RESULTS/"density.json")
     parser.add_argument("--n1", type=Path, help="Fixed history from the same dialogue input")
+    parser.add_argument("--n2", type=Path, help="Full-token replay paired with N1")
     args = parser.parse_args()
     if args.n1 is None and args.dialogue == RESULTS/"fidelity.json":
         args.n1 = RESULTS/"n1.json"
-    print(json.dumps(evaluate(args.logits, args.dialogue, args.density, args.n1), indent=2, allow_nan=False))
+        if args.n2 is None:
+            args.n2 = RESULTS/"n2.json"
+    print(json.dumps(evaluate(args.logits, args.dialogue, args.density, args.n1, args.n2), indent=2, allow_nan=False))

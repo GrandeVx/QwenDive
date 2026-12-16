@@ -32,7 +32,32 @@ def main():
         raise ValueError("Mismatched system tokens")
     with ExitStack() as stack:
         log = stack.enter_context(open("/out/reference.jsonl", "w"))
-        record = "--n1" in sys.argv
+        per_token = "--n2" in sys.argv
+        record = per_token or "--n1" in sys.argv
+        if per_token:
+            choices = stack.enter_context(open("/out/choices.jsonl", "w"))
+            raw = stack.enter_context(open("/out/choices.f32", "wb"))
+            decode = d.decoder.decode
+            policy = dict(banned=sorted(d.decoder.forbidden_token_ids or []),
+                          special=sorted(d.decoder.special_token_ids),
+                          chunk=d.chunk_eos_token_id, listen=d.listen_token_id,
+                          bos=d.tts_bos_token_id)
+            Path("/out/policy.json").write_text(json.dumps(policy))
+
+            def record_choice(logits, **kwargs):
+                if (kwargs["mode"] != "greedy" or kwargs["listen_top_k"] is not None
+                        or kwargs["listen_prob_scale"] != 1 or kwargs["text_repetition_penalty"] != 1.05
+                        or kwargs["text_repetition_window_size"] != 512):
+                    raise ValueError("Unexpected decoding policy")
+                logits.flatten().float().cpu().numpy().tofile(raw)
+                recent = sorted(set(d.decoder.generated_tokens[-512:]))
+                result = decode(logits=logits, **kwargs)
+                print(json.dumps(dict(step=i, index=len(d.total_ids)-offset, recent=recent,
+                                      open_turn=not d.current_turn_ended, selected=int(result.item()))),
+                      file=choices, flush=True)
+                return result
+
+            d.decoder.decode = record_choice
         if record:
             tape = stack.enter_context(open("/out/history.bin", "wb"))
             scores = stack.enter_context(open("/out/reference.f32", "wb"))

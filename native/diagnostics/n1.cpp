@@ -1,5 +1,5 @@
 // Feed the BF16 recording, including all generated IDs, through the installed decoder weights.
-#include "../language.h"
+#include "n2.h"
 #include <ATen/Parallel.h>
 #include <iostream>
 
@@ -28,7 +28,7 @@ Tensor checked_tokens(std::ifstream& tape, const Language& model, const Ids& ids
     return x;
 }
 
-int main() try {
+int main(int argc, char** argv) try {
     at::InferenceMode guard;
     at::set_num_threads(4);
     std::ifstream tape("/out/history.bin",std::ios::binary);
@@ -37,7 +37,11 @@ int main() try {
     model.load();
     int prefix = integer(tape);
     TORCH_CHECK(prefix>0 && prefix<512);
-    model.feed(checked_tokens(tape,model,read_ids(tape,model,prefix)));
+    TORCH_CHECK(argc==1 || (argc==2 && std::string(argv[1])=="--n2"));
+    std::unique_ptr<TokenProbe> probe;
+    if (argc==2) probe = std::make_unique<TokenProbe>(model);
+    auto prompt = checked_tokens(tape,model,read_ids(tape,model,prefix));
+    model.feed(prompt);
     model.prefix = model.pos;
     for (int step=1; step<=172; ++step) {
         int start = integer(tape), drop = integer(tape), end = integer(tape);
@@ -50,9 +54,13 @@ int main() try {
         auto prefill = x.to(at::kBFloat16);
         TORCH_CHECK(at::equal(x,prefill.to(at::kFloat)), "Prefill precision differs at ",step);
         auto y = checked_tokens(tape,model,ids);
-        auto logits = model.feed(prefill,true).to(at::kFloat).cpu().contiguous();
-        for (int i=0; i<count-2; ++i) model.feed(y.narrow(0,i,1));
-        model.feed(y.narrow(0,count-2,2));
+        auto first = model.feed(prefill,true);
+        auto logits = first.to(at::kFloat).cpu().contiguous();
+        if (probe) probe->fixed(step,prefill,ids,first);
+        else {
+            for (int i=0; i<count-2; ++i) model.feed(y.narrow(0,i,1));
+            model.feed(y.narrow(0,count-2,2));
+        }
         int removed = model.finish(start);
         TORCH_CHECK(removed==drop && model.pos==end && int(model.units.size())==retained,
                     "KV span differs at ",step);
@@ -60,6 +68,9 @@ int main() try {
         if (drop || step%20==0) std::cout << step << " drop=" << drop << " pos=" << end << std::endl;
     }
     TORCH_CHECK(tape.peek()==EOF && out.flush());
+    if (probe) {
+        for (auto mode : {"free", "visible", "restore"}) probe->generate(prompt,mode);
+    }
 } catch (const std::exception& e) {
     std::cerr << e.what() << std::endl;
     return 1;

@@ -8,6 +8,7 @@ Start with [the live failure and long replays](sync.md#long-conversations), [the
 
 | Study | Main observation or question |
 |---|---|
+| [N2 full generation](n2.md) | Every decoder choice on a fixed prefix, followed by two independent C++ trajectories |
 | [N1 fixed history](n1.md) | Identical embeddings, 602 upstream token IDs and four matched cache reductions across 172 decisions |
 | [Long-session fidelity](fidelity.md) | Same selected frames and PCM, independent generation across multiple KV cache reductions |
 | [Synchronizing generation](sync.md) | Three delivery schedules, matched decisions and interruption checks for pending proposals |

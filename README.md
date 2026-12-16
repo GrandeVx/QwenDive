@@ -22,6 +22,7 @@ Run `python3 -m native.diagnostics.suite` to [rescore saved experiments](docs/fi
 
 | Evidence | Result |
 |---|---|
+| [Complete generation](results/n2.md) | 401 of 405 choices matched on fixed prefixes. In free generation, all 18 replies preserved the requested fact but differed in wording or punctuation. |
 | [Fixed decoder history](results/n1.md) | Same first-token winner at 172/172 one-second decisions across four cache reductions. Each decoder received the original embeddings and token history. |
 | [Native vs. upstream BF16](results/fidelity.md) | Both returned the expected fact on nine synthetic questions repeated twice across four cache reductions. Turn endings differed on 10 of 18 answers. |
 | [Timing and cancellation](results/sync.md) | Identical text at 74 decision boundaries across three delivery schedules. Three interruption tests discarded pending proposals. |
