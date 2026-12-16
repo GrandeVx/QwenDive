@@ -11,7 +11,8 @@ from collections import deque
 from contextlib import contextmanager
 
 
-PROGRESSIVE = ("progressive", "progressive-early", "preempt", "flow", "flow-graphs", "live", "studio")
+OBSERVATION = ("vision", "open", "fast", "responsive")
+PROGRESSIVE = (*OBSERVATION, "progressive", "progressive-early", "preempt", "flow", "flow-graphs", "live", "studio")
 SPLIT = ("split", "split-prefix", *PROGRESSIVE)
 
 
@@ -118,11 +119,19 @@ class Link:
         return b"\n" in self.buffer or bool(select.select([self.process.stdout], [], [], 0)[0])
 
     def result(self):
+        while True:
+            event = self.read_update()
+            if not event.get("partial"):
+                return event
+
+    def read_update(self):
         if not self.pending:
             raise RuntimeError("Nessuna risposta attesa")
         reply = self.receive("result", 15)
-        if (reply["seq"], reply["frame"]) != self.pending.popleft():
+        if (reply["seq"], reply["frame"]) != self.pending[0]:
             raise RuntimeError("Risposta audio o video fuori sequenza")
+        if not reply.get("partial"):
+            self.pending.popleft()
         return reply
 
     def stage(self, image):
@@ -163,9 +172,9 @@ class Link:
 class NativeLink(Link):
     """Binary media to the private GB10 process. Responses share the v1 schema."""
     def send(self, op, **data):
-        if op != "start" or data["profile"] not in ("live", "studio"):
-            raise ValueError("Il motore nativo supporta Live HD e Studio")
-        self.media("start", int(data["profile"] == "studio"), b"")
+        if op != "start" or data["profile"] not in ("live", "studio", *OBSERVATION):
+            raise ValueError("Profilo nativo non supportato")
+        self.media("start", ("live", "studio", *OBSERVATION).index(data["profile"]), b"")
 
     def media(self, op, number, payload):
         code = {"start": 1, "video": 2, "sample": 3}[op]

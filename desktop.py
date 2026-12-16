@@ -11,7 +11,7 @@ from collections import deque
 from pathlib import Path
 
 from realtime.duplex import Activity
-from realtime.link import PROGRESSIVE, connect
+from realtime.link import OBSERVATION, PROGRESSIVE, connect
 
 
 def point(value):
@@ -50,6 +50,14 @@ class Turns:
         self.live = live
         self.frame = None
         self.text = ""
+
+    def preview(self, fragment):
+        """Show provisional prose without mutating state or interpreting coordinates."""
+        value = (self.text + fragment).strip()
+        head = value.upper()
+        if not value or head.startswith(("POINT|", "|", "<")) or "POINT|".startswith(head):
+            return None
+        return value[-180:]
 
     def update(self, reply):
         if self.live and reply["text"] and not self.text:
@@ -96,6 +104,8 @@ class Turns:
 class Session:
     def __init__(self, number, send, profile="default"):
         self.number = number
+        self.retain = profile in OBSERVATION
+        self.observer = self.retain or profile == "live"
         self.progressive = profile in PROGRESSIVE
         self.split = self.progressive or profile in ("split", "split-prefix")
         self.last_video = None
@@ -199,7 +209,10 @@ class Session:
         while not self.done.is_set():
             if pending and (link.available() or len(pending) == (25 if self.progressive else 5) or epoch != self.epoch
                             or time.monotonic()-pending[0][2] > 15):
-                reply = link.result()
+                reply = link.read_update() if self.profile == "responsive" else link.result()
+                if reply.get("partial"):
+                    yield (*pending[0], reply)
+                    continue
                 self.inflight -= 1
                 yield (*pending.popleft(), reply)
                 continue
@@ -225,10 +238,9 @@ class Session:
             if self.split:
                 if audio is None and not self.units.empty():
                     continue
-                # Under load, keep the 20 ms audio stream moving. Always
-                # refresh at least once per five speech tokens.
+                # Observation modes preserve every sampled change, even during decoding.
                 if not self.progressive or (image is not sent_image and
-                        (len(pending) < 2 or link.index % 25 == 24)):
+                        (self.retain or len(pending) < 2 or link.index % 25 == 24)):
                     link.video(image)
                     sent_image = image
                 if audio is not None:
@@ -247,7 +259,8 @@ class Session:
                 stage_ms = 0
 
     def consume(self, link):
-        turns = Turns(self.profile in ("live","studio"), self.profile == "studio")
+        live = self.observer or self.profile == "studio"
+        turns = Turns(live, self.profile == "studio")
         previous_epoch = previous_revision = 0
         try:
             for epoch, captured, begin, high, revision, stage_ms, reply in self.responses(link):
@@ -256,9 +269,15 @@ class Session:
                     continue
                 stale = self.activity is not None and revision != self.activity.revision
                 if (stale or reply.get("interrupted") or previous_epoch != epoch
-                        or (self.profile in ("live","studio") and previous_revision != revision)):
-                    turns = Turns(self.profile in ("live","studio"), self.profile == "studio")
+                        or (live and previous_revision != revision)):
+                    turns = Turns(live, self.profile == "studio")
                 previous_epoch, previous_revision = epoch, revision
+                if reply.get("partial"):
+                    if not stale and self.profile == "responsive" and not self.activity.active:
+                        value = turns.preview(reply["text"])
+                        if value:
+                            self.send(id=self.number, epoch=epoch, revision=revision, preview=value)
+                    continue
                 stats = dict(peak_audio=high, seq=reply["seq"], listen=reply["listen"],
                              audio=reply["audio_tokens"], vision=reply["image_tokens"],
                              delay=round((now-captured)*1000), queue=round((begin-captured)*1000),
@@ -266,7 +285,7 @@ class Session:
                 if self.activity:
                     stats.update(block_ms=link.block_ms, revision=revision, stale=stale)
                 stats["stage_ms"] = stage_ms
-                for key in ("phase", "retry", "superseded", "committed_frame", "graph_hits", "image_hits", "revoked", "stop_ms", "settled_ms",
+                for key in ("phase", "release", "observed_frames", "autonomous", "retry", "superseded", "committed_frame", "graph_hits", "image_hits", "revoked", "stop_ms", "settled_ms",
                             "deferred", "unit_closed", "refreshed", "prepared", "frame", "videos", "dropped", "vision_ms", "ready_ms", "audio_ms",
                             "voice", "interrupted", "forced_listen", "staged", "precision", "vision_hit", "context_tokens", "evicted_tokens", "forwards", "output_tokens",
                             "attention", "graph_replays", "capture_ms"):
@@ -284,7 +303,7 @@ class Session:
                 if self.profile not in ("notes", "fp8-notes"):
                     update.pop("note", None)
                     update.pop("erase", None)
-                if self.profile == "live":
+                if self.observer:
                     stats.update(point_sent="point" in update, point_rejected="point_missing" in update,
                                  overlays_shown=self.shown)
                 print(json.dumps(stats), flush=True)

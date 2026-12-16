@@ -8,7 +8,13 @@ QwenDive nasce per costruire un **motore di inferenza audio-video in tempo reale
 
 Se dici «le fatture di marzo» e poi «anzi, solo quelle pagate», spetta al modello conservare marzo e cambiare lo stato. [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/desktop/voice-flow.mjs) usa anche espressioni regolari in inglese e mandarino per decidere quando anticipare un passo. Ogni lingua e ogni nuova formulazione richiedono di estendere quelle regole. Nei profili live di Venus l'audio arriva al modello senza trascrizione intermedia, dizionari di comandi o regex per interpretare il parlato. Il software controlla il formato delle azioni, le coordinate e la validità della schermata. Le capacità linguistiche dipendono dal modello. Oggi le prove si concentrano sull'inglese.
 
-## Quanto è continuo il flusso?
+## Prova il flusso continuo
+
+Apri [Continuo · pausa adattiva](../mac/native-continuous.command), scegli il monitor e premi **Condividi e parla**. Il Mac invia solo il monitor scelto e l’audio del microfono. Prova in inglese. Il testo con i puntini è provvisorio. Puoi interrompere la risposta. Il profilo osserva e indica posizioni con un puntatore virtuale. Studio resta separato.
+
+Il nuovo profilo conserva fino a tre schermate diverse nello stesso blocco. Usa una panoramica da 64 token per schermata. Per leggere testo molto piccolo puoi tornare a Live HD. Nella modalità adattiva il modello può parlare anche in assenza di una domanda. Una pausa della voce anticipa la decisione e aumenta una volta la preferenza per la risposta. Nei due profili autonomi questa preferenza è disattivata. Il profilo da 200 ms può accumulare ritardo. Vedi le [prove sul GB10](../results/continuity.md).
+
+## Quanto è continuo il flusso di Live HD e Studio?
 
 Il Mac continua a catturare audio e schermo durante la generazione. L'audio arriva in pacchetti consecutivi da 20 ms e l'encoder avanza ogni 100 ms. Il client invia fino a cinque immagini diverse al secondo. Ogni 500 ms il motore inserisce nel contesto al massimo un'osservazione visiva. Nella [prova dello scheduler](design.md#one-second-through-the-scheduler), un avviso comparso a 200 ms e scomparso a 400 ms è arrivato al server, ma è rimasto fuori dal contesto.
 

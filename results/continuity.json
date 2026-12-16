@@ -1,0 +1,351 @@
+{
+  "motion": {
+    "live-1": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 2684.64
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 2423.82
+        }
+      },
+      "updates": 160,
+      "observations": 32,
+      "delay_ms": {
+        "p50": 163.23,
+        "p95": 604.25,
+        "p100": 803.87
+      },
+      "decode_ms": {
+        "p50": 447.018,
+        "p95": 457.433,
+        "p100": 457.433
+      },
+      "boundaries": 32,
+      "retracted": 0,
+      "early_closures": 0
+    },
+    "vision-1": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 2785.01,
+          "preview_ms": null,
+          "exact": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 2484.69,
+          "preview_ms": null,
+          "exact": true
+        }
+      },
+      "updates": 160,
+      "observations": 80,
+      "delay_ms": {
+        "p50": 88.91,
+        "p95": 565.59,
+        "p100": 784.69
+      },
+      "decode_ms": {
+        "p50": 488.033,
+        "p95": 497.806,
+        "p100": 497.806
+      },
+      "boundaries": 32,
+      "retracted": 0,
+      "early_closures": 0
+    },
+    "open-1": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": true
+        },
+        "first": {
+          "text": "",
+          "ends": 0,
+          "match": false,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": false
+        },
+        "followup": {
+          "text": "",
+          "ends": 0,
+          "match": false,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": false
+        }
+      },
+      "updates": 160,
+      "observations": 80,
+      "delay_ms": {
+        "p50": 122.79,
+        "p95": 344.39,
+        "p100": 543.99
+      },
+      "decode_ms": null,
+      "boundaries": 32,
+      "retracted": 2,
+      "early_closures": 0
+    },
+    "fast-1": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": true
+        },
+        "first": {
+          "text": "Lily AdamsLily Adams",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": -779.21,
+          "preview_ms": null,
+          "exact": false
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 2003.97,
+          "preview_ms": null,
+          "exact": true
+        }
+      },
+      "updates": 160,
+      "observations": 80,
+      "delay_ms": {
+        "p50": 1083.13,
+        "p95": 1836.56,
+        "p100": 2004.28
+      },
+      "decode_ms": {
+        "p50": 455.33,
+        "p95": 520.345,
+        "p100": 520.345
+      },
+      "boundaries": 80,
+      "retracted": 3,
+      "early_closures": 0
+    },
+    "responsive-3": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 1044.16,
+          "preview_ms": 643.96,
+          "exact": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 943.98,
+          "preview_ms": 524.12,
+          "exact": true
+        }
+      },
+      "updates": 160,
+      "observations": 80,
+      "delay_ms": {
+        "p50": 166.29,
+        "p95": 644.75,
+        "p100": 884.39
+      },
+      "decode_ms": {
+        "p50": 536.536,
+        "p95": 540.28,
+        "p100": 540.28
+      },
+      "boundaries": 34,
+      "retracted": 3,
+      "early_closures": 2
+    },
+    "responsive-4": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true,
+          "first_text_ms": null,
+          "preview_ms": null,
+          "exact": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 944.66,
+          "preview_ms": 644.13,
+          "exact": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true,
+          "first_text_ms": 944.73,
+          "preview_ms": 543.03,
+          "exact": true
+        }
+      },
+      "updates": 160,
+      "observations": 80,
+      "delay_ms": {
+        "p50": 181.13,
+        "p95": 645.93,
+        "p100": 903.69
+      },
+      "decode_ms": {
+        "p50": 449.19,
+        "p95": 532.276,
+        "p100": 532.276
+      },
+      "boundaries": 34,
+      "retracted": 3,
+      "early_closures": 2
+    }
+  },
+  "flash": [
+    {
+      "profile": "live",
+      "expected": "Maya Reed",
+      "frame_ids": [
+        1,
+        3
+      ],
+      "flash_ms": 197.08,
+      "retained": false,
+      "text": "'John Smith'is the name thatappeared.",
+      "ends": 1,
+      "exact": false
+    },
+    {
+      "profile": "responsive",
+      "expected": "Maya Reed",
+      "frame_ids": [
+        1,
+        2,
+        3
+      ],
+      "flash_ms": 200.47,
+      "retained": true,
+      "text": "Maya Reed",
+      "ends": 1,
+      "exact": true
+    },
+    {
+      "profile": "responsive",
+      "expected": "Oliver Clark",
+      "frame_ids": [
+        1,
+        2,
+        3
+      ],
+      "flash_ms": 199.08,
+      "retained": true,
+      "text": "Oliver Clark",
+      "ends": 1,
+      "exact": true
+    },
+    {
+      "profile": "live",
+      "expected": "Oliver Clark",
+      "frame_ids": [
+        1,
+        3
+      ],
+      "flash_ms": 199.1,
+      "retained": false,
+      "text": "'John Smith'is the name thatappeared.",
+      "ends": 1,
+      "exact": false
+    },
+    {
+      "profile": "live",
+      "expected": "Julia Park",
+      "frame_ids": [
+        1,
+        3
+      ],
+      "flash_ms": 200.19,
+      "retained": false,
+      "text": "'John Smith'is the name thatappeared.",
+      "ends": 1,
+      "exact": false
+    },
+    {
+      "profile": "responsive",
+      "expected": "Julia Park",
+      "frame_ids": [
+        1,
+        2,
+        3
+      ],
+      "flash_ms": 200.28,
+      "retained": true,
+      "text": "Julia Park",
+      "ends": 1,
+      "exact": true
+    }
+  ],
+  "sustained": {
+    "updates": 750,
+    "closed": 163,
+    "aligned": 163,
+    "evictions": 3,
+    "ends": 9,
+    "stalls": [
+      380,
+      660
+    ],
+    "ack_ms": {
+      "p50": 87.07,
+      "p95": 463.4,
+      "p100": 864.48
+    }
+  }
+}

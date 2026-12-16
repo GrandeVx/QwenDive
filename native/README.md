@@ -18,13 +18,26 @@ Launch one mode at a time. Native Studio waits for a button before enabling the 
 
 The [installer](install.sh) refuses to overwrite an existing installation. It compiles in a private staging directory, converts weights offline, checks startup and moves the result to `~/qwendive-native`. Keep the converted files private. Treat the checkpoint, conversion code and generated TorchScript modules as trusted executable inputs. The [launcher](run.sh) uses an exclusive lock, a read-only mount and a container without IP networking. A second native session receives a busy response. The reference service uses a separate lock, so avoid running both on a busy GPU.
 
+## Continuous observation profiles
+
+The [adaptive launcher](../mac/native-continuous.command) selects `responsive` in the same Mac app. The original launchers keep their defaults. All new profiles use overview images and the Live prompt. They have no Studio execution privileges. [Experiments and limitations](../results/continuity.md).
+
+| Start ID | Profile | Decision policy |
+|---:|---|---|
+| 2 | vision | Keep intermediate frames, baseline speech gate |
+| 3 | open | Model choice every 500 ms |
+| 4 | fast | Model choice every 200 ms, experimental |
+| 5 | responsive | Model choice every 500 ms plus speech release, with a one-time speak bias and caption previews |
+
+These profiles retain up to three distinct successive frames per unit. On bursts the oldest excess frame is dropped. A still frame is replayed from the current embedding. An ordered list of committed frame IDs travels in `observed_frames`. Nonterminal `partial` replies carry the cumulative text of the current block. They leave the request in flight. A final result consumes exactly one acknowledgement. Cancelled or stale previews must be discarded.
+
 ## Runtime boundary
 
-1. [NativeLink](../realtime/link.py) sends binary media over SSH. Three unsigned little-endian 32-bit words encode operation, index and byte count. Operation 1 starts or resets a session (0 for Live, 1 for Studio). Operation 2 carries a changed RGB-compatible PNG up to 1280 pixels on either edge. Operation 3 carries exactly 320 mono PCM16 samples. Video and audio indices start at one. Replies use the existing newline-delimited JSON protocol.
+1. [NativeLink](../realtime/link.py) sends binary media over SSH. Three unsigned little-endian 32-bit words encode operation, index and byte count. Operation 1 starts or resets a session (0 for Live, 1 for Studio, 2–5 for observation profiles). Operation 2 carries a changed RGB-compatible PNG up to 1280 pixels on either edge. Operation 3 carries exactly 320 mono PCM16 samples. Video and audio indices start at one. Replies use the existing newline-delimited JSON protocol.
 2. [The executable](main.cpp) warms the encoders before the client starts capture. [The scheduler](session.h) runs separate speech, vision and history threads on distinct CUDA streams. Every 100 ms it acknowledges five ordered packets. Up to 25 audio updates may be outstanding. Backpressure fails visibly. A pending preview may be replaced. The image at each 500 ms decision boundary is pinned, even when the writer falls behind.
 3. [The encoders](media.h) use frozen tensor graphs with LibTorch. A rolling STFT revisits only the audio overlap except at the 30 s window slide. The speech cache advances by five Whisper positions per update and resets before its 1,500-position capacity. Vision resizes to a fixed 602 × 336 grid, with a 64-token overview and up to four additional 64-token tiles after speech. This can distort tall displays. Four encoded images can be reused by exact byte comparison.
 4. [The decoder](language.h) implements 36 Qwen3 layers, rotary positions, grouped FlashAttention and a fixed KV cache. Multi-token MLP projections use FP8 scaled matrix multiplication. Single-vector calls use the two [CUDA kernels](venus_mlp.cu) with per-row FP8 weights. The two weight layouts coexist. Compression removes whole units and shifts retained RoPE keys while preserving the system prefix. A new picture can replace the provisional portion of the current unit.
-5. The model receives audio directly. A speech-energy gate controls listening and revokes unpublished generation on a new onset. Only a model-initiated POINT prefix constrains coordinates. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Clicks and writes are confined to the fictional Studio page.
+5. The model receives audio directly. In Live HD and Studio a speech-energy gate controls listening and revokes unpublished generation on a new onset. Only a model-initiated POINT prefix constrains coordinates. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Clicks and writes are confined to the fictional Studio page.
 
 The model answers with captions and optional commands. Speech output is disabled. The token table decodes individual tokens, so split multibyte characters can render incorrectly. The 500 ms decision cadence, loss of short visual events, acoustic interruptions and grounding errors remain research limitations.
 
@@ -37,11 +50,14 @@ source realtime/host.sh
 .venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-motion.jsonl
 .venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-long.jsonl --source-images --seconds 75
 .venv/bin/python -m lab.native_live results/web/native-gb10 results/web/native-interrupt.jsonl --interrupt
+.venv/bin/python -m lab.native_live results/web/native-gb10 results/web/responsive.jsonl --profile responsive
+.venv/bin/python -m lab.native_live results/web/native-gb10 results/web/interrupt-early.jsonl --profile responsive --interrupt
+.venv/bin/python -m lab.native_flash results/web/flash.jsonl
 QWENDIVE_NATIVE=1 .venv/bin/python -m lab.studio_check
 .venv/bin/python -m lab.native_studio
 ```
 
-The interruption probe injects sustained PCM energy at 9.18 s. It expects to overlap the first decode. A timing miss returns failure. The two-request Studio test also returns failure when the model gives an incorrect answer or fails to save the requested note.
+The interruption probe injects sustained PCM energy at 9.18 s for Live HD and 7.30 s for the adaptive profile. It expects to overlap the first decode. A timing miss returns failure. The two-request Studio test also returns failure when the model gives an incorrect answer or fails to save the requested note.
 
 ## Original isolated operator probe
 

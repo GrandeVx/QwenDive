@@ -6,7 +6,7 @@ import os
 import time
 from pathlib import Path
 
-from realtime.link import connect
+from realtime.link import OBSERVATION, connect
 
 
 def replay(link, directory, seconds, profile, output, motion=True, interrupt=False):
@@ -19,26 +19,36 @@ def replay(link, directory, seconds, profile, output, motion=True, interrupt=Fal
     if len(pcm) != seconds*32000:
         raise ValueError("Expected 16 kHz PCM")
     if interrupt:
-        # The first answer starts near 9 s. Inject sustained energy during decode.
-        pcm = pcm[:459*640] + b"\x08\x05"*320*41
+        # Inject sustained energy during each profile's first expected decode.
+        cut = 365 if profile == "responsive" else 459
+        pcm = pcm[:cut*640] + b"\x08\x05"*320*(500-cut)
     link.start(profile)
     start = time.monotonic()
     received = 0
+    rows = []
     revoked = False
+    preview = None
 
     def drain():
-        nonlocal received, revoked
-        reply = link.result()
+        nonlocal received, revoked, preview
+        reply = link.read_update()
+        if reply.get("partial"):
+            if preview is None and reply["text"].strip():
+                preview = round((time.monotonic()-start)*1000, 2)
+            return
+        reply["first_preview_ms"], preview = preview, None
         received += 1
         if reply.get("revoked"):
             if reply["text"] or reply["end"]:
                 raise RuntimeError("Revoked output escaped")
-            revoked = True
-        if (reply["seq"] != received or reply["unit_closed"] != (received % 5 == 0)
+            revoked |= not interrupt or cut//5-5 <= reply["seq"] <= cut//5
+        close = received % (2 if profile == "fast" else 5) == 0 or bool(reply.get("release"))
+        if (reply["seq"] != received or reply["unit_closed"] != close
                 or reply["audio_tokens"] != 1 or
                 (reply["unit_closed"] and reply["committed_frame"] != reply["frame"])):
             raise ValueError("Missing or misaligned media")
         reply["arrival_ms"] = round((time.monotonic()-start)*1000, 2)
+        rows.append(reply)
         print(json.dumps(reply), file=output, flush=True)
         if reply["text"] or reply["end"]:
             print(profile, reply["seq"], repr(reply["text"]), reply["end"], reply["arrival_ms"], flush=True)
@@ -54,6 +64,9 @@ def replay(link, directory, seconds, profile, output, motion=True, interrupt=Fal
         drain()
     if received != 10*seconds:
         raise ValueError("Incomplete audio")
+    if motion and seconds==16:
+        from lab.native_report import motion as score_motion
+        print(json.dumps(score_motion(media, dict(rows=rows, profile=profile))))
     if interrupt:
         link.start("studio")
         link.video(base64.b64decode(media[0]["image"]))
@@ -71,14 +84,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--studio", action="store_true")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--studio", action="store_true")
+    profiles.add_argument("--profile", choices=("live", *OBSERVATION), default="live")
     parser.add_argument("--source-images", action="store_true", help="use one source image per second")
     parser.add_argument("--seconds", type=int, default=16)
     parser.add_argument("--interrupt", action="store_true", help="probe rollback and session reset")
     args = parser.parse_args()
     if args.interrupt:
-        if args.studio:
-            parser.error("--interrupt uses the live profile")
+        if args.studio or args.profile not in ("live", "responsive"):
+            parser.error("--interrupt requires live or responsive")
         args.seconds = 10
         args.source_images = True
     if args.seconds <= 0:
@@ -87,7 +102,7 @@ def main():
     start = time.monotonic()
     with args.output.open("x") as output, connect() as link:
         print(link.info["model"], round(time.monotonic()-start, 2), "s to load", flush=True)
-        replay(link, args.directory, args.seconds, "studio" if args.studio else "live", output, not args.source_images, args.interrupt)
+        replay(link, args.directory, args.seconds, "studio" if args.studio else args.profile, output, not args.source_images, args.interrupt)
 
 
 if __name__ == "__main__":

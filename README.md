@@ -53,6 +53,8 @@ The [native inference path](native/README.md) runs speech, vision, scheduling, m
 
 After provisioning below, run `bash native/install.sh` once on the Mac. Choose **6** or **7** in the launcher, or run `./demo.command native-studio` or `./demo.command native-desktop`. The two original modes keep the reference backend. Read the [end-to-end measurements and failed tasks](results/runtime.md) before relying on model output.
 
+For the latest experiment, launch [native-continuous.command](mac/native-continuous.command). It selects **Continuo · pausa adattiva** in Native Desktop. The model can choose to speak during silence. A detected pause adds an early decision and favors speech once. Provisional text streams to the Mac. The profile keeps more short-lived changes at lower spatial detail than Live HD. In a small [GB10 test](results/continuity.md), it recalled all three names shown for 200 ms. The two unguided modes are available for comparison.
+
 ### With a Mac and a Spark
 
 Tested with macOS, Swift, Python 3.9 and an NVIDIA GB10 machine running the NVIDIA PyTorch 26.07 container. Use macOS 14 or newer with Xcode Command Line Tools. The remote Linux account needs Python 3.9+, curl, Docker with GPU access and permission to pull the NVIDIA image. Allow **20.1 GB for the checkpoint alone**, plus space for the container, wheels and runtime. See [installation and trust boundaries](docs/setup.md) before first use.

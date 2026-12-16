@@ -7,6 +7,7 @@ from pathlib import Path
 
 from lab.precision_check import A, correct, frame, read, score
 from realtime.duplex import Activity
+from realtime.link import OBSERVATION
 from realtime.report import timing
 
 
@@ -31,16 +32,25 @@ def motion(packets, trace):
             detector.feed(pcm[i:i+640])
             if not detector.quiet:
                 ends[packet["turn"]] = n*1000 + i//32 + 20
+    profile = trace.get("profile")
+    period = 2 if profile == "fast" else 5
     committed = []
     for r in rows:
         seq = r["seq"]
         if (r["frame"] != (seq+1)//2 or r["audio_tokens"] != 1
-                or r["unit_closed"] != (seq % 5 == 0)):
+                or r["unit_closed"] != (seq % period == 0 or (profile=="responsive" and bool(r.get("release"))))):
             raise ValueError("Incorrect input cadence")
         if r["unit_closed"]:
             if r["committed_frame"] != r["frame"]:
                 raise ValueError("Unexpected frame at unit boundary")
-            committed.append(r["frame"])
+            if profile in OBSERVATION:
+                last = committed[-1] if committed else 0
+                expected = list(range(last+1, r["frame"]+1)) or [r["frame"]]
+                if r.get("observed_frames") != expected:
+                    raise ValueError("Missing or reordered intermediate frame")
+                committed.extend(expected)
+            else:
+                committed.append(r["frame"])
     turns = {}
     for name, targets in (("quiet", []), ("first", [A[0]]), ("followup", [A[2]])):
         part = [r for r in rows if packets[(r["seq"]-1)//10]["turn"] == name]
@@ -49,8 +59,13 @@ def motion(packets, trace):
         first = next((r["arrival_ms"] for r in part if r["text"].strip()), None)
         turns[name] = dict(text=text, ends=count, match=correct(name, text, targets) and count==int(bool(targets)),
                            first_text_ms=round(first-ends[name], 2) if first is not None and name in ends else None)
+        if profile in OBSERVATION:
+            provisional = next((r["first_preview_ms"] for r in part if r.get("first_preview_ms") is not None and r["text"].strip() and not r.get("revoked")), None)
+            turns[name]["preview_ms"] = (round(provisional-ends[name], 2)
+                                          if provisional is not None and name in ends else None)
+            turns[name]["exact"] = text.strip().rstrip(".").lower() == " ".join(targets).lower() and count==int(bool(targets))
     return dict(turns=turns, updates=len(rows), observations=len(set(committed)),
-                native_calls=trace["native_calls"], max_input_lag_ms=trace["max_input_lag_ms"],
+                native_calls=trace.get("native_calls"), max_input_lag_ms=trace.get("max_input_lag_ms"),
                 delay_ms=timing([round(r["arrival_ms"]-100*r["seq"], 2) for r in rows]),
                 decode_ms=timing([r["decode_ms"] for r in rows if r["text"].strip()]))
 

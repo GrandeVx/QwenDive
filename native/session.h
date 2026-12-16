@@ -55,9 +55,13 @@ struct Picture {
     double elapsed = 0;
 };
 
+using Screens = std::vector<std::shared_ptr<Picture>>;
+
 struct Block {
     unsigned seq = 0, frame = 0;
     Activity activity;
+    Screens screens;
+    bool close = false, release = false;
     std::shared_ptr<Picture> picture;
     std::vector<int16_t> pcm;
     Tensor feature;
@@ -73,6 +77,9 @@ struct Session {
     // A unit boundary pins its image. Other frames can replace pending previews.
     std::deque<std::shared_ptr<Picture>> pinned;
     std::shared_ptr<Picture> submitted, latest;
+    Screens changes;
+    const bool retain, autonomous, responsive;
+    const unsigned period;
     Block input;
     Activity voice;
     unsigned index = 0, pending = 0, dropped = 0, hits = 0;
@@ -81,9 +88,10 @@ struct Session {
     int detailed = 0;
     std::thread sound, sight, writer;
 
-    Session(Encoders& e, Language& l, bool studio) : enc(e), llm(l) {
+    Session(Encoders& e, Language& l, unsigned mode) : enc(e), llm(l),
+        retain(mode>=2), autonomous(mode>=3), responsive(mode==5), period(mode==4 ? 2 : 5) {
         enc.reset();
-        llm.reset(studio);
+        llm.reset(mode==1);
         c10::cuda::getCurrentCUDAStream().synchronize();
         sound = worker(&Session::encode_audio);
         sight = worker(&Session::encode_video);
@@ -119,9 +127,20 @@ struct Session {
     void video(unsigned id, std::string bytes) {
         std::lock_guard lock(mutex);
         TORCH_CHECK(id==(latest ? latest->id+1 : 1), "Video sequence");
-        if (submitted) ++dropped;
+        if (submitted && !retain) ++dropped;
         latest = std::make_shared<Picture>(Picture{id,false,std::make_shared<std::string>(std::move(bytes))});
-        submitted = latest;
+        if (retain) {
+            // At 5 Hz up to three distinct images can arrive during 500 ms.
+            // Bound bursts even if a sender ignores the requested cadence.
+            if (changes.size()==3) {
+                if (auto it = std::find(pinned.begin(), pinned.end(), changes.front()); it!=pinned.end())
+                    pinned.erase(it);
+                changes.erase(changes.begin());
+                ++dropped;
+            }
+            changes.push_back(latest);
+            pinned.push_back(latest);
+        } else submitted = latest;
         changed.notify_all();
     }
 
@@ -135,8 +154,14 @@ struct Session {
         input.frame = latest->id;
         input.picture = latest;
         input.activity = voice;
-        if (input.seq%5==0) {
-            if (!voice.active && voice.voiced>=10 && detailed!=voice.revision) {
+        input.release = responsive && !voice.active && voice.voiced>=10 && detailed!=voice.revision;
+        if (input.release) detailed = voice.revision;
+        input.close = input.seq%period==0 || input.release;
+        if (input.close) {
+            if (retain) {
+                changes.swap(input.screens);
+                if (input.screens.empty()) input.screens.push_back(latest);
+            } else if (!voice.active && voice.voiced>=10 && detailed!=voice.revision) {
                 input.picture = std::make_shared<Picture>(Picture{latest->id,true,latest->bytes});
                 pinned.push_back(input.picture);
                 detailed = voice.revision;
@@ -237,12 +262,13 @@ struct Session {
             if (stopped) return;
             Block b = std::move(encoded.front());
             encoded.pop_front();
-            bool close = b.seq%5==0;
+            bool close = b.close;
+            // The vision worker processes pinned images in arrival order.
             if (close) changed.wait(lock,[&]{return stopped || b.picture->features.defined();});
             if (stopped) return;
             Picture pic = *b.picture;
             auto skipped = dropped, cached = hits;
-            bool defer = !close && (pending>1 || !pic.features.defined() || latest->id!=pic.id);
+            bool defer = !close && (retain || pending>1 || !pic.features.defined() || latest->id!=pic.id);
             lock.unlock();
             auto a = b.activity;
             bool onset = seen!=a.revision;
@@ -255,7 +281,7 @@ struct Session {
                 decisions = empty = 0;
             }
             const char* phase = a.active ? "voice" : pending_turn ? (started ? "answer" : "thinking") : "idle";
-            bool forced = a.active || !pending_turn || interrupted || revision!=seen;
+            bool forced = revision!=seen || (!autonomous && (a.active || !pending_turn || interrupted));
             bool listen = true, end = false, retry = false, revoked = false;
             int evicted = 0, count = 0;
             std::string text;
@@ -274,7 +300,13 @@ struct Session {
                     written = 0;
                     committed = pic.id;
                     visual = images*64;
-                    parts = {llm.token(llm.unit),llm.token(llm.image),pic.features[0],llm.token(llm.image_end)};
+                    parts = {llm.token(llm.unit)};
+                    if (retain) {
+                        for (const auto& screen : b.screens) {
+                            parts.insert(parts.end(),{llm.token(llm.image),screen->features[0],llm.token(llm.image_end)});
+                        }
+                        visual = 64*b.screens.size();
+                    } else parts.insert(parts.end(),{llm.token(llm.image),pic.features[0],llm.token(llm.image_end)});
                     for (int i=1; i<images; ++i) {
                         parts.push_back(llm.token(llm.tile));
                         parts.push_back(pic.features[i]);
@@ -292,12 +324,15 @@ struct Session {
                 prefill = ms(start);
                 if (close && !forced) {
                     start = Clock::now();
-                    retry = ++decisions==4 && !started && a.voiced>=10;
+                    ++decisions;
+                    // Preserve free listen/speak decisions at every live boundary.
+                    // Move the existing one-shot speak prior to the first acoustic release.
+                    retry = !started && (b.release || (!autonomous && decisions==4 && a.voiced>=10));
                     int cursor = llm.pos;
                     auto history = recent;
                     for (int j=0; j<8 && revision==seen && !stopped; ++j) {
                         int id = j==7 ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
-                        if (id==llm.listen && speaking) id = llm.bos;
+                        if (!autonomous && id==llm.listen && speaking) id = llm.bos;
                         listen = id==llm.listen;
                         ++count;
                         if (std::find(llm.chunks.begin(),llm.chunks.end(),id)!=llm.chunks.end()) {
@@ -308,6 +343,11 @@ struct Session {
                         speaking = !end;
                         text += llm.vocab[id];
                         if (!llm.vocab[id].empty()) {
+                            // A provisional caption cannot authorize a command or finish a turn.
+                            if (responsive && !a.active && revision==seen && !stopped) {
+                                std::cout << "{\"event\":\"result\",\"session\":1,\"partial\":true,\"seq\":" << b.seq
+                                    << ",\"frame\":" << b.frame << ",\"text\":\"" << escape(text) << "\"}" << std::endl;
+                            }
                             recent.push_back(id);
                             if (recent.size()>512) recent.erase(recent.begin());
                         }
@@ -321,14 +361,25 @@ struct Session {
                         revoked = interrupted = listen = true;
                         speaking = pending_turn = end = false;
                         text.clear();
+                    } else if (autonomous && listen && text.empty() && !started) {
+                        decisions = empty = 0;
+                        if (!a.active) {
+                            phase = "idle";
+                            pending_turn = false;
+                        }
                     } else {
                         body += text;
                         started |= !text.empty();
                         empty = text.empty() ? empty+1 : 0;
-                        if (!started && decisions<4) end = false;
+                        if (!autonomous && !started && decisions<4) end = false;
                         if (end || empty>=6 || decisions>=24) {
                             phase = !started ? "silent" : end ? "idle" : "stalled";
                             pending_turn = speaking = false;
+                            if (autonomous) {
+                                body.clear();
+                                started = false;
+                                decisions = empty = 0;
+                            }
                         } else if (started) phase = "answer";
                     }
                     c10::cuda::getCurrentCUDAStream().synchronize();
@@ -342,9 +393,17 @@ struct Session {
             lock.lock();
             --pending;
             lock.unlock();
+            std::string observed;
+            for (auto& screen : b.screens) {
+                if (!observed.empty()) observed += ',';
+                observed += std::to_string(screen->id);
+            }
+            if (!retain && close) observed = std::to_string(committed);
             std::cout << std::boolalpha << "{\"event\":\"result\",\"session\":1,\"held\":false"
                 << ",\"seq\":" << b.seq << ",\"frame\":" << b.frame << ",\"committed_frame\":" << committed
                 << ",\"text\":\"" << escape(text) << "\",\"end\":" << end << ",\"listen\":" << listen
+                << ",\"release\":" << b.release
+                << ",\"observed_frames\":[" << observed << "],\"autonomous\":" << autonomous
                 << ",\"unit_closed\":" << close << ",\"deferred\":" << defer << ",\"voice\":" << a.active
                 << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << forced << ",\"retry\":" << retry
                 << ",\"interrupted\":" << interrupted << ",\"revoked\":" << revoked

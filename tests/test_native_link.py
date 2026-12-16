@@ -38,3 +38,56 @@ class NativeProtocol(unittest.TestCase):
         self.assertEqual(link.process.stdin.getvalue(), struct.pack("<III", 1, 0, 0))
         with self.assertRaises(ValueError):
             link.sample(bytes(640))
+
+    def test_preview_keeps_request_in_flight(self):
+        link = self.link()
+        link.pending.append((1, 2))
+        packets = iter([dict(seq=1, frame=2, partial=True, text="Lily"),
+                        dict(seq=1, frame=2, partial=True, text="Lily Adams"),
+                        dict(seq=1, frame=2, text="Lily Adams", end=False)])
+        link.receive = lambda *_: next(packets)
+        self.assertEqual(link.read_update()["text"], "Lily")
+        self.assertEqual(list(link.pending), [(1, 2)])
+        self.assertFalse(link.result()["end"])
+        self.assertFalse(link.pending)
+
+    def test_native_observation_profiles(self):
+        from realtime.link import OBSERVATION
+        link = self.link()
+        with self.assertRaises(RuntimeError):
+            link.start("responsive")
+        for code, name in enumerate(OBSERVATION, 2):
+            link.info["profile_ms"][name] = 100
+            link.start(name)
+            self.assertTrue(link.progressive)
+            self.assertEqual(link.process.stdin.getvalue()[-12:], struct.pack("<III", 1, code, 0))
+
+    def test_provisional_caption_never_moves_pointer(self):
+        from desktop import Turns
+        turns = Turns(True)
+        for part in ("P", "Poi", "POINT|1|2", "|1|2"):
+            self.assertIsNone(turns.preview(part))
+        self.assertEqual(turns.preview("Hello"), "Hello")
+        self.assertEqual(turns.text, "")
+        self.assertEqual(turns.update(dict(text="POINT|1|2", end=True, committed_frame=2)), {"point":[1,2]})
+
+    def test_changed_frames_survive_backlog(self):
+        from desktop import Session
+        from unittest.mock import Mock
+        session = Session(1, Mock(), "responsive")
+        link = Mock(index=0)
+        seen = []
+        link.video.side_effect = lambda frame: seen.append(frame)
+        link.sample.side_effect = lambda _: True
+        link.available.side_effect = lambda: len(seen) == 4
+        link.read_update.side_effect = [dict(partial=True), dict(partial=False)]
+        for i in range(4):
+            session.frame = bytes([i])
+            session.audio(bytes(640), 640)
+        replies = session.responses(link)
+        self.assertTrue(next(replies)[-1]["partial"])
+        self.assertEqual(session.inflight, 4)
+        self.assertFalse(next(replies)[-1]["partial"])
+        self.assertEqual(session.inflight, 3)
+        self.assertEqual(seen, [bytes([i]) for i in range(4)])
+        session.stop()

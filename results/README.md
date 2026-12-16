@@ -8,6 +8,7 @@ These 27 reports cover the December 15–16, 2026 experiments. Start with [Studi
 
 | Study | Main observation or question |
 |---|---|
+| [Continuous observation](continuity.md) | Brief visual events, independent listen decisions, adaptive pauses and streamed text |
 | [Native runtime](runtime.md) | Mac-to-GB10 speech, moving screens, cache rollover, interruption, reset and Studio actions |
 | [CUDA C++ on GB10](native.md) | Single-token kernels, whole-model replays, numerical differences and paced screen changes |
 | [Studio](studio.md) | Five independent requests. Correct subscriber count, three spatial misses and one inaccurate note |

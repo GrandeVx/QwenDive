@@ -42,7 +42,11 @@ final class Desktop: NSObject, NSWindowDelegate {
     let display = NSPopUpButton()
     let toggle = NSButton()
     let profile = NSPopUpButton()
-    let modes = ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [("Live HD · GB10 nativo", "live")] : [("Live HD · puntatore", "live"), ("Conversazione", "default"), ("Duplex 500 ms · beta", "duplex"),
+    let modes = ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
+        ("Live HD · GB10 nativo", "live"), ("Continuo · pausa adattiva", "responsive"),
+        ("Visione continua · 500 ms", "vision"), ("Autonomo · 500 ms", "open"),
+        ("Autonomo · 200 ms · lab", "fast")
+    ] : [("Live HD · puntatore", "live"), ("Conversazione", "default"), ("Duplex 500 ms · beta", "duplex"),
                  ("Flussi separati · beta", "split"), ("Audio progressivo · lab", "progressive"),
                  ("Memoria visiva · lab", "flow"), ("Note vocali · beta", "notes"),
                  ("Flusso integrale", "raw"), ("Video anticipato · BF16", "stage"),
@@ -59,7 +63,10 @@ final class Desktop: NSObject, NSWindowDelegate {
                            styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
     let pointer = NSPanel(contentRect: NSRect(x:0,y:0,width:42,height:42),
                           styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
-    var liveHD: Bool { profile.selectedItem != nil && modes[profile.indexOfSelectedItem].1 == "live" }
+    var selectedMode: String { profile.selectedItem == nil ? "" : modes[profile.indexOfSelectedItem].1 }
+    var continuous: Bool { ["vision", "open", "fast", "responsive"].contains(selectedMode) }
+    var liveHD: Bool { selectedMode == "live" || continuous }
+    var previousCaption: (text: String, pinnable: Bool)?
     var sharedScreen: NSScreen? {
         NSScreen.screens.first {
             ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == selected
@@ -150,6 +157,10 @@ final class Desktop: NSObject, NSWindowDelegate {
         place(meter,350,273,70,10)
         place(display,14,225,253,32)
         profile.addItems(withTitles:modes.map { $0.0 })
+        if ProcessInfo.processInfo.environment["QWENDIVE_RESPONSIVE"] == "1",
+           let i = modes.firstIndex(where: { $0.1 == "responsive" }) {
+            profile.selectItem(at: i)
+        }
         place(profile,14,188,253,32)
         place(caption,19,91,402,83)
         place(stats,19,66,402,21)
@@ -240,7 +251,8 @@ final class Desktop: NSObject, NSWindowDelegate {
         stats.stringValue = "Schermo e microfono spenti"
         caption.stringValue = "Il primo caricamento può richiedere circa due minuti. Attendi prima di parlare."
         let mode = modes[profile.indexOfSelectedItem].1
-        if ["split", "progressive", "flow", "live"].contains(mode) {
+        previousCaption = nil
+        if continuous || ["split", "progressive", "flow", "live"].contains(mode) {
             caption.stringValue = "Invio fino a 5 schermate diverse al secondo e audio continuo alla Spark. Attendi prima di parlare."
         }
         emit("start",data:mode)
@@ -250,6 +262,7 @@ final class Desktop: NSObject, NSWindowDelegate {
         guard active && reset.isEnabled else { return }
         hidePointer()
         detail = 0
+        previousCaption = nil
         epoch += 1
         revision = 0
         answering = false
@@ -365,7 +378,16 @@ final class Desktop: NSObject, NSWindowDelegate {
         }
     }
 
+    func dismissPreview() {
+        if let old = previousCaption {
+            caption.stringValue = old.text
+            pin.isEnabled = old.pinnable
+        }
+        previousCaption = nil
+    }
+
     func voiceOnset(_ number:Int) {
+        dismissPreview()
         revision = number
         voiceUntil = ProcessInfo.processInfo.systemUptime + 0.4
         detail = 0
@@ -404,6 +426,15 @@ final class Desktop: NSObject, NSWindowDelegate {
             guard msg["epoch"] as? Int == epoch, onset > revision else { return }
             voiceOnset(onset)
         }
+        if let preview = msg["preview"] as? String {
+            guard selectedMode == "responsive", msg["epoch"] as? Int == epoch,
+                  msg["revision"] as? Int == revision else { return }
+            if previousCaption == nil { previousCaption = (caption.stringValue, pin.isEnabled) }
+            caption.stringValue = preview + "…"
+            pin.isEnabled = false
+            state.stringValue = "● Risposta in corso   ·   " + model
+            return
+        }
         if let n = msg["seq"] as? Int {
             guard msg["epoch"] as? Int == epoch else { return }
             reset.isEnabled = true
@@ -413,8 +444,11 @@ final class Desktop: NSObject, NSWindowDelegate {
                 guard current >= revision, msg["stale"] as? Bool != true else { return }
                 if current > revision { voiceOnset(current) }
             }
+            dismissPreview()
             if let phase = msg["phase"] as? String {
-                if let tokens = msg["vision"] as? Int, tokens > 64 { detail = tokens }
+                if continuous {
+                    if let frames = msg["observed_frames"] as? [Int], !frames.isEmpty { detail = frames.count }
+                } else if let tokens = msg["vision"] as? Int, tokens > 64 { detail = tokens }
                 let names = ["voice":"Voce rilevata", "thinking":"Elaboro", "retry":"Riprovo",
                              "answer":"Risposta", "silent":"Nessuna risposta",
                              "stalled":"Risposta interrotta", "idle":"In ascolto"]
@@ -453,7 +487,7 @@ final class Desktop: NSObject, NSWindowDelegate {
         if msg["erase"] as? Bool == true { removeLast() }
         if let peak = msg["peak"] as? Int {
             meter.doubleValue = min(1,sqrt(Double(peak)/11000))
-            let vision = detail > 0 ? "HD \(detail) token" : "Video \(seen)"
+            let vision = continuous ? "Frame per blocco \(detail)" : (detail > 0 ? "HD \(detail) token" : "Video \(seen)")
             stats.stringValue = "\(vision)   ·   Blocchi \(received)   ·   Coda \(msg["pending"] as? Int ?? 0)   ·   \(lag) ms"
         }
     }
@@ -480,6 +514,11 @@ Task { @MainActor in
         precondition(desktop.pointer.isVisible && desktop.pointer.ignoresMouseEvents)
         try? await Task.sleep(nanoseconds: 1_500_000_000)
         desktop.update(["id":0,"epoch":0,"seq":3,"revision":1,"caption":"Last reply"])
+        if let i = desktop.modes.firstIndex(where: { $0.1 == "responsive" }) {
+            desktop.profile.selectItem(at: i)
+            desktop.update(["id":0,"epoch":0,"revision":1,"preview":"Provisional"])
+            precondition(desktop.caption.stringValue == "Provisional…" && !desktop.pin.isEnabled)
+        }
         desktop.update(["id":0,"epoch":0,"onset":2])
         precondition(desktop.presence.isVisible && desktop.caption.stringValue == "Last reply")
         precondition(!desktop.pointer.isVisible)

@@ -15,14 +15,14 @@ int main() try {
     media.vision.forward({at::zeros({media.height,media.width,3},at::device(at::kCUDA).dtype(at::kByte))});
     c10::cuda::getCurrentCUDAStream().synchronize();
     std::unique_ptr<qd::Session> session;
-    std::cout << R"({"event":"hello","version":1,"session":1,"model":"Realtime-Venus-Omni · GB10 native","block_ms":100,"profile_ms":{"live":100,"studio":100},"audio":"pcm16le","image":"png","rate":16000,"max_edge":1280})" << std::endl;
+    std::cout << R"({"event":"hello","version":1,"session":1,"model":"Realtime-Venus-Omni · GB10 native","block_ms":100,"profile_ms":{"live":100,"studio":100,"vision":100,"open":100,"fast":100,"responsive":100},"audio":"pcm16le","image":"png","rate":16000,"max_edge":1280})" << std::endl;
     // Private SSH stdio, three little-endian uint32 fields followed by payload.
     uint32_t header[3];
     while (std::cin.read(reinterpret_cast<char*>(header),sizeof(header))) {
         auto [op,id,len] = header;
-        if (op==1 && id<=1 && !len) {
+        if (op==1 && id<=5 && !len) {
             session.reset();
-            session = std::make_unique<qd::Session>(media,model,id==1);
+            session = std::make_unique<qd::Session>(media,model,id);
             std::cout << R"({"event":"ready","session":1,"block_ms":100})" << std::endl;
         } else if (session && op==2 && len && len<=8*1024*1024) {
             std::string bytes(len,'\0');

@@ -43,3 +43,21 @@ class NativeReportTests(unittest.TestCase):
         score = matched_decode([item]*len(changed), changed)
         self.assertEqual(score["packets"], 1)
         self.assertEqual(score["candidate_ms"]["p50"], 70)
+
+    def test_intermediate_frame_and_early_decision(self):
+        self.trace["profile"] = "responsive"
+        last = 0
+        for row in self.rows:
+            if row["seq"] == 53:
+                row.update(unit_closed=True, release=True)
+            if row["unit_closed"]:
+                row["observed_frames"] = list(range(last+1, row["frame"]+1))
+                last = row["frame"]
+        self.rows[51].update(first_preview_ms=5020, revoked=True)
+        self.rows[54]["first_preview_ms"] = 5350
+        report = motion(self.media, self.trace)
+        self.assertEqual(report["observations"], 80)
+        self.assertEqual(report["turns"]["first"]["preview_ms"], 350)
+        self.rows[4]["observed_frames"].pop(1)
+        with self.assertRaisesRegex(ValueError, "intermediate"):
+            motion(self.media, self.trace)
