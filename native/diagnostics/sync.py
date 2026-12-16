@@ -20,7 +20,7 @@ def schedule(packets, spans, mode):
         yield max(release, (i+1)*20)
 
 
-def replay(link, directory, name, mode, sync):
+def replay(link, directory, name, mode, sync, dialogue=False):
     media = directory/"media"
     spans = json.loads((media/f"{name}.json").read_text())
     pcm = (media/f"{name}.pcm").read_bytes()
@@ -53,7 +53,7 @@ def replay(link, directory, name, mode, sync):
         drain()
     if len(rows)*3200 != len(pcm):
         raise ValueError("Missing replies")
-    label = "sync" if sync else "revision"
+    label = "dialogue" if dialogue else "sync" if sync else "revision"
     (directory/f"{name}-{label}-{mode}.json").write_text(json.dumps(rows))
     return summarize(rows, sync)
 
@@ -161,22 +161,26 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--sync", action="store_true")
+    parser.add_argument("--dialogue", action="store_true", help="Replay the read-only conversation profile")
     parser.add_argument("--checks", action="store_true")
     parser.add_argument("--report", action="store_true", help="Summarize existing replays offline")
     parser.add_argument("--modes", nargs="+", choices=("paced", "delayed", "ahead"), default=["paced","delayed","ahead"])
     args = parser.parse_args()
+    if args.dialogue and (args.report or args.checks or args.sync):
+        parser.error("--dialogue runs a separate replay, use it alone with --modes")
     if args.report:
         print(json.dumps(report(args.directory), indent=2))
         raise SystemExit(0)
     if args.checks and not args.sync:
         parser.error("--checks requires --sync")
-    os.environ.update(QWENDIVE_NATIVE="1", QWENDIVE_REVISE="1", QWENDIVE_SYNC=str(int(args.sync)))
-    with connect() as engine:
+    sync = args.sync or args.dialogue
+    os.environ.update(QWENDIVE_NATIVE="1", QWENDIVE_REVISE="1", QWENDIVE_SYNC=str(int(sync)))
+    with connect(dialogue=args.dialogue) as engine:
         if args.checks:
             check_interruptions(engine, args.directory)
         for mode in ([] if args.checks else args.modes):
             for scene in ("search", "channel"):
-                result = replay(engine, args.directory, scene, mode, args.sync)
+                result = replay(engine, args.directory, scene, mode, sync, args.dialogue)
                 if mode=="ahead":
                     del result["close_ms"]
                 print(scene, mode, result, flush=True)

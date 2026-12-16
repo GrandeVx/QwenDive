@@ -20,9 +20,20 @@ The [installer](install.sh) refuses to overwrite an existing installation. It co
 
 ## Synchronized Mac control
 
-After installing [speech revision](#incremental-speech-revision), run `bash native/install-sync.sh` from the Mac. The installer places the C++ worker under `~/qwendive-native/sync` on the Spark and reuses the existing revised speech graph. It refuses to overwrite an installation. Launch [native-sync.command](../mac/native-sync.command) and look for “Controllo Mac · Sincronizzato”. Other launchers keep their existing behavior.
+After installing [speech revision](#incremental-speech-revision), run these commands on the Mac. Skip the first command if the synchronized control worker is already installed. Both installers refuse to overwrite existing profiles.
 
-This profile uses `--sync-media` with the five-block speech window. The client must continue sending 20 ms packets while waiting for results. At least one additional 100 ms hop is required before publication. A disconnected stream, a new voice onset or a superseded control can invalidate pending output. The Mac logs numeric timing and cancellation reasons only. See the [replay and limitations](../results/sync.md).
+```sh
+bash native/install-sync.sh
+bash native/install-sync.sh dialogue
+./mac/native-sync.command
+```
+
+Select a profile before sharing. Stop the session before switching. Both profiles transmit microphone audio and the entire selected display to the Spark. The Mac logs timing and state, without storing the audio, screen or answers.
+
+- **Conversazione · Solo lettura** opens by default. This worker lives in `~/qwendive-native/dialogue`. It reuses the synchronized media protocol with a separate tokenized `Streaming Omni Conversation.` prompt. It requires the original checkpoint tokenizer and installed tokenizers package at setup. The client accepts captions only. It never requests Accessibility or dispatches model commands. You can manually pin a caption.
+- **Controllo Mac · Sincronizzato** uses the original `~/qwendive-native/sync` worker and action prompt. Accessibility and confirmation are required for real clicks and field edits. The Mac ignores unsolicited output before the first acoustic onset. The original control worker may still store those tokens in its own history.
+
+The conversation worker uses `--sync-dialogue`. Before the first acoustic onset it processes the media normally and restricts the decoder to LISTEN at each 500 ms boundary. An onset is an energy threshold, so noise can trigger it. Afterwards Venus chooses whether to respond. Neither profile parses spoken commands or forces an answer. Both reuse the five-block speech window and need a further 100 ms of audio for synchronization. See the [replay and limitations](../results/sync.md).
 
 ## Incremental speech revision
 

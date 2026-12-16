@@ -2,12 +2,13 @@
 #include <ATen/Parallel.h>
 
 int main(int argc, char** argv) try {
-    const bool sync_media = argc==2 && std::string(argv[1])=="--sync-media";
+    const bool dialogue = argc==2 && std::string(argv[1])=="--sync-dialogue";
+    const bool sync_media = dialogue || (argc==2 && std::string(argv[1])=="--sync-media");
     unsigned window = sync_media ? 5 : 1;
     if (!sync_media && argc!=1) {
         TORCH_CHECK(argc==3 && std::string(argv[1])=="--audio-window" &&
                     std::string(argv[2]).size()==1 && argv[2][0]>='1' && argv[2][0]<='5',
-                    "Expected --audio-window 1..5 or --sync-media");
+                    "Expected --audio-window 1..5, --sync-media or --sync-dialogue");
         window = argv[2][0]-'0';
     }
     at::InferenceMode guard;
@@ -30,7 +31,7 @@ int main(int argc, char** argv) try {
         auto [op,id,len] = header;
         if (op==1 && id<=6 && !len) {
             session.reset();
-            session = std::make_unique<qd::Session>(media,model,id,window,sync_media);
+            session = std::make_unique<qd::Session>(media,model,id,window,sync_media,dialogue);
             std::cout << R"({"event":"ready","session":1,"block_ms":100})" << std::endl;
         } else if (session && op==2 && len && len<=8*1024*1024) {
             std::string bytes(len,'\0');

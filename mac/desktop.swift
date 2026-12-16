@@ -107,9 +107,10 @@ final class Desktop: NSObject, NSWindowDelegate {
     let toggle = NSButton()
     let profile = NSPopUpButton()
     let modes = ProcessInfo.processInfo.environment["QWENDIVE_CONTROL"] == "1"
-        ? [(ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1"
-            ? "Controllo Mac · Sincronizzato" : ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
-            ? "Controllo Mac · Audio rivisto" : "Controllo Mac · 500 ms", "actions")]
+        ? (ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1"
+            ? [("Conversazione · Solo lettura", "dialogue"), ("Controllo Mac · Sincronizzato", "actions")]
+            : [(ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
+                ? "Controllo Mac · Audio rivisto" : "Controllo Mac · 500 ms", "actions")])
         : ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
         ("Live HD · GB10 nativo", "live"), ("Continuo · pausa adattiva", "responsive"),
         ("Visione continua · 500 ms", "vision"), ("Autonomo · 500 ms", "open"),
@@ -132,7 +133,7 @@ final class Desktop: NSObject, NSWindowDelegate {
     let pointer = NSPanel(contentRect: NSRect(x:0,y:0,width:42,height:42),
                           styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
     var selectedMode: String { profile.selectedItem == nil ? "" : modes[profile.indexOfSelectedItem].1 }
-    var continuous: Bool { ["vision", "open", "fast", "responsive", "actions"].contains(selectedMode) }
+    var continuous: Bool { ["vision", "open", "fast", "responsive", "actions", "dialogue"].contains(selectedMode) }
     var liveHD: Bool { selectedMode == "live" || continuous }
     var previousCaption: (text: String, pinnable: Bool)?
     var sharedScreen: NSScreen? {
@@ -320,25 +321,41 @@ final class Desktop: NSObject, NSWindowDelegate {
         state.stringValue = "Schermo e microfono spenti"
         caption.stringValue = "Condividendo invii alla Spark l’intero monitor scelto e la voce. Puoi cambiare app mentre parli. Le risposte appaiono qui."
         stats.stringValue = "Solo osservazione   ·   Nessun clic o modifica"
-        if controlling {
-            window.title = "QwenDive   ·   Controllo Mac"
+        if modes.contains(where: { $0.1 == "actions" }) {
             window.styleMask.insert(.nonactivatingPanel)
-            pin.isHidden = true
-            erase.isHidden = true
             button(confirm,"Esegui clic",#selector(approve),13,16,207)
             button(reject,"Scarta",#selector(decline),224,16,209)
-            confirm.isEnabled = false
-            reject.isEnabled = false
-            caption.stringValue = "Condividi il monitor scelto e la voce con la Spark. Controlla il punto rosa. Ogni clic o scrittura richiede conferma."
-            stats.stringValue = "Azioni reali   ·   Esc interrompe il controllo"
-            if !AXIsProcessTrusted() || !CGPreflightPostEventAccess() {
-                stats.stringValue = "Serve Accessibilità per Terminale   ·   Clic con conferma"
-            }
+            profile.target = self
+            profile.action = #selector(selectProfile)
+            selectProfile()
         }
         window.center()
         window.orderFrontRegardless()
         NSApp.activate(ignoringOtherApps:true)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    @objc func selectProfile() {
+        guard !active else { return }
+        pin.isHidden = controlling
+        erase.isHidden = controlling
+        pin.isEnabled = false
+        confirm.isHidden = !controlling
+        reject.isHidden = !controlling
+        confirm.isEnabled = false
+        reject.isEnabled = false
+        if controlling {
+            window.title = "QwenDive   ·   Controllo Mac"
+            caption.stringValue = "Condividi il monitor scelto e la voce con la Spark. Controlla il punto rosa. Ogni clic o scrittura richiede conferma."
+            stats.stringValue = "Azioni reali   ·   Esc interrompe il controllo"
+            if !AXIsProcessTrusted() || !CGPreflightPostEventAccess() {
+                stats.stringValue = "Serve Accessibilità per Terminale   ·   Clic con conferma"
+            }
+        } else {
+            window.title = "QwenDive   ·   Conversazione"
+            caption.stringValue = "Condividi il monitor scelto e la voce con la Spark. Fai domande in inglese. Le risposte appaiono qui."
+            stats.stringValue = "Solo osservazione   ·   Nessun clic o modifica"
+        }
     }
 
     func showPresence() {
@@ -563,7 +580,8 @@ final class Desktop: NSObject, NSWindowDelegate {
         voiceUntil = ProcessInfo.processInfo.systemUptime + 0.4
         detail = 0
         hidePointer()
-        if answering && !liveHD {
+        if (answering && !liveHD) || selectedMode == "dialogue" ||
+            (controlling && ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1") {
             caption.stringValue = ""
             pin.isEnabled = false
             answering = false
@@ -586,7 +604,9 @@ final class Desktop: NSObject, NSWindowDelegate {
             caption.stringValue = liveHD
                 ? "Venus è sul bordo destro del monitor. Chiedi in inglese “Point to the title”. Il cerchio rosa indica il punto scelto."
                 : "Puoi fare una domanda in inglese su ciò che vedi."
-            if controlling {
+            if selectedMode == "dialogue" {
+                caption.stringValue = "Fai una domanda in inglese su ciò che vedi. Per proporre azioni passa a Controllo Mac dopo aver fermato la sessione."
+            } else if controlling {
                 caption.stringValue = "Parla in inglese. Il punto rosa mostra la proposta. Conferma o scarta. Esc interrompe il controllo."
             }
         case "error":
@@ -628,11 +648,12 @@ final class Desktop: NSObject, NSWindowDelegate {
                 caption.stringValue = "Ripetizione rilevata. Riparto con la domanda in corso e lo schermo attuale."
                 pin.isEnabled = false
             }
-            if let phase = msg["phase"] as? String {
+            if let phase = (msg["feedback"] ?? msg["phase"]) as? String {
                 if continuous {
                     if let frames = msg["observed_frames"] as? [Int], !frames.isEmpty { detail = frames.count }
                 } else if let tokens = msg["vision"] as? Int, tokens > 64 { detail = tokens }
                 let names = ["voice":"Voce rilevata", "thinking":"Elaboro", "retry":"Riprovo",
+                             "waiting":"Audio ricevuto",
                              "answer":"Risposta", "silent":"Nessuna risposta",
                              "stalled":"Risposta interrotta", "idle":"In ascolto"]
                 // Suppress short status flashes within a spoken sentence.
@@ -642,11 +663,16 @@ final class Desktop: NSObject, NSWindowDelegate {
                 let title = "● " + (names[visible] ?? "In ascolto") + "   ·   " + model
                 if state.stringValue != title { state.stringValue = title }
                 answering = phase == "answer"
-                if phase == "silent" && !pin.isEnabled {
+                if phase == "silent" && msg["feedback"] != nil {
+                    caption.stringValue = "Nessuna risposta da Venus. Il flusso è attivo. Puoi parlare di nuovo."
+                    pin.isEnabled = false
+                } else if phase == "silent" && !pin.isEnabled {
                     caption.stringValue = "Venus non ha risposto. Puoi parlare di nuovo."
                     pin.isEnabled = false
                 } else if phase == "stalled" {
-                    if msg["loop"] as? Bool == true {
+                    if msg["feedback"] != nil {
+                        if caption.stringValue.isEmpty { caption.stringValue = "Risposta incompleta. Puoi parlare di nuovo." }
+                    } else if msg["loop"] as? Bool == true {
                         caption.stringValue = "Venus si stava ripetendo. Puoi fare un’altra domanda."
                     } else if caption.stringValue.isEmpty { caption.stringValue = "Puoi parlare di nuovo." }
                     pin.isEnabled = false
@@ -692,6 +718,28 @@ Task { @MainActor in
     let desktop = Desktop()
     if CommandLine.arguments.contains("--control-check") {
         desktop.launch()
+        if desktop.selectedMode == "dialogue" {
+            precondition(desktop.confirm.isHidden && !desktop.pin.isHidden)
+            desktop.active = true
+            @MainActor func feedback(_ revision:Int, _ status:String, _ text:String? = nil) {
+                var msg: [String:Any] = ["id":0, "epoch":0, "revision":revision, "seq":1, "feedback":status]
+                if let text { msg["caption"] = text }
+                desktop.update(msg)
+            }
+            feedback(1, "answer", "Old answer")
+            feedback(2, "voice")
+            precondition(desktop.caption.stringValue.isEmpty && !desktop.pin.isEnabled)
+            feedback(2, "silent")
+            precondition(desktop.caption.stringValue.contains("Nessuna risposta"))
+            feedback(2, "answer", "Delayed answer")
+            feedback(2, "stalled")
+            precondition(desktop.state.stringValue.contains("interrotta") && !desktop.pin.isEnabled)
+            precondition(desktop.caption.stringValue == "Delayed answer")
+            desktop.active = false
+            desktop.profile.selectItem(at:1)
+            desktop.selectProfile()
+            precondition(!desktop.confirm.isHidden && desktop.pin.isHidden)
+        }
         precondition(desktop.controlling && !desktop.active && !desktop.confirm.isEnabled)
         desktop.active = true
         desktop.selected = CGMainDisplayID()

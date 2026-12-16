@@ -44,3 +44,5 @@ class SyncTests(unittest.TestCase):
                 patch("realtime.link.subprocess.Popen") as popen, patch("realtime.link.NativeLink"):
             with connect():
                 self.assertEqual(popen.call_args.args[0][-1], "bash qwendive-native/sync/run.sh")
+            with connect(dialogue=True):
+                self.assertEqual(popen.call_args.args[0][-1], "bash qwendive-native/dialogue/run.sh")

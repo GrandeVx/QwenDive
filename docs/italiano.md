@@ -8,6 +8,12 @@ QwenDive nasce per costruire un **motore di inferenza audio-video in tempo reale
 
 Se dici «le fatture di marzo» e poi «anzi, solo quelle pagate», spetta al modello conservare marzo e cambiare lo stato. [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/desktop/voice-flow.mjs) usa anche espressioni regolari in inglese e mandarino per decidere quando anticipare un passo. Ogni lingua e ogni nuova formulazione richiedono di estendere quelle regole. Nei profili live di Venus l'audio arriva al modello senza trascrizione intermedia, dizionari di comandi o regex per interpretare il parlato. Il software controlla il formato delle azioni, le coordinate e la validità della schermata. Le capacità linguistiche dipendono dal modello. Oggi le prove si concentrano sull'inglese.
 
+## Parlare con Venus
+
+Dopo aver [installato i due profili sincronizzati](../native/README.md#synchronized-mac-control), apri [il launcher](../mac/native-sync.command). **Conversazione · Solo lettura** invia alla Spark il monitor scelto e la voce quando premi **Condividi e parla**. Fai domande in inglese. Le risposte sono testuali. Puoi fissarle a mano sul monitor. Per passare alle azioni, premi **Ferma** e seleziona **Controllo Mac · Sincronizzato**. Il cambio inizia una nuova conversazione.
+
+Il pannello cancella la frase precedente quando rileva nuova voce. Dopo tre secondi di audio senza voce e senza testo mostra **Nessuna risposta**. Un frammento che Venus lascia in sospeso viene segnalato come **Risposta interrotta**. Una risposta tardiva può ancora arrivare. **Nuovo contesto** azzera la memoria del modello su richiesta.
+
 ## Controllare le app del Mac
 
 Apri [Controllo Mac](../mac/native-actions.command) e scegli il monitor. Per Terminale abilita **Registrazione schermo**, **Microfono** e **Accessibilità** in Impostazioni di Sistema → Privacy e sicurezza. Premi **Condividi e parla**. La Spark riceve la voce e l’intero monitor. Scegli un display senza informazioni sensibili.

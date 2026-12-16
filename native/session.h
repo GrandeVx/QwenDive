@@ -78,7 +78,7 @@ struct Session {
     std::deque<std::shared_ptr<Picture>> pinned;
     std::shared_ptr<Picture> submitted, latest;
     Screens changes;
-    const bool retain, autonomous, responsive, actions, sync_media;
+    const bool retain, autonomous, responsive, actions, sync_media, dialogue;
     const unsigned period, audio_window;
     Block input;
     Activity voice;
@@ -88,9 +88,10 @@ struct Session {
     int detailed = 0;
     std::thread sound, sight, writer;
 
-    Session(Encoders& e, Language& l, unsigned mode, unsigned window=1, bool sync=false) : enc(e), llm(l),
+    Session(Encoders& e, Language& l, unsigned mode, unsigned window=1, bool sync=false, bool wait_for_voice=false) : enc(e), llm(l),
         retain(mode>=2), autonomous(mode==3 || mode==4 || mode==6),
         responsive(mode==5), actions(mode==6), sync_media(sync && actions),
+        dialogue(sync_media && wait_for_voice),
         period(mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
         enc.reset();
         llm.reset(mode);
@@ -308,6 +309,7 @@ struct Session {
             const char* phase = a.active ? "voice" : pending_turn ? (started ? "answer" : "thinking") : "idle";
             // A synchronized unit always has the same prefill shape, even if a
             // later onset is already buffered. Roll back only generated IDs.
+            const bool before_voice = dialogue && !seen;
             bool forced = (!sync_media && revision!=seen) || (!autonomous && (a.active || !pending_turn || interrupted));
             bool listen = true, end = false, retry = false, revoked = false;
             int evicted = 0, count = 0;
@@ -375,7 +377,11 @@ struct Session {
                     // Leave room for both coordinates in the same model decision.
                     const int limit = actions ? 16 : 8;
                     for (int j=0; j<limit && revision==seen && !stopped; ++j) {
-                        int id = j==limit-1 || ((responsive || actions) && end) ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
+                        // Keep the normal prefill shape and KV grouping even
+                        // when only LISTEN is allowed before the first onset.
+                        int id = before_voice ? llm.listen :
+                            j==limit-1 || ((responsive || actions) && end) ? llm.chunk_end :
+                            choose(logits,recent,retry && j==0,body+text,end);
                         if (!responsive && !autonomous && id==llm.listen && speaking) id = llm.bos;
                         listen = id==llm.listen;
                         ++count;
@@ -493,7 +499,7 @@ struct Session {
                 << ",\"duplicate\":" << duplicate << ",\"recovered\":" << recovered
                 << ",\"observed_frames\":[" << observed << "],\"autonomous\":" << autonomous
                 << ",\"unit_closed\":" << close << ",\"deferred\":" << defer << ",\"voice\":" << a.active
-                << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << forced << ",\"retry\":" << retry
+                << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << (forced || (close && before_voice)) << ",\"retry\":" << retry
                 << ",\"interrupted\":" << interrupted << ",\"revoked\":" << revoked
                 << ",\"audio_tokens\":1,\"audio_window_blocks\":" << rows << ",\"image_tokens\":" << visual << ",\"output_tokens\":" << count
                 << ",\"sync_media\":" << sync_media << ",\"ahead_ms\":" << ahead << ",\"sync_wait_ms\":" << wait_ms

@@ -137,3 +137,54 @@ class NativeProtocol(unittest.TestCase):
             self.assertNotIn(text, log.call_args.args[0])
             if expected:
                 self.assertEqual(update["image_id"], link.previous.hex())
+
+    def test_synchronized_feedback_follows_media_and_accepts_late_answers(self):
+        from desktop import DialogueFeedback
+        feedback = DialogueFeedback()
+
+        def feed(seq, phase="idle", visible=False, end=False):
+            return feedback.update(dict(seq=seq, voice=phase=="voice", phase=phase, end=end), visible)
+
+        self.assertEqual(feed(10, "voice"), "voice")
+        self.assertEqual(feed(39, end=True), "waiting")  # empty terminator
+        self.assertEqual(feed(40), "silent")
+        self.assertEqual(feed(41, "answer", True), "answer")
+        self.assertEqual(feed(71, "stalled"), "stalled")
+        self.assertEqual(feed(72), "stalled")
+        self.assertEqual(feed(73, visible=True, end=True), "idle")
+        self.assertEqual(feed(105), "idle")
+
+    def test_synchronized_dialogue_is_read_only_and_ignores_startup_output(self):
+        from desktop import Session
+        from unittest.mock import Mock, patch
+        import hashlib
+        link = self.link()
+        link.frame = 1
+        link.previous = hashlib.sha256(b"image").digest()
+
+        def replay(session):
+            for i, (rev, text) in enumerate([(0, "Guess"), (0, "CLICK|1|2"), (1, "Hello"),
+                                             (1, "CLICK|1|2"), (1, "WRITE|7|9|Rome"),
+                                             (1, "POINT|7|9"), (1, "NOTE|test"), (1, "ERASE")], 1):
+                session.activity.revision = rev
+                yield (0, 0, 0, 0, rev, 0, dict(seq=i, text=text, end=True, committed_frame=1,
+                       held=False, listen=False, audio_tokens=1, image_tokens=64, prefill_ms=0,
+                       decode_ms=0, sync_media=True, phase="idle", voice=False))
+
+        for mode in ("actions", "dialogue"):
+            send = Mock()
+            session = Session(1, send, mode)
+            session.frame = b"image"
+            session.responses = lambda _: replay(session)
+            with patch("builtins.print"):
+                session.consume(link)
+            self.assertFalse(session.fault)
+            rows = [call.kwargs for call in send.call_args_list]
+            self.assertEqual(len(rows), 8)
+            self.assertEqual([r["caption"] for r in rows if "caption" in r], ["Hello"])
+            self.assertNotIn("proposal", rows[1])
+            if mode == "actions":
+                self.assertEqual(rows[3]["proposal"], "CLICK|1|2")
+            else:
+                for r in rows:
+                    self.assertFalse({"action", "proposal", "point", "note", "erase"} & r.keys())

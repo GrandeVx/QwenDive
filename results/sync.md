@@ -50,3 +50,20 @@ out=$(mktemp -d results/web/sync.XXXXXXXX)
 .venv/bin/python -m native.diagnostics.sync "$out" --sync --checks
 .venv/bin/python -m native.diagnostics.sync "$out" --report
 ```
+
+## Conversation and control
+
+A follow-up on the same GB10 separated the stock Venus conversation prompt from the Mac action prompt. Both workers keep the five-hop speech encoder and the 500 ms decision boundary. In conversation mode the decoder chooses LISTEN before the first acoustic onset, using the same prefill and cache grouping as a normal LISTEN. This prevents a generated suggestion from entering the initial history. The restriction ends at the first onset. Noise may trigger it. There is no speech transcription, automatic reset, forced answer or fallback model.
+
+The synchronized Mac panel clears its previous caption on each new acoustic onset. After 30 acknowledged quiet hops without visible output it reports no response. A stalled fragment remains visible with an interruption label. Later text can still arrive. This is feedback about the stream. It cannot determine whether the user asked a question.
+
+### What the replays showed
+
+One run per condition with synthetic English audio. No microphone, real screen capture or input events. The two profiles differ in both instructions and startup behavior. These are exploratory observations.
+
+- **Static channel.** The installed conversation worker returned 742 and 12. It garbled and repeated the channel name, including the correct words “Ocean Studio”. The Mac controller received all 191 acknowledgments including the final synchronization hop. There was no text before the first onset. The corresponding control smoke test generated 21 characters before speech. The client withheld them from the screen, but they remained in the control worker's history.
+- **Static hotels.** The conversation worker skipped the first question, then said the search field was empty despite the visible words “Hotels in Rome”. It named Hotel Luna and repeated it.
+- **Changing screens.** A synthetic counter advanced every 400 ms in the same two scenes. With one audio hop ahead, Venus read “Hotels in Rome” and described the booking interface. It left the channel name unfinished and missed the first hotel. A moving counter can change the answers.
+- **New customer list.** A separate paced replay used the four questions from [realtime_check.py](../lab/realtime_check.py). In conversation mode the first answer stopped at “The first customer's”. Venus returned Olivia Green when asked for the last customer, then correctly read Sarah White and Oliver Clark after the list changed. Control mode suggested a click before speech, identified the first two names and gave no text after the change.
+
+The two profiles failed on different questions. These runs do not establish an overall accuracy improvement. To repeat the static conversation run with the same media directory as above after installing both profiles, use `.venv/bin/python -m native.diagnostics.sync "$out" --dialogue --modes paced`. The output files use a separate `-dialogue-` suffix.

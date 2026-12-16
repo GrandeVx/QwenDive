@@ -53,6 +53,10 @@ The [native inference path](native/README.md) runs speech, vision, scheduling, m
 
 After provisioning below, run `bash native/install.sh` once on the Mac. Choose **6** or **7** in the launcher, or run `./demo.command native-studio` or `./demo.command native-desktop`. The two original modes keep the reference backend. Read the [end-to-end measurements and failed tasks](results/runtime.md) before relying on model output.
 
+### Talk about the screen
+
+After [installing the synchronized workers](native/README.md#synchronized-mac-control), open [the synchronized launcher](mac/native-sync.command). **Conversazione · Solo lettura** starts a read-only session when you share. It sends the selected display and microphone audio directly to Venus on your Spark. Ask questions in English. Answers can be wrong, delayed or incomplete. Stop sharing to switch to **Controllo Mac · Sincronizzato** for individually approved actions. See the [replay results](results/sync.md#conversation-and-control).
+
 ### Control your Mac
 
 Open [Controllo Mac](mac/native-actions.command) or run `./demo.command native-actions` after installing the current native worker. Select a display and press **Condividi e parla**. The app needs Screen Recording, Microphone and Accessibility permissions for Terminal. The entire selected display and microphone audio go to your Spark.

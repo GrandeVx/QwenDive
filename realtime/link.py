@@ -184,11 +184,15 @@ class NativeLink(Link):
 
 
 @contextmanager
-def connect(on_open=None):
+def connect(on_open=None, *, dialogue=False):
     host = os.environ.get("OMNI_HOST", "qwendive-spark")
     native = os.environ.get("QWENDIVE_NATIVE") == "1"
     command = "bash qwendive-native/run.sh" if native else "python3 -u qwendive-realtime/connect.py"
-    if native and os.environ.get("QWENDIVE_SYNC") == "1":
+    if dialogue:
+        if not native or os.environ.get("QWENDIVE_SYNC") != "1":
+            raise ValueError("Conversazione disponibile solo con il motore sincronizzato")
+        command = "bash qwendive-native/dialogue/run.sh"
+    elif native and os.environ.get("QWENDIVE_SYNC") == "1":
         command = "bash qwendive-native/sync/run.sh"
     elif native and os.environ.get("QWENDIVE_REVISE") == "1":
         command = "bash qwendive-native/revision/run.sh"

@@ -101,9 +101,35 @@ class Turns:
         return result
 
 
+class DialogueFeedback:
+    """Track visible responses in media time, independently of decoder LISTENs."""
+    def __init__(self):
+        self.last_voice = None
+        self.status = "waiting"
+
+    def update(self, reply, visible):
+        seq = reply["seq"]  # one synchronized acknowledgment per 100 ms
+        if self.last_voice is None or reply["voice"]:
+            self.last_voice = seq
+        if visible:
+            self.status = "idle" if reply["end"] else "answer"
+        elif reply["phase"] == "stalled" or (self.status == "answer" and reply.get("revoked")):
+            self.status = "stalled"
+        elif self.status == "answer" and reply["end"]:
+            self.status = "idle"
+        elif self.status == "waiting" and seq - self.last_voice >= 30:
+            self.status = "silent"
+        return "voice" if reply["voice"] else self.status
+
+
 class Session:
     def __init__(self, number, send, profile="default"):
         self.number = number
+        # Both synchronized launchers use the same media protocol. The
+        # conversation worker has a separate prompt and a captions-only client.
+        self.dialogue = profile == "dialogue"
+        if self.dialogue:
+            profile = "actions"
         self.observer = profile in OBSERVATION or profile == "live"
         self.retain = profile in OBSERVATION or profile == "actions"
         self.progressive = profile in PROGRESSIVE
@@ -262,6 +288,7 @@ class Session:
         studio = self.profile in ("studio", "actions")
         live = self.observer or studio
         turns = Turns(live, studio)
+        feedback = DialogueFeedback()
         previous_epoch = previous_revision = 0
         try:
             for epoch, captured, begin, high, revision, stage_ms, reply in self.responses(link):
@@ -269,6 +296,8 @@ class Session:
                 if self.done.is_set() or epoch != self.epoch:
                     continue
                 stale = self.activity is not None and revision != self.activity.revision
+                if previous_epoch != epoch or previous_revision != revision:
+                    feedback = DialogueFeedback()
                 if (stale or reply.get("interrupted") or previous_epoch != epoch
                         or (live and previous_revision != revision)):
                     turns = Turns(live, studio)
@@ -296,7 +325,11 @@ class Session:
                 stats["held"] = reply["held"]
                 stats["text_chars"] = len(reply["text"])
                 stats["end"] = reply["end"]
-                update = {} if stale or reply.get("revoked") else turns.update(reply)
+                sync = reply.get("sync_media")
+                suppressed = stale or reply.get("revoked") or (sync and not revision)
+                update = {} if suppressed else turns.update(reply)
+                if self.dialogue:
+                    update = {k: v for k, v in update.items() if k == "caption"}
                 if ("point" in update or "action" in update) and (reply["committed_frame"] != link.frame
                                           or not self.frame or hashlib.sha256(self.frame).digest() != link.previous):
                     update = dict(point_missing=True)
@@ -316,6 +349,9 @@ class Session:
                 if self.observer:
                     stats.update(point_sent="point" in update, point_rejected="point_missing" in update,
                                  overlays_shown=self.shown)
+                if sync and not stale:
+                    stats["dialogue"] = self.dialogue
+                    stats["feedback"] = feedback.update(reply, bool(update)) if revision else "idle"
                 print(json.dumps(stats), flush=True)
                 self.send(id=self.number, epoch=epoch, **stats, **update)
         except Exception as error:
@@ -323,7 +359,7 @@ class Session:
 
     def run(self):
         try:
-            with connect(self.opened) as link:
+            with connect(self.opened, dialogue=self.dialogue) as link:
                 if self.done.is_set():
                     return
                 link.start(self.profile, adaptive=self.adaptive)
