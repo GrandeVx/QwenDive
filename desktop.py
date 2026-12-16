@@ -104,8 +104,8 @@ class Turns:
 class Session:
     def __init__(self, number, send, profile="default"):
         self.number = number
-        self.retain = profile in OBSERVATION
-        self.observer = self.retain or profile == "live"
+        self.observer = profile in OBSERVATION or profile == "live"
+        self.retain = profile in OBSERVATION or profile == "actions"
         self.progressive = profile in PROGRESSIVE
         self.split = self.progressive or profile in ("split", "split-prefix")
         self.last_video = None
@@ -259,8 +259,9 @@ class Session:
                 stage_ms = 0
 
     def consume(self, link):
-        live = self.observer or self.profile == "studio"
-        turns = Turns(live, self.profile == "studio")
+        studio = self.profile in ("studio", "actions")
+        live = self.observer or studio
+        turns = Turns(live, studio)
         previous_epoch = previous_revision = 0
         try:
             for epoch, captured, begin, high, revision, stage_ms, reply in self.responses(link):
@@ -270,7 +271,7 @@ class Session:
                 stale = self.activity is not None and revision != self.activity.revision
                 if (stale or reply.get("interrupted") or previous_epoch != epoch
                         or (live and previous_revision != revision)):
-                    turns = Turns(live, self.profile == "studio")
+                    turns = Turns(live, studio)
                 previous_epoch, previous_revision = epoch, revision
                 if reply.get("partial"):
                     if not stale and self.profile == "responsive" and not self.activity.active:
@@ -300,6 +301,14 @@ class Session:
                     update = dict(point_missing=True)
                 if self.profile == "studio" and ("point" in update or "action" in update):
                     update["decision_hash"] = link.previous
+                if self.profile == "actions" and "action" in update:
+                    command = update.pop("action")
+                    kind, *args = command.split("|", 3)
+                    if kind == "POINT":
+                        update["point"] = list(map(int, args))
+                    elif kind in ("CLICK", "WRITE"):
+                        update["proposal"] = command
+                        update["image_id"] = link.previous.hex()
                 if self.profile not in ("notes", "fp8-notes"):
                     update.pop("note", None)
                     update.pop("erase", None)

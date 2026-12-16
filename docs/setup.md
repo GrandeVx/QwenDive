@@ -58,7 +58,7 @@ Both axes use integers from 0 to 1000 starting at the top left. Text is literal.
 
 ### Desktop
 
-Run `./demo.command desktop`. Select a display, leave **Live HD · puntatore** selected, then press **Condividi e parla**. macOS may require Screen Recording and Microphone access for Terminal. Use **Ferma** to stop and **Nuovo contesto** to reset conversation state. **Fissa risposta** and **Rimuovi ultima** manage local notes. The separate experimental voice-note profile accepts model note commands. The desktop pointer is an overlay. This client has no system click or typing executor.
+Run `./demo.command desktop`. Select a display, leave **Live HD · puntatore** selected, then press **Condividi e parla**. macOS may require Screen Recording and Microphone access for Terminal. Use **Ferma** to stop and **Nuovo contesto** to reset conversation state. **Fissa risposta** and **Rimuovi ultima** manage local notes. The separate experimental voice-note profile accepts model note commands. The desktop pointer is an overlay. This launcher is observation only. The separate [Mac control launcher](../mac/native-actions.command) requires Accessibility and the [updated native worker](../native/README.md#mac-control). Each confirmed click or edit acts in a real app.
 
 The entire selected monitor, including notifications and other windows, can reach the GPU host. System playback audio is excluded. The two launchers write timing, counters, audio levels and lengths under ignored `results/web/realtime/`. They do not save live audio, screenshots or caption text there. Research runners have different policies and can save screenshots, text and traces. Use fictional data for those.
 

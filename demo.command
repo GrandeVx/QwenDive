@@ -11,15 +11,16 @@ if [[ -z "$mode" ]]; then
     printf '3  Desktop · microphone and one display, observation only\n'
     printf '4  Check installation · no recording\n'
     printf '5  Test Studio actions · no model or microphone\n\n'
-    printf '6  Native Studio · GB10 C++/CUDA\n7  Native Desktop · GB10 C++/CUDA\n\n'
+    printf '6  Native Studio · GB10 C++/CUDA\n7  Native Desktop · GB10 C++/CUDA\n8  Control Mac · approve each real click or field edit\n\n'
     read -r -p "Select [1] " mode
 fi
 case "${mode:-1}" in
+    8|native-actions) export QWENDIVE_NATIVE=1 QWENDIVE_CONTROL=1; mode=desktop ;;
     6|native-studio) export QWENDIVE_NATIVE=1; mode=studio ;;
     7|native-desktop) export QWENDIVE_NATIVE=1; mode=desktop ;;
     1|offline) exec open fixtures/studio/index.html ;;
     2|studio|3|desktop|4|doctor|5|check) ;;
-    *) echo "Use offline, studio, desktop, native-studio, native-desktop, doctor or check."; exit 2 ;;
+    *) echo "Use offline, studio, desktop, native-studio, native-desktop, native-actions, doctor or check."; exit 2 ;;
 esac
 if [[ ! -x .venv/bin/python ]]; then
     echo "Run bash setup.sh mac in the project directory first."

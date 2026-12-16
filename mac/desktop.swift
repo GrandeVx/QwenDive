@@ -1,6 +1,64 @@
 #!/usr/bin/env swift
 import AppKit
 import ScreenCaptureKit
+import ApplicationServices
+import CryptoKit
+
+struct Proposal {
+    let xy: [Int]
+    let text: String?
+
+    init?(_ command: String) {
+        let p = command.split(separator:"|",maxSplits:3,omittingEmptySubsequences:false)
+        guard (p.count == 3 && p[0] == "CLICK") || (p.count == 4 && p[0] == "WRITE"),
+              let x = Int(p[1]), let y = Int(p[2]), (0...1000).contains(x), (0...1000).contains(y) else { return nil }
+        xy = [x,y]
+        text = p.count == 4 ? String(p[3]) : nil
+        if let text, text.isEmpty || text.count > 96 ||
+            text.rangeOfCharacter(from:.controlCharacters) != nil { return nil }
+    }
+
+    // Quartz's vertical axis points down. Never target a neighbouring monitor.
+    func location(_ rect:CGRect) -> CGPoint {
+        CGPoint(x:rect.minX + min(rect.width-1,CGFloat(xy[0])*rect.width/1000),
+                y:rect.minY + min(rect.height-1,CGFloat(xy[1])*rect.height/1000))
+    }
+
+    func apply(at p:CGPoint) -> String {
+        guard AXIsProcessTrusted(), CGPreflightPostEventAccess() else { return "Accessibilità non disponibile." }
+        if let text {
+            // Replace an editable value directly. Never type into an unknown keyboard focus.
+            var element: AXUIElement?
+            guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(),Float(p.x),Float(p.y),&element) == .success,
+                  let element else { return "Nessun campo accessibile in quel punto." }
+            func attribute(_ key:String) -> String? {
+                var value: CFTypeRef?
+                guard AXUIElementCopyAttributeValue(element,key as CFString,&value) == .success else { return nil }
+                return value as? String
+            }
+            guard let role = attribute(kAXRoleAttribute), [kAXTextFieldRole,kAXTextAreaRole].contains(role),
+                  attribute(kAXSubroleAttribute) != kAXSecureTextFieldSubrole else {
+                return "Il punto non corrisponde a un campo di testo modificabile."
+            }
+            guard AXUIElementSetAttributeValue(element,kAXValueAttribute as CFString,text as CFString) == .success else {
+                return "L’app ha rifiutato la scrittura."
+            }
+            return "Valore del campo sostituito."
+        }
+        guard let down = CGEvent(mouseEventSource:nil,mouseType:.leftMouseDown,mouseCursorPosition:p,mouseButton:.left),
+              let up = CGEvent(mouseEventSource:nil,mouseType:.leftMouseUp,mouseCursorPosition:p,mouseButton:.left),
+              CGWarpMouseCursorPosition(p) == .success else { return "Clic non inviato." }
+        down.flags = []
+        up.flags = []
+        down.setIntegerValueField(.mouseEventClickState,value:1)
+        up.setIntegerValueField(.mouseEventClickState,value:1)
+        down.post(tap:.cghidEventTap)
+        up.post(tap:.cghidEventTap)
+        return "Clic inviato. Verifica il risultato nell’app."
+    }
+}
+
+
 
 func pointerPosition(_ xy: [Int], in area: CGRect) -> CGPoint? {
     guard xy.count == 2, xy.allSatisfy({ (0...1000).contains($0) }) else { return nil }
@@ -13,6 +71,12 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(pointerPosition([250, 600], in: area) == CGPoint(x: -1200, y: 440))
     precondition(pointerPosition([1000, 0], in: area) == CGPoint(x: 0, y: 980))
     precondition(pointerPosition([-1, 200], in: area) == nil)
+    let offset = CGRect(x:-1600,y:-80,width:1600,height:900)
+    precondition(Proposal("CLICK|250|600")?.location(offset) == CGPoint(x:-1200,y:460))
+    precondition(Proposal("CLICK|1000|1000")?.location(offset) == CGPoint(x:-1,y:819))
+    precondition(Proposal("WRITE|500|200|Hello")?.text == "Hello")
+    precondition(Proposal("CLICK|-1|200") == nil && Proposal("CLICK|500|300|extra") == nil)
+    precondition(Proposal("WRITE|900|20|a\nb") == nil && Proposal("WRITE|5|1001|test") == nil)
     print("Pointer mapping OK")
     exit(0)
 }
@@ -42,7 +106,9 @@ final class Desktop: NSObject, NSWindowDelegate {
     let display = NSPopUpButton()
     let toggle = NSButton()
     let profile = NSPopUpButton()
-    let modes = ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
+    let modes = ProcessInfo.processInfo.environment["QWENDIVE_CONTROL"] == "1"
+        ? [("Controllo Mac · 500 ms", "actions")]
+        : ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
         ("Live HD · GB10 nativo", "live"), ("Continuo · pausa adattiva", "responsive"),
         ("Visione continua · 500 ms", "vision"), ("Autonomo · 500 ms", "open"),
         ("Autonomo · 200 ms · lab", "fast")
@@ -64,7 +130,7 @@ final class Desktop: NSObject, NSWindowDelegate {
     let pointer = NSPanel(contentRect: NSRect(x:0,y:0,width:42,height:42),
                           styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
     var selectedMode: String { profile.selectedItem == nil ? "" : modes[profile.indexOfSelectedItem].1 }
-    var continuous: Bool { ["vision", "open", "fast", "responsive"].contains(selectedMode) }
+    var continuous: Bool { ["vision", "open", "fast", "responsive", "actions"].contains(selectedMode) }
     var liveHD: Bool { selectedMode == "live" || continuous }
     var previousCaption: (text: String, pinnable: Bool)?
     var sharedScreen: NSScreen? {
@@ -89,6 +155,76 @@ final class Desktop: NSObject, NSWindowDelegate {
     var lag = 0
     var seen = 0
     var received = 0
+
+    var controlling: Bool { selectedMode == "actions" }
+    let confirm = NSButton()
+    let reject = NSButton()
+    var proposal: Proposal?
+    var stopMonitor: Any?
+    var localStop: Any?
+    var sourceBounds = CGRect.zero
+
+    func cancelProposal(_ reason:String = "") {
+        guard proposal != nil else { return }
+        proposal = nil
+        caption.toolTip = nil
+        caption.font = .systemFont(ofSize:17, weight:.medium)
+        confirm.isEnabled = false
+        reject.isEnabled = false
+        hidePointer()
+        if !reason.isEmpty { caption.stringValue = reason }
+    }
+
+    @objc func decline() { cancelProposal("Proposta scartata.") }
+
+    func targetVisible(_ action: Proposal) -> Bool {
+        guard let screen = sharedScreen, sourceBounds == CGDisplayBounds(selected),
+              let p = pointerPosition(action.xy,in:screen.frame) else { return false }
+        return !([window]+notes).contains { $0.isVisible && $0.frame.insetBy(dx:-2,dy:-2).contains(p) }
+    }
+
+    func propose(_ command:String, imageID:String?) {
+        guard active, controlling, proposal == nil, let action = Proposal(command), let frame = lastFrame,
+              SHA256.hash(data:frame).map({String(format:"%02x",$0)}).joined() == imageID else { return }
+        guard targetVisible(action) else {
+            caption.stringValue = "Punto coperto dal pannello o da una nota. Spostali e riprova."
+            return
+        }
+        indicate(action.xy)
+        expiry?.cancel()
+        proposal = action
+        caption.stringValue = action.text.map { "Sostituisci il campo nel punto rosa con «\($0)»" }
+            ?? "Clic singolo nel punto rosa. Verifica la posizione prima di confermare."
+        if let text = action.text {
+            caption.toolTip = text
+            caption.font = .systemFont(ofSize:14, weight:.medium)
+        }
+        confirm.title = action.text == nil ? "Esegui clic" : "Sostituisci testo"
+        confirm.isEnabled = true
+        reject.isEnabled = true
+        expiry = Task {
+            try? await Task.sleep(nanoseconds:12_000_000_000)
+            if !Task.isCancelled { cancelProposal("Proposta scaduta.") }
+        }
+    }
+
+    @objc func approve() {
+        guard active, controlling, let action = proposal else { return }
+        guard pointer.isVisible, targetVisible(action) else { decline(); return }
+        let p = action.location(sourceBounds)
+        cancelProposal()
+        caption.stringValue = action.apply(at:p)
+    }
+
+    func monitorEscape() {
+        stopMonitor = NSEvent.addGlobalMonitorForEvents(matching:.keyDown) { [weak self] event in
+            if event.keyCode == 53 { self?.stop("Controllo interrotto") }
+        }
+        localStop = NSEvent.addLocalMonitorForEvents(matching:.keyDown) { [weak self] event in
+            if event.keyCode == 53 { self?.stop("Controllo interrotto"); return nil }
+            return event
+        }
+    }
 
     func configurePointer() {
         for panel in [presence, pointer] {
@@ -157,8 +293,8 @@ final class Desktop: NSObject, NSWindowDelegate {
         place(meter,350,273,70,10)
         place(display,14,225,253,32)
         profile.addItems(withTitles:modes.map { $0.0 })
-        if ProcessInfo.processInfo.environment["QWENDIVE_RESPONSIVE"] == "1",
-           let i = modes.firstIndex(where: { $0.1 == "responsive" }) {
+        if ProcessInfo.processInfo.environment["QWENDIVE_CONTINUOUS"] == "1",
+           let i = modes.firstIndex(where: { $0.1 == "open" }) {
             profile.selectItem(at: i)
         }
         place(profile,14,188,253,32)
@@ -182,6 +318,21 @@ final class Desktop: NSObject, NSWindowDelegate {
         state.stringValue = "Schermo e microfono spenti"
         caption.stringValue = "Condividendo invii alla Spark l’intero monitor scelto e la voce. Puoi cambiare app mentre parli. Le risposte appaiono qui."
         stats.stringValue = "Solo osservazione   ·   Nessun clic o modifica"
+        if controlling {
+            window.title = "QwenDive   ·   Controllo Mac"
+            window.styleMask.insert(.nonactivatingPanel)
+            pin.isHidden = true
+            erase.isHidden = true
+            button(confirm,"Esegui clic",#selector(approve),13,16,207)
+            button(reject,"Scarta",#selector(decline),224,16,209)
+            confirm.isEnabled = false
+            reject.isEnabled = false
+            caption.stringValue = "Condividi il monitor scelto e la voce con la Spark. Controlla il punto rosa. Ogni clic o scrittura richiede conferma."
+            stats.stringValue = "Azioni reali   ·   Esc interrompe il controllo"
+            if !AXIsProcessTrusted() || !CGPreflightPostEventAccess() {
+                stats.stringValue = "Serve Accessibilità per Terminale   ·   Clic con conferma"
+            }
+        }
         window.center()
         window.orderFrontRegardless()
         NSApp.activate(ignoringOtherApps:true)
@@ -234,6 +385,16 @@ final class Desktop: NSObject, NSWindowDelegate {
         if active { stop("Sessione terminata"); return }
         guard let id = display.selectedItem?.representedObject as? NSNumber else { return }
         selected = id.uint32Value
+        if controlling {
+            guard AXIsProcessTrusted(), CGPreflightPostEventAccess() else {
+                _ = CGRequestPostEventAccess()
+                state.stringValue = "Accessibilità richiesta"
+                caption.stringValue = "Abilita Terminale in Impostazioni di Sistema → Privacy e sicurezza → Accessibilità. Poi riapri il launcher."
+                return
+            }
+            sourceBounds = CGDisplayBounds(selected)
+            monitorEscape()
+        }
         serial += 1
         active = true
         epoch = 0
@@ -260,6 +421,7 @@ final class Desktop: NSObject, NSWindowDelegate {
 
     @objc func newContext() {
         guard active && reset.isEnabled else { return }
+        cancelProposal()
         hidePointer()
         detail = 0
         previousCaption = nil
@@ -274,6 +436,9 @@ final class Desktop: NSObject, NSWindowDelegate {
     }
 
     func stop(_ message:String) {
+        cancelProposal("Controllo interrotto.")
+        if let stopMonitor { NSEvent.removeMonitor(stopMonitor); self.stopMonitor = nil }
+        if let localStop { NSEvent.removeMonitor(localStop); self.localStop = nil }
         if active { emit("stop") }
         active = false
         presence.orderOut(nil)
@@ -347,7 +512,7 @@ final class Desktop: NSObject, NSWindowDelegate {
             config.width = Int(Double(screen.width)*scale)
             config.height = Int(Double(screen.height)*scale)
             config.queueDepth = 3
-            config.showsCursor = true
+            config.showsCursor = !controlling
             config.capturesAudio = false
             config.pixelFormat = kCVPixelFormatType_32BGRA
             config.minimumFrameInterval = CMTime(value:1,timescale:5)
@@ -364,7 +529,10 @@ final class Desktop: NSObject, NSWindowDelegate {
                 let image = CIImage(cvImageBuffer:buffer)
                 guard let cg = context.createCGImage(image,from:image.extent),
                       let png = NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:]) else { break }
-                if pointer.isVisible && png != lastFrame { hidePointer() }
+                if png != lastFrame {
+                    cancelProposal("Schermata cambiata. Proposta scartata.")
+                    if pointer.isVisible { hidePointer() }
+                }
                 lastFrame = png
                 seen += 1
                 emit("frame",data:png.base64EncodedString())
@@ -388,6 +556,7 @@ final class Desktop: NSObject, NSWindowDelegate {
 
     func voiceOnset(_ number:Int) {
         dismissPreview()
+        cancelProposal("Nuova voce. Proposta scartata.")
         revision = number
         voiceUntil = ProcessInfo.processInfo.systemUptime + 0.4
         detail = 0
@@ -415,6 +584,9 @@ final class Desktop: NSObject, NSWindowDelegate {
             caption.stringValue = liveHD
                 ? "Venus è sul bordo destro del monitor. Chiedi in inglese “Point to the title”. Il cerchio rosa indica il punto scelto."
                 : "Puoi fare una domanda in inglese su ciò che vedi."
+            if controlling {
+                caption.stringValue = "Parla in inglese. Il punto rosa mostra la proposta. Conferma o scarta. Esc interrompe il controllo."
+            }
         case "error":
             stop("Sessione interrotta")
             caption.stringValue = msg["message"] as? String ?? "Connessione non disponibile"
@@ -444,6 +616,7 @@ final class Desktop: NSObject, NSWindowDelegate {
                 guard current >= revision, msg["stale"] as? Bool != true else { return }
                 if current > revision { voiceOnset(current) }
             }
+            if proposal != nil { return }
             dismissPreview()
             if msg["recovered"] as? Bool == true {
                 caption.stringValue = "Ripetizione rilevata. Riparto con la domanda in corso e lo schermo attuale."
@@ -480,6 +653,10 @@ final class Desktop: NSObject, NSWindowDelegate {
                 state.stringValue = "● " + mode + "   ·   " + model
             }
         }
+        if let command = msg["proposal"] as? String {
+            propose(command,imageID:msg["image_id"] as? String)
+            return
+        }
         if let xy = msg["point"] as? [Int] { indicate(xy) }
         if msg["point_missing"] as? Bool == true {
             caption.stringValue = "Coordinate non valide o schermata cambiata. Riprova a schermo fermo."
@@ -493,6 +670,10 @@ final class Desktop: NSObject, NSWindowDelegate {
         if msg["erase"] as? Bool == true { removeLast() }
         if let peak = msg["peak"] as? Int {
             meter.doubleValue = min(1,sqrt(Double(peak)/11000))
+            if controlling {
+                stats.stringValue = "Esc ferma   ·   Blocchi \(received)   ·   Coda \(msg["pending"] as? Int ?? 0)   ·   \(lag) ms"
+                return
+            }
             let vision = continuous ? "Frame per blocco \(detail)" : (detail > 0 ? "HD \(detail) token" : "Video \(seen)")
             stats.stringValue = "\(vision)   ·   Blocchi \(received)   ·   Coda \(msg["pending"] as? Int ?? 0)   ·   \(lag) ms"
         }
@@ -503,6 +684,27 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 Task { @MainActor in
     let desktop = Desktop()
+    if CommandLine.arguments.contains("--control-check") {
+        desktop.launch()
+        precondition(desktop.controlling && !desktop.active && !desktop.confirm.isEnabled)
+        desktop.active = true
+        desktop.selected = CGMainDisplayID()
+        desktop.sourceBounds = CGDisplayBounds(desktop.selected)
+        desktop.lastFrame = Data("frame".utf8)
+        let digest = SHA256.hash(data:desktop.lastFrame!).map { String(format:"%02x",$0) }.joined()
+        desktop.propose("CLICK|100|100",imageID:"wrong")
+        precondition(desktop.proposal == nil)
+        desktop.propose("CLICK|100|100",imageID:digest)
+        precondition(desktop.pointer.isVisible && desktop.confirm.isEnabled)
+        desktop.propose("WRITE|100|100|unexpected",imageID:digest)
+        precondition(desktop.proposal?.text == nil)
+        desktop.voiceOnset(1)
+        precondition(desktop.proposal == nil && !desktop.confirm.isEnabled && !desktop.pointer.isVisible)
+        desktop.active = false
+        print("Control panel OK")
+        app.terminate(nil)
+        return
+    }
     if CommandLine.arguments.contains("--overlay-test") {
         desktop.configurePointer()
         desktop.profile.addItems(withTitles:desktop.modes.map { $0.0 })

@@ -19,7 +19,7 @@ We are developing the runtime on NVIDIA GB10 with Realtime-Venus-Omni. We want t
 | [Skydive](https://openai.com/index/meet-skydive/) | Live desktop video continues during actions. Speech enters GPT‑6.1 Terra as audio tokens. | The agent can click, type, navigate and annotate while the user gives feedback. |
 | [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) | Changed screenshots and partial transcripts feed a planner and a fast decision model. | A safety gate checks streamed commands before the Mac executor acts. |
 | [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/docs/performance.md#duplex-controls) | Local speech recognition supplies partial transcripts alongside screenshots. | A controller can release a stable spoken step early. Dual mode adds independent checks. |
-| **QwenDive today** | One local model receives native audio and changed screenshots. Its encoders run independently and share one ordered language history. | The Mac renders captions and a pointer. Clicks and edits are confined to Studio. |
+| **QwenDive today** | One local model receives native audio and changed screenshots. Its encoders run independently and share one ordered language history. | The Mac previews coordinates. A separate control launcher offers real clicks and field edits after individual approval. |
 
 The table compares documented approaches. OpenAI’s internal scheduler and cache design are unknown to us. The speedups above are OpenAI’s own measurements. We have no head-to-head benchmark.
 
@@ -53,7 +53,13 @@ The [native inference path](native/README.md) runs speech, vision, scheduling, m
 
 After provisioning below, run `bash native/install.sh` once on the Mac. Choose **6** or **7** in the launcher, or run `./demo.command native-studio` or `./demo.command native-desktop`. The two original modes keep the reference backend. Read the [end-to-end measurements and failed tasks](results/runtime.md) before relying on model output.
 
-For the latest experiment, launch [native-continuous.command](mac/native-continuous.command). It selects **Continuo · pausa adattiva** in Native Desktop. Audio and video keep flowing while you speak. A detected pause opens one response window. Two identical replies or a detected loop within an answer trigger a fresh conversation on the next voice onset. This can discard useful context even when the answer was correct. Provisional text streams to the Mac. The profile keeps more short-lived changes at lower spatial detail than Live HD. In a small [GB10 test](results/continuity.md), an earlier version recalled all three names shown for 200 ms. The two unguided modes are available for comparison.
+### Control your Mac
+
+Open [Controllo Mac](mac/native-actions.command) or run `./demo.command native-actions` after installing the current native worker. Select a display and press **Condividi e parla**. The app needs Screen Recording, Microphone and Accessibility permissions for Terminal. The entire selected display and microphone audio go to your Spark.
+
+Venus can propose a single click or replacement text in a standard editable field. Review the pink target and the exact text. **Esegui clic** or **Sostituisci testo** affects real apps. **Scarta** discards one proposal. **Ferma** or Escape stops the session. A click may have irreversible effects. Grounding is unreliable. Keep sensitive data off the selected display.
+
+The [continuous observer](mac/native-continuous.command) selects **Autonomo · 500 ms**. Both launchers use a continuous media history and let Venus decide every 500 ms, including during speech and silence. Only the control launcher can send real actions. The older adaptive mode is still selectable for [comparison](results/continuity.md). See the [runtime guide](native/README.md#mac-control) for limitations.
 
 ### With a Mac and a Spark
 

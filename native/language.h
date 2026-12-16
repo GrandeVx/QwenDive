@@ -153,10 +153,20 @@ struct Language {
         return logits ? at::linear(rms(x.narrow(0,n-1,1),norm),head).flatten() : Tensor();
     }
 
-    void reset(bool sandbox) {
+    void reset(unsigned mode) {
+        Ids actions;
+        if (mode==6) {
+            std::ifstream prompt("actions");
+            int id;
+            while (prompt >> id) {
+                TORCH_CHECK(id>=0 && id<embed.size(0) && actions.size()<512);
+                actions.push_back(id);
+            }
+            TORCH_CHECK(prompt.eof() && !actions.empty(), "Missing or invalid action prompt");
+        }
         pos = 0;
         units.clear();
-        feed(embed.index_select(0,at::tensor(sandbox ? studio : live,at::kLong).cuda()));
+        feed(embed.index_select(0,at::tensor(mode==6 ? actions : mode==1 ? studio : live,at::kLong).cuda()));
         prefix = pos;
     }
 

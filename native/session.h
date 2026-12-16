@@ -78,7 +78,7 @@ struct Session {
     std::deque<std::shared_ptr<Picture>> pinned;
     std::shared_ptr<Picture> submitted, latest;
     Screens changes;
-    const bool retain, autonomous, responsive;
+    const bool retain, autonomous, responsive, actions;
     const unsigned period;
     Block input;
     Activity voice;
@@ -89,9 +89,10 @@ struct Session {
     std::thread sound, sight, writer;
 
     Session(Encoders& e, Language& l, unsigned mode) : enc(e), llm(l),
-        retain(mode>=2), autonomous(mode==3 || mode==4), responsive(mode==5), period(mode==4 ? 2 : 5) {
+        retain(mode>=2), autonomous(mode==3 || mode==4 || mode==6),
+        responsive(mode==5), actions(mode==6), period(mode==4 ? 2 : 5) {
         enc.reset();
-        llm.reset(mode==1);
+        llm.reset(mode);
         c10::cuda::getCurrentCUDAStream().synchronize();
         sound = worker(&Session::encode_audio);
         sight = worker(&Session::encode_video);
@@ -221,16 +222,17 @@ struct Session {
         }
     }
 
-    // Only constrain coordinates after the model has emitted the POINT prefix.
-    // A coordinate can never initiate a click or an edit.
+    // Only constrain coordinates after the model chooses an explicit verb.
     int choose(Tensor logits, const Ids& recent, bool retry, const std::string& body, bool ended) {
-        if (body.starts_with("POINT|")) {
+        const bool writing = actions && body.starts_with("WRITE|");
+        if (body.starts_with("POINT|") || (actions && body.starts_with("CLICK|")) ||
+            (writing && std::count(body.begin(),body.end(),'|')<3)) {
             if (ended) return llm.chunk_end;
             size_t sep = body.rfind('|');
             auto part = body.substr(sep+1);
             if (part.size()<=4 && part.find_first_not_of("0123456789")==std::string::npos) {
                 Ids choices;
-                if (!part.empty()) choices.push_back(sep==5 ? llm.bar : llm.turns.at(0));
+                if (!part.empty()) choices.push_back((sep==5 || writing) ? llm.bar : llm.turns.at(0));
                 if (part=="100") choices.push_back(llm.digits.front());
                 else if (part!="0" && part.size()<3)
                     choices.insert(choices.end(),llm.digits.begin(),llm.digits.end());
@@ -348,8 +350,10 @@ struct Session {
                     retry = !started && (b.release || (!responsive && !autonomous && decisions==4 && a.voiced>=10));
                     int cursor = llm.pos;
                     auto history = recent;
-                    for (int j=0; j<8 && revision==seen && !stopped; ++j) {
-                        int id = j==7 || (responsive && end) ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
+                    // Leave room for both coordinates in the same model decision.
+                    const int limit = actions ? 16 : 8;
+                    for (int j=0; j<limit && revision==seen && !stopped; ++j) {
+                        int id = j==limit-1 || ((responsive || actions) && end) ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
                         if (!responsive && !autonomous && id==llm.listen && speaking) id = llm.bos;
                         listen = id==llm.listen;
                         ++count;

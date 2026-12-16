@@ -102,3 +102,38 @@ class NativeProtocol(unittest.TestCase):
                               (4, dict(recovered=False)), (5, dict(text="742"))]:
             with self.assertRaises(ValueError):
                 check([dict(r, **change) if i == index else r for i, r in enumerate(rows)])
+
+    def test_control_requires_native_profile_and_serializable_fresh_proposal(self):
+        import hashlib
+        import json
+        from unittest.mock import Mock, patch
+        from desktop import Session
+        link = self.link()
+        with self.assertRaises(RuntimeError):
+            link.start("actions")
+        link.info["profile_ms"]["actions"] = 100
+        link.start("actions")
+        self.assertEqual(link.process.stdin.getvalue(), struct.pack("<III", 1, 6, 0))
+        link.previous = hashlib.sha256(b"current").digest()
+        link.frame = 1
+        for image, text, expected in [(b"current", "CLICK|200|300", "CLICK|200|300"),
+                                      (b"current", "WRITE|7|9|Rome", "WRITE|7|9|Rome"),
+                                      (b"current", "NOTE|test", None),
+                                      (b"current", "CLICK|1|1200", None),
+                                      (b"changed", "CLICK|200|300", None)]:
+            send = Mock()
+            session = Session(1, send, "actions")
+            session.frame = image
+            reply = dict(seq=1, text=text, end=True, committed_frame=1, held=False,
+                         listen=False, audio_tokens=1, image_tokens=64, prefill_ms=0, decode_ms=0)
+            session.responses = lambda _: iter([(0, 0, 0, 0, 0, 0, reply)])
+            with patch("builtins.print") as log:
+                session.consume(link)
+            self.assertFalse(session.fault)
+            update = send.call_args.kwargs
+            json.dumps(update)
+            self.assertEqual(update.get("proposal"), expected)
+            self.assertNotIn("action", update)
+            self.assertNotIn(text, log.call_args.args[0])
+            if expected:
+                self.assertEqual(update["image_id"], link.previous.hex())

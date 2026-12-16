@@ -93,6 +93,9 @@ def language(model, d, out):
     assert (cfg.hidden_size, cfg.intermediate_size, cfg.num_attention_heads,
             cfg.num_key_value_heads, cfg.head_dim) == (4096, 12288, 32, 8, 128)
     assert d.ls_mode == "explicit"
+    prompt = Path(__file__).with_name("actions.txt").read_text().strip()
+    actions = tok.encode("<|im_start|>system\n"+prompt+"<|im_end|>", add_special_tokens=False)
+    (out/"actions").write_text(" ".join(map(str, actions)))
     with (out/"language").open("w") as f:
         print("QD1", len(llm.model.layers), cfg.vocab_size, cfg.rms_norm_eps, file=f)
         print(d.unit_token_id, d.image_start_token_id, d.image_end_token_id, d.slice_start_token_id,

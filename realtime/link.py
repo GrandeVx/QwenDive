@@ -12,7 +12,8 @@ from contextlib import contextmanager
 
 
 OBSERVATION = ("vision", "open", "fast", "responsive")
-PROGRESSIVE = (*OBSERVATION, "progressive", "progressive-early", "preempt", "flow", "flow-graphs", "live", "studio")
+NATIVE = ("live", "studio", *OBSERVATION, "actions")
+PROGRESSIVE = (*OBSERVATION, "actions", "progressive", "progressive-early", "preempt", "flow", "flow-graphs", "live", "studio")
 SPLIT = ("split", "split-prefix", *PROGRESSIVE)
 
 
@@ -172,9 +173,9 @@ class Link:
 class NativeLink(Link):
     """Binary media to the private GB10 process. Responses share the v1 schema."""
     def send(self, op, **data):
-        if op != "start" or data["profile"] not in ("live", "studio", *OBSERVATION):
+        if op != "start" or data["profile"] not in NATIVE:
             raise ValueError("Profilo nativo non supportato")
-        self.media("start", ("live", "studio", *OBSERVATION).index(data["profile"]), b"")
+        self.media("start", NATIVE.index(data["profile"]), b"")
 
     def media(self, op, number, payload):
         code = {"start": 1, "video": 2, "sample": 3}[op]
