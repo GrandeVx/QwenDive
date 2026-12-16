@@ -2,9 +2,17 @@
 
 [README](../README.md) · [Installazione](setup.md) · [I 26 esperimenti](../results/README.md)
 
-QwenDive punta a ricostruire in locale le capacità di inferenza in tempo reale che rendono possibile [Skydive](https://openai.com/index/meet-skydive/). Vogliamo che il modello continui a guardare lo schermo e ad ascoltare la voce anche mentre agisce, così da poter cambiare direzione durante un'operazione.
+QwenDive nasce per costruire un **motore di inferenza audio-video in tempo reale** ispirato al [lavoro di OpenAI su Skydive](https://openai.com/index/meet-skydive/). L'obiettivo è dare a un unico modello accesso continuo a ciò che vedi e dici, anche mentre risponde o agisce. Il client Mac serve a misurare il comportamento del motore. Oggi usiamo Realtime-Venus-Omni sulla Spark, in vista di un modello a pesi aperti capace di colmare il divario con [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
 
-[Freefall](https://github.com/walidboulanouar/freefall#how-it-works) combina trascrizioni parziali, un modello che pianifica le azioni e uno che prende decisioni rapide. In QwenDive studiamo cosa succede all'interno del motore quando un unico modello riceve direttamente voce e immagini. Oggi usiamo Realtime-Venus-Omni sulla Spark. Prepariamo il server, il client Mac e le prove ripetibili in vista di un modello a pesi aperti capace di colmare il divario con [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
+## Chi interpreta la richiesta?
+
+Se dici «le fatture di marzo» e poi «anzi, solo quelle pagate», spetta al modello conservare marzo e cambiare lo stato. [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/desktop/voice-flow.mjs) usa anche espressioni regolari in inglese e mandarino per decidere quando anticipare un passo. Ogni lingua e ogni nuova formulazione richiedono di estendere quelle regole. Nei profili live di Venus l'audio arriva al modello senza trascrizione intermedia, dizionari di comandi o regex per interpretare il parlato. Il software controlla il formato delle azioni, le coordinate e la validità della schermata. Le capacità linguistiche dipendono dal modello. Oggi le prove si concentrano sull'inglese.
+
+## Quanto è continuo il flusso?
+
+Il Mac continua a catturare audio e schermo durante la generazione. L'audio arriva in pacchetti consecutivi da 20 ms e l'encoder avanza ogni 100 ms. Il client invia fino a cinque immagini diverse al secondo. Ogni 500 ms il motore inserisce nel contesto al massimo un'osservazione visiva. Nella [prova dello scheduler](design.md#one-second-through-the-scheduler), un avviso comparso a 200 ms e scomparso a 400 ms è arrivato al server, ma è rimasto fuori dal contesto.
+
+Finché rileva voce, o se manca una richiesta vocale in sospeso, il software impone l'ascolto. Una novità sullo schermo da sola non può provocare una risposta. Anche una frase rivolta a un'altra persona può interrompere la generazione. Vogliamo misurare come conservare gli eventi brevi e lasciare al modello maggiore autonomia nel decidere quando intervenire. I [risultati sul movimento](../results/flow.md) distinguono i tempi interni dall'attesa percepita.
 
 ## Sul Mac già configurato
 
@@ -39,5 +47,3 @@ Fai una richiesta alla volta e guarda sia il messaggio sia il risultato sulla pa
 - “Pin a note saying Call Maya.”
 
 Nella [prova con voce sintetica](../results/studio.md) Venus ha letto 742, ha sbagliato i tre bersagli e ha fissato una nota dal testo errato. Clic e scrittura restano confinati alla pagina fittizia. Sul desktop puoi osservare, indicare e fissare note.
-
-L'audio arriva in pacchetti consecutivi da 20 ms. L'encoder avanza ogni 100 ms e il modello decide se rispondere ogni 500 ms. Le schermate possono cambiare fino a cinque volte al secondo. L'attesa percepita comprende anche il tempo di calcolo e la generazione della risposta. I [risultati sul movimento](../results/flow.md) spiegano perché la latenza mostrata dal pannello può essere molto inferiore all'attesa della risposta.

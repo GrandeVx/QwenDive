@@ -28,6 +28,31 @@ class FlowTests(unittest.TestCase):
             lane.submit(dict(op="sample", frame=lane.frame_id, index=self.n,
                              audio=base64.b64encode(pcm)))
 
+    def test_transient_frame_and_speech_gate(self):
+        """One second of input time through the live scheduler, without a GPU."""
+        frames = []
+        unit, gate = duplex.AudioUnit(), duplex.TurnGate()
+        model = SimpleNamespace(current_turn_ended=True, _streaming_generate_count=0)
+
+        def respond(raw, defer, cancelled):
+            close, flags = unit.advance(gate, model, raw)
+            return dict(boundary=close, **flags)
+
+        lane = self.lane(SimpleNamespace(
+            live=True, video=lambda image, slices=1: image, audio=base64.b64decode,
+            observe=lambda image: frames.append(image) or 0, respond=respond))
+        # A banner visible from 200 to 400 ms vanishes before the first commit.
+        for frame, image, packets in [(1, "page", 10), (2, "banner", 10), (3, "page", 5)]:
+            lane.submit(dict(op="video", frame=frame, image=image))
+            self.samples(lane, packets, loud=True)
+        self.samples(lane, 25)
+        rows = [self.rows.get(timeout=2) for _ in range(10)]
+        self.assertEqual([r["seq"] for r in rows], list(range(1, 11)))
+        self.assertEqual([(r["seq"], r["committed_frame"], r["forced_listen"])
+                          for r in rows if r["boundary"]], [(5, 3, True), (10, 3, False)])
+        self.assertEqual(frames, ["page", "page"])  # Same frame, then detail after release.
+        self.assertTrue(self.errors.empty())
+
     def test_video_can_lag_until_fifth_token_and_cannot_leak_forward(self):
         release = threading.Event()
         frames = []

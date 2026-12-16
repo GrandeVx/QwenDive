@@ -4,6 +4,33 @@
 
 The system has to keep receiving audio during a long GPU operation, notice a screen change, and avoid showing an obsolete answer when the speaker interrupts. Each of those is independently testable. Whether the answer is correct and whether the model can locate a button are additional questions.
 
+## One second through the scheduler
+
+Continuous capture, continuous encoding and continuous access to the resulting evidence are different properties. [The offline test](../tests/test_flow.py) drives the real `Lane`, `AudioPackets`, `AudioUnit` and `TurnGate` with synthetic data. Stand-ins replace GPU work. Time below is input time. The test makes no claims about GPU latency or what Venus understands.
+
+| Input time | What the server receives | What reaches the language history |
+|---|---|---|
+| 0 ms | Frame 1 shows a page. Loud PCM starts. | A unit opens. |
+| 200 ms | Frame 2 shows a banner on that page. | The banner is eligible to replace the pending view. |
+| 400 ms | Frame 3 shows the original page again. | Frame 3 supersedes frame 2. |
+| 500 ms | The first 25 audio packets are complete. Silence begins. | Five acoustic steps and frame 3. The host forces listening. |
+| 1000 ms | Another 25 packets complete. The page is unchanged. | Five more steps and a detail pass on frame 3. The model may now generate. |
+
+Run from the repository root with `.venv/bin/python -m unittest -v tests.test_flow.FlowTests.test_transient_frame_and_speech_gate`.
+
+The same trade-off shows up in the [16-second Flow replay on GB10](../results/flow.md). The client offered 80 distinct images. The writer selected 32 observations for 32 units. An encoder can spend time on a frame that never reaches the language history. Replacing PNG over SSH with a video codec could reduce transport cost. The selection policy would still discard the banner in this test.
+
+## What the runtime decides today
+
+The [client](../desktop.py) and [server](../realtime/duplex.py) detect acoustic energy, with 60 ms for onset and 160 ms for release. They never compare recognized words against instructions. A new onset can cancel an unpublished answer. At a forced-listen boundary the [adapter](../realtime/venus_stream.py) feeds the listening markers directly, skipping output sampling. The [Live HD retry policy](../realtime/README.md#live-hd) can also bias the speak token after repeated silence. These are engineering choices that affect behavior. The model has partial control over turn taking today.
+
+The research target is to let the model judge whether a remark is directed at it, whether a previous instruction still applies and whether a change on screen calls for action. The host must retain explicit stop controls, permission checks, bounded queues and rejection of obsolete actions. Validating the shape of an output command is separate from inferring intent from speech.
+
+Two experiments can isolate the remaining limits while keeping execution disabled.
+
+1. **Visual continuity.** Vary the onset and duration of a brief visual event relative to the 500 ms boundary. Compare the current policy with a bounded sequence of timestamped observations. Measure capture, encoder completion, inclusion in context, recall, frame age and queue growth separately. Venus places vision before audio within a unit. Retaining more observations may require changing the adapter or using a checkpoint trained for interleaved streams.
+2. **Turn ownership.** Compare forced listening with a profile that samples the model’s own listen or speak choice at each boundary. Replay continued speech, incidental remarks, corrections and silent screen changes. Count premature replies, missed cues, obsolete responses and interruption delay. This tests the gate independently of the visual sampling rate.
+
 ## Separating runtime progress from model progress
 
 [OpenAI's Skydive comparison](https://openai.com/index/meet-skydive/) holds GPT‑6.1 Terra fixed across two computer-use implementations. We can apply the same principle locally. [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) provides a useful comparison at the application level, where partial transcripts, planning and fast decisions are separate responsibilities. Our experiments also reach inside the model runtime to control when speech and vision enter the decoder and which work survives an interruption.

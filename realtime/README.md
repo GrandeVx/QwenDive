@@ -2,7 +2,7 @@
 
 [First installation](../docs/setup.md) · [Live Studio and Desktop](../README.md) · [Benchmark index](../results/README.md)
 
-**Studio** uses the Live HD pipeline with a dedicated action prompt. It can edit only the bundled WebKit workspace. The desktop modes below have no click or typing executor. The original conversation profile uses one-second packets. Live HD and Studio use 20 ms samples, 100 ms acoustic steps and 500 ms decision boundaries.
+**Studio** uses the Live HD pipeline with a dedicated action prompt. It can edit only the bundled WebKit workspace. The desktop modes below have no click or typing executor. The original conversation profile uses one-second packets. Live HD and Studio use 20 ms samples, 100 ms acoustic steps and 500 ms unit boundaries. The [live scheduler test](../docs/design.md#one-second-through-the-scheduler) shows how a short visual event can be lost and when the host forces listening.
 
 The Mac owns capture, display and local notes. The Spark owns the model, pacing and conversation state. Both the real desktop and the isolated customer page use the same private service. There is one active conversation at a time.
 
@@ -180,7 +180,7 @@ The CLI also supports `preempt` (interruption with the original progressive visu
 
 ## Live HD
 
-Ask questions in English. A speech onset cancels any unpublished reply. The panel shows voice activity, processing, retry, response, silence and interrupted generation. Voice activity is an acoustic estimate. There is no transcript. Background noise may trigger it. Normal decisions remain 500 ms apart. A 20 ms packet is a transport unit, not a model turn.
+Ask questions in English. A speech onset cancels any unpublished reply. The panel shows voice activity, processing, retry, response, silence and interrupted generation. Voice activity is an acoustic estimate. There is no transcript. Background noise may trigger it. The writer closes one unit per 500 ms of input. The host forces listening during speech and when no reply is pending. A 20 ms packet is a transport unit, not a model turn.
 
 After at least ten voiced packets, the first decision after release requests the native overview and up to four tiles of the same PNG. The checkpoint chooses the grid. A 1280 × 720 screen normally yields 256 visual tokens. Later decisions use the 64-token overview. This increases detail within the existing 1280-pixel capture limit. Full native display resolution is not transmitted. The four-entry embedding cache distinguishes overview and detail. Only the GPU writer changes KV. Additional capacity covers the largest tiled prefix at the sliding-window boundary.
 

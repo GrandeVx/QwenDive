@@ -2,15 +2,15 @@
 
 # QwenDive
 
-**A local realtime inference engine for computer use.**
+**Can one local model keep seeing and hearing the world while it decides what to do?**
 
-QwenDive is an experiment in building the kind of inference system that makes [OpenAI Skydive](https://openai.com/index/meet-skydive/) possible. The goal is to keep a model listening and watching while it acts, so you can correct it mid-task and see it respond on screen.
+QwenDive is a research project building a realtime audio and video inference engine inspired by [OpenAI Skydive](https://openai.com/index/meet-skydive/). The aim is to give a multimodal model a continuous, synchronized view of what the user sees and says, even during generation. The model should decide when to wait, answer, act or change course. The Mac app is our test environment.
 
-We are building the server, Mac client and replay tests now, in preparation for an open-weight multimodal model capable of closing the gap with [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive). Today we use Realtime-Venus-Omni on NVIDIA GB10 to measure what the runtime can improve with the weights held fixed.
+We are developing the runtime on NVIDIA GB10 with Realtime-Venus-Omni. We want the infrastructure and replay tests ready for an open-weight model capable of closing the gap with [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
 
 [Try it](#try-it) · [Italian quick start](docs/italiano.md) · [Engineering review](docs/design.md) · [All experiments](results/README.md) · [Server protocol](realtime/README.md)
 
-## What we are trying to reproduce
+## Why work on inference?
 
 [OpenAI reports](https://openai.com/index/meet-skydive/) that Skydive reacted to new visual information and clicked **17× faster on Default and 26× faster on Fastest** than the previous ChatGPT computer-use implementation on Fast. Both used GPT‑6.1 Terra. That same-model comparison motivates our research into how much latency comes from the system surrounding the model.
 
@@ -18,9 +18,16 @@ We are building the server, Mac client and replay tests now, in preparation for 
 |---|---|---|
 | [Skydive](https://openai.com/index/meet-skydive/) | Live desktop video continues during actions. Speech enters GPT‑6.1 Terra as audio tokens. | The agent can click, type, navigate and annotate while the user gives feedback. |
 | [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) | Changed screenshots and partial transcripts feed a planner and a fast decision model. | A safety gate checks streamed commands before the Mac executor acts. |
+| [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/docs/performance.md#duplex-controls) | Local speech recognition supplies partial transcripts alongside screenshots. | A controller can release a stable spoken step early. Dual mode adds independent checks. |
 | **QwenDive today** | One local model receives native audio and changed screenshots. Its encoders run independently and share one ordered language history. | The Mac renders captions and a pointer. Clicks and edits are confined to Studio. |
 
-Our implementation follows publicly described behavior. OpenAI's internal scheduler and cache design are unknown to us. The speedups above are OpenAI's measurements. We have yet to run a matched comparison against either system.
+The table compares documented approaches. OpenAI’s internal scheduler and cache design are unknown to us. The speedups above are OpenAI’s own measurements. We have no head-to-head benchmark.
+
+### Where intelligence belongs
+
+**The model interprets intent. The runtime manages time, state and execution.** For example, “Actually, the paid ones” should change the status while preserving the month from the previous request. That interpretation belongs in the model.
+
+[Open Skydive’s voice controller](https://github.com/Valen-Team/open-skydive/blob/main/desktop/voice-flow.mjs) uses regular expressions for English and Mandarin clause boundaries and exceptions to early execution. Each new language or phrasing adds coverage work. QwenDive’s live Venus path sends the audio itself. It has no transcript parser, keyword list or per-app rules for deciding what a user means. The runtime still checks command syntax, coordinates and frame freshness. **Language coverage depends on the model.** Our current prompts and evaluations focus on English.
 
 > **Research status** — The streaming pipeline works on our Mac and GB10 host. Visual grounding is unreliable. In the [five-request Studio test](results/studio.md), Venus read the number **742** correctly, pointed outside the requested field, missed both interactive targets and changed “Call Maya” to “Call my colleague”. The scripted replay shows what the interface can execute. Live mode shows what the model can actually do.
 
@@ -61,11 +68,17 @@ Wait for **Avvia microfono** and press it within 40 seconds. Speak in English. A
 
 Studio executes only completed commands inside its own local page. The host checks for changed pixels and new speech before applying an action. A wrong coordinate can still activate the wrong control. The separate **Desktop** mode never clicks or types into your apps. Check notifications and sensitive content before sharing a display. See [the demo guide](docs/setup.md#using-the-two-live-modes).
 
-## How fast is continuous?
+## How continuous is the input?
 
-![Live profiles send 20 ms samples, encode 100 ms of speech at a time and take a decision every 500 ms.](assets/timing.svg)
+![Live profiles send 20 ms samples, encode 100 ms of speech at a time and close a multimodal unit every 500 ms.](assets/timing.svg)
 
-Audio streams throughout a session. The visual input consists of changing screenshots, up to five per second. The server can encode speech while processing an image. Every fifth acoustic step it commits a multimodal unit to the language model. Short visual changes can disappear between decisions. One decision can produce silence, more text or the end of a reply.
+**Live HD and Studio ingest both streams during generation. The decoder sees a sampled history.**
+
+- **Audio** travels directly to the model’s speech encoder as consecutive 20 ms PCM packets, including silence. Five packets form one 100 ms acoustic step. There is no speech-to-text stage.
+- **Video** comes from a live ScreenCaptureKit stream on desktop or WebKit snapshots in Studio. The Mac sends up to five changed PNG frames per second. Newer frames can replace pending ones. At each 500 ms boundary, at most one screen observation enters the decoder’s history.
+- **Generation** is partly controlled by the runtime. While speech is active, or when no spoken request is pending, the current policy forces listening. A silent screen change alone cannot trigger a reply. New speech can interrupt an answer even if it is an unrelated remark.
+
+In a [one-second scheduler test](docs/design.md#one-second-through-the-scheduler), a banner appeared at 200 ms and vanished at 400 ms. The scheduler received all three frames and selected only the page without the banner. In a separate [16-second GB10 replay](results/flow.md), the client offered 80 distinct images and the writer selected 32 observations. Preserving short events and letting the model decide when to respond are open research problems.
 
 ### Measurements on GB10
 
