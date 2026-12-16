@@ -6,7 +6,7 @@
 
 ![Mac capture and SSH transport feed separate speech and vision encoders, then one ordered decoder on GB10.](assets/architecture.svg)
 
-[Italiano](docs/italiano.md) · [Install](docs/setup.md) · [Native code](native/) · [Evaluation](docs/design.md) · [Experiment archive](results/README.md)
+[Italiano](docs/italiano.md) · [Install](docs/setup.md) · [Native code](native/) · [Evaluation](docs/design.md) · [Measurements](results/README.md)
 
 ## What we built
 
@@ -20,6 +20,7 @@ The client, transport and replay tools can carry over to another model. The [enc
 
 | Evidence | Result |
 |---|---|
+| [Native vs. upstream BF16](results/fidelity.md) | Both returned the expected fact on nine synthetic questions repeated twice across four cache reductions. Turn endings differed on 10 of 18 answers. |
 | [Timing and cancellation](results/sync.md) | Identical text at 74 decision boundaries across three delivery schedules. Three interruption tests discarded pending proposals. |
 | [Kernel experiment](results/native.md#whole-model-with-serial-input) | Custom FP8 kernels cut a serial replay from 25.87 to 23.81 s. PyTorch FP8 finished in 21.46 s. |
 | [A live Mac failure](results/sync.md#long-conversations) | All 829 audio updates were acknowledged. No text arrived in the last 65.9 seconds. |

@@ -1,0 +1,549 @@
+{
+  "controls": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    14,
+    23,
+    32,
+    41,
+    50,
+    59,
+    61,
+    68,
+    77,
+    91,
+    100,
+    109,
+    118,
+    127,
+    136,
+    145,
+    147,
+    154,
+    163
+  ],
+  "free_steps": 148,
+  "differences": {
+    "listen": [
+      36,
+      37,
+      45,
+      46,
+      47,
+      48,
+      49,
+      64,
+      81,
+      82,
+      95,
+      104,
+      130,
+      131,
+      149,
+      155,
+      157,
+      164,
+      166
+    ],
+    "end": [
+      35,
+      37,
+      44,
+      49,
+      63,
+      64,
+      80,
+      82,
+      94,
+      95,
+      103,
+      104,
+      129,
+      131,
+      148,
+      149,
+      156,
+      157,
+      165,
+      166
+    ],
+    "text": [
+      7,
+      16,
+      17,
+      26,
+      34,
+      35,
+      36,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      52,
+      53,
+      62,
+      63,
+      70,
+      71,
+      79,
+      80,
+      81,
+      93,
+      94,
+      102,
+      103,
+      111,
+      120,
+      128,
+      129,
+      130,
+      138,
+      146,
+      148,
+      155,
+      156,
+      164,
+      165
+    ]
+  },
+  "native_drops": [
+    101,
+    121,
+    140,
+    160
+  ],
+  "reference_drops": [
+    100,
+    120,
+    139,
+    159
+  ],
+  "before_first_drop": {
+    "free": 84,
+    "same_listen": 73,
+    "same_end": 74,
+    "either_text": 26,
+    "both_text": 15,
+    "exact_fragment": 1
+  },
+  "from_first_drop": {
+    "free": 64,
+    "same_listen": 56,
+    "same_end": 54,
+    "either_text": 14,
+    "both_text": 6,
+    "exact_fragment": 0
+  },
+  "questions": [
+    {
+      "first_step": 5,
+      "native": {
+        "text": "742 subscribers",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "742 subscribers.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    },
+    {
+      "first_step": 14,
+      "native": {
+        "text": "The name of the channel is Ocean Studio",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      },
+      "reference": {
+        "text": "The channel name is Ocean Studio.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 23,
+      "native": {
+        "text": "There are 12 videos",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      },
+      "reference": {
+        "text": "There are 12 videos.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 32,
+      "native": {
+        "text": "Hotels in Rome",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The search bar contains the text 'Hotels in Rome'.",
+        "fragments": [
+          2,
+          3,
+          4
+        ],
+        "ends": [
+          5
+        ]
+      }
+    },
+    {
+      "first_step": 41,
+      "native": {
+        "text": "The screen shows Hotels in Rome",
+        "fragments": [
+          1,
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The screen displays a travel website showing hotels in Rome, with three available options: Hotel Luna, Hotel Roma, and Hotel Blu.",
+        "fragments": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ends": [
+          8
+        ]
+      }
+    },
+    {
+      "first_step": 50,
+      "native": {
+        "text": "The first hotel is called Hotel Luna",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      },
+      "reference": {
+        "text": "The first hotel listed is Hotel Luna.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 59,
+      "native": {
+        "text": "Olivia Green",
+        "fragments": [
+          3
+        ],
+        "ends": [
+          4
+        ]
+      },
+      "reference": {
+        "text": "The first customer's name is Olivia Green.",
+        "fragments": [
+          3,
+          4
+        ],
+        "ends": [
+          5
+        ]
+      }
+    },
+    {
+      "first_step": 68,
+      "native": {
+        "text": "The last customer is Maya Reed",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      },
+      "reference": {
+        "text": "The last customer listed is Maya Reed.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 77,
+      "native": {
+        "text": "Sarah White",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The first name on the new list is Sarah White.",
+        "fragments": [
+          2,
+          3,
+          4
+        ],
+        "ends": [
+          5
+        ]
+      }
+    },
+    {
+      "first_step": 91,
+      "native": {
+        "text": "742 subscribers",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "There are 742 subscribers.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 100,
+      "native": {
+        "text": "The channel is called Ocean Studio",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The name of the channel is Ocean Studio.",
+        "fragments": [
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 109,
+      "native": {
+        "text": "There are 12 videos",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "There are 12 videos.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    },
+    {
+      "first_step": 118,
+      "native": {
+        "text": "Hotels in Rome",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The search bar shows the text 'Hotels in Rome'.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    },
+    {
+      "first_step": 127,
+      "native": {
+        "text": "The screen shows Hotels in Rome",
+        "fragments": [
+          1
+        ],
+        "ends": [
+          2
+        ]
+      },
+      "reference": {
+        "text": "The screen currently displays a travel website listing hotels in Rome, including Hotel Luna, Hotel Roma, and Hotel Blu.",
+        "fragments": [
+          1,
+          2,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 136,
+      "native": {
+        "text": "The first hotel is called Hotel Luna",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The first hotel listed is Hotel Luna.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    },
+    {
+      "first_step": 145,
+      "native": {
+        "text": "Olivia Green",
+        "fragments": [
+          1
+        ],
+        "ends": [
+          3
+        ]
+      },
+      "reference": {
+        "text": "The first customer's name is Olivia Green.Olivia Green.",
+        "fragments": [
+          1,
+          3
+        ],
+        "ends": [
+          4
+        ]
+      }
+    },
+    {
+      "first_step": 154,
+      "native": {
+        "text": "The last customer is Maya Reed",
+        "fragments": [
+          1
+        ],
+        "ends": [
+          2
+        ]
+      },
+      "reference": {
+        "text": "The last customer listed is Maya Reed.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    },
+    {
+      "first_step": 163,
+      "native": {
+        "text": "Sarah White",
+        "fragments": [
+          1
+        ],
+        "ends": [
+          2
+        ]
+      },
+      "reference": {
+        "text": "Sarah White.",
+        "fragments": [
+          2
+        ],
+        "ends": [
+          3
+        ]
+      }
+    }
+  ],
+  "input_sha256": "7699d86abdaaeebcd9741c8eaf0bdfb75626096958c5d4df16e67a1087d09739"
+}

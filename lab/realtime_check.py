@@ -7,11 +7,23 @@ import json
 import subprocess
 import tempfile
 import time
+import wave
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from lab.omni_check import load_wav
 from realtime.link import connect
+
+
+def load_wav(path):
+    with wave.open(str(path), "rb") as audio:
+        if audio.getparams()[:3] != (1, 2, 16000) or audio.getcomptype() != "NONE":
+            raise ValueError("Expected uncompressed mono PCM16 WAV at 16000 Hz")
+        if not 0 < audio.getnframes() <= 60 * 16000:
+            raise ValueError("Audio must be between 0 and 60 seconds")
+        data = audio.readframes(audio.getnframes())
+        if len(data) != 2 * audio.getnframes():
+            raise ValueError("Truncated WAV")
+        return data
 
 
 def frame(names, tick=None):

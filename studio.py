@@ -7,7 +7,7 @@ import threading
 import time
 
 from desktop import Session, studio_action
-from lab.web_check import ROOT, webkit
+from lab.webkit import ROOT, webkit
 
 WIDTH, HEIGHT = 960, 550
 PAGE = (ROOT / "fixtures/studio/index.html").as_uri()

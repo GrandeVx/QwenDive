@@ -8,7 +8,7 @@ from pathlib import Path
 
 from lab.realtime_check import utterance
 from lab.stream_check import replay
-from lab.web_check import webkit
+from lab.webkit import webkit
 from studio import PAGE, WIDTH, HEIGHT, execute
 
 CASES = [

@@ -6,6 +6,8 @@ Abbiamo costruito un motore C++/CUDA che continua a elaborare voce e immagini me
 
 **Il limite oggi è portare a termine un compito.** Su [Spark Flow](../results/sync.md#reading-versus-acting-on-spark-flow) Venus ha letto «Approve» in modalità conversazione. Nella sessione di controllo ha risposto «Click it» senza indicare dove cliccare. In [una sessione reale](../results/sync.md#long-conversations) il motore ha continuato a ricevere audio per oltre un minuto senza produrre altro testo.
 
+**Quanto preserviamo di Venus?** Nel [confronto di 172 secondi](../results/fidelity.md) entrambi i motori hanno riportato il dato atteso per nove domande sintetiche ripetute due volte. Il nativo ha chiuso prima 10 risposte su 18. Tutti i dati erano ancora visibili. Resta da verificare il ricordo di schermate precedenti.
+
 ## Avvio
 
 Su un Mac già configurato apri [QwenDive](../mac/native-sync.command) o esegui `./demo.command sync`. Scegli un monitor senza dati sensibili. Quando premi **Condividi e parla**, la Spark riceve l’intero monitor e la voce. Servono i permessi Microfono e Registrazione schermo per Terminale. Parla in inglese. Le risposte sono testuali.

@@ -114,6 +114,8 @@ QWENDIVE_NATIVE=1 .venv/bin/python -m lab.studio_check
 .venv/bin/python -m lab.native_studio
 ```
 
+For an installed one-second worker, run `bash native/diagnostics/fidelity.sh` to [compare two continuous 172-second sessions](../results/fidelity.md) against upstream BF16 using the same selected images and synthetic speech. No rebuild is needed.
+
 The [dialogue replay](../lab/native_dialogue.py) uses the macOS Samantha voice and checks four English answers, one duplicate and one recovery. The optional Italian diagnostic uses Alice and prints the captions for inspection. It has no semantic pass criterion. Both use a synthetic page, with no microphone or display capture.
 
 The interruption probe injects sustained PCM energy at 9.18 s for Live HD and 7.30 s for the adaptive profile. It expects to overlap the first decode. A timing miss returns failure. The two-request Studio test also returns failure when the model gives an incorrect answer or fails to save the requested note.

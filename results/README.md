@@ -2,12 +2,13 @@
 
 [Project home](../README.md) · [Design review](../docs/design.md) · [Experiment commands](../lab/README.md)
 
-Start with [the live failure and long replays](sync.md#long-conversations), [the native worker](runtime.md) and [the paired reading and pointing test](density.md). These studies use different prompts, fixtures and clocks. We retained the failed experiments and earlier model families so results can be checked in context. Only synthetic traces and aggregates belong here.
+Start with [the live failure and long replays](sync.md#long-conversations), [the native worker](runtime.md) and [the paired reading and pointing test](density.md). These studies use different prompts, fixtures and clocks. The reports include unsuccessful trials. Only synthetic traces and aggregates belong here.
 
 ## Native audio and vision on Venus
 
 | Study | Main observation or question |
 |---|---|
+| [Long-session fidelity](fidelity.md) | Same selected frames and PCM, independent generation across multiple KV cache reductions |
 | [Synchronizing generation](sync.md) | Three delivery schedules, matched decisions and interruption checks for pending proposals |
 | [Revisable streaming speech](revision.md) | Closer audio features, with opposite answer rankings in serial and paced six-question trials |
 | [Listen and speak logits](logits.md) | Matched histories, encoder swaps and empty speech blocks in Mac control |
@@ -26,30 +27,7 @@ Start with [the live failure and long replays](sync.md#long-conversations), [the
 | [Execution throughput](throughput.md) | One 105-block replay fell from 768 to 321 ms median while retaining all 20 expected names |
 | [Silence and session continuity](realtime.md) | Reproduces missing replies after pauses with synthetic names and questions |
 
-## Other models and conversational control
-
-| Study | Main observation or question |
-|---|---|
-| [MiniCPM-o native input](omni.md) | Separates transcription, full-request understanding and streaming action behavior |
-| [MiniCPM-o conversation](conversation.md) | Zero of eight full filtering trials passed despite isolated task understanding |
-| [Dialogue and work lists](dialogue.md) | Tests adding goals, incidental speech, cancellation and resuming a blocked task |
-| [Conversation memory](focus.md) | Tracks why a correction to payment status could lose the month |
-| [Continuous Qwen session](continuous.md) | Measures correction timing and actions before the end of speech |
-| [Parakeet versus Vosk](parakeet.md) | Paired Italian clips and interruption replays distinguish transcript quality from task completion |
-| [Vosk streaming](voice.md) | Separates partial previews, final turns and resulting filter state |
-
-## Qwen4, HyperFlare and visual grounding
-
-| Study | Main observation or question |
-|---|---|
-| [Incremental text prefill](speech-prefill.md) | Compares a separate prefix request with a native text checkpoint |
-| [Visual prefix reuse](engine-prefill.md) | Tests whether a cached image avoids vision execution across transcript changes |
-| [Invoices](invoices.md) | 21 runs include compositional filters and a wrong-customer save with similar names |
-| [Full-page accounts](web.md) | A paired comparison includes repeated actions, false completion and an unintended edit |
-| [Abstention and native crops](precision.md) | On held-out examples the raw decision hit 296/300 positives and accepted 114/300 negatives |
-| [Incremental vision](incremental.md) | Median 191 ms on a one-token crop task using local geometric proposals. This result is specific to that task |
-| [GPU timing and DFlash2](engine.md) | Isolated engine comparison, output formats, real control size and Mac event timing. [GPU traces](engine/) |
-| [First GB10 baseline](spark.md) | Records the deployed Qwen4 recipe, screen sizes, burst behavior and constrained output |
+The [previous research tree](https://github.com/GrandeVx/qwendive/tree/bb0c7ba4cb00f7425eaa33ad1d198784f12397e8) contains Qwen, HyperFlare, speech recognition and MiniCPM experiments with their original scripts, fixtures and results.
 
 ## Reading a result
 

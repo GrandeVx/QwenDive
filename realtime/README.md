@@ -23,7 +23,7 @@ The entire selected display, including other apps and notifications, is eligible
 - **Video anticipato · BF16** sends one extra preview at 700 ms of a one-second audio block when the connection is free and the image has changed. **Video anticipato · FP8** adds experimental FP8 projections. Preview images may include transient desktop content that disappears before the block ends. The model receives only the final frame. Motion can make the preview wasted work.
 - **Conversazione · FP8** and **Note vocali · FP8** apply FP8 without previews. The ordinary conversation and notes profiles still use BF16. FP8 may shift which second a reply begins in. The client treats note commands exactly as in BF16.
 
-The [fixture launcher](../mac/venus-live.command) limits sharing to the fictional customer page and a three-minute session. The desktop client has no fixed session duration.
+Use `./demo.command studio` for the isolated Studio workspace. The desktop client has no fixed session duration.
 
 ## Running on the configured Spark
 
@@ -88,7 +88,7 @@ Use the same [synthetic replay](../lab/realtime_check.py) to compare backends be
 
     .venv/bin/python -m lab.realtime_check --rounds 8 --pause 6
     .venv/bin/python -m lab.realtime_check --rounds 8 --pause 6 --raw
-    .venv/bin/python -m lab.venus_live --check
+    ./demo.command check
     .venv/bin/python -m unittest discover
     swiftc -typecheck mac/desktop.swift
 

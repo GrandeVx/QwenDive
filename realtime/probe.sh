@@ -31,7 +31,7 @@ else
 fi
 
 run_probe() {
-    COPYFILE_DISABLE=1 tar --no-xattrs -cf - realtime/{venus,venus_fast,venus_graph,venus_stream,venus_mel,mel_check,density_probe,duplex,audio_probe,gpu_checks,gpu_profile,fp8_probe,low_precision,precision_replay,pipeline}.py omni/{worker,grammar}.py \
+    COPYFILE_DISABLE=1 tar --no-xattrs -cf - realtime/{venus,venus_fast,venus_graph,venus_stream,venus_mel,mel_check,density_probe,duplex,audio_probe,gpu_checks,gpu_profile,fp8_probe,low_precision,precision_replay,pipeline}.py realtime/worker.py \
         native/{adapter.py,bench.py,motion.py,build.sh,venus_mlp.cu} \
         -C "$fixture" . | ssh -T -oBatchMode=yes -- "$host" '
         set -eu
@@ -42,7 +42,7 @@ run_probe() {
         gpu() {
             docker run --rm --gpus all --network none --shm-size=1g \
               --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HUB_OFFLINE=1 -e TOKENIZERS_PARALLELISM=false \
-              -e PYTHONPATH=/deps:/work/omni:/work/realtime -v "$HOME/qwendive-omni/deps:/deps:ro" \
+              -e PYTHONPATH=/deps:/work/realtime -v "$HOME/qwendive-omni/deps:/deps:ro" \
               -v "$HOME/qwendive-venus:/venus:ro" -v "$lab:/work:ro" -v "$lab/out:/out" -w /work/realtime \
               nvcr.io/nvidia/pytorch:26.07-py3 "$@"
         }

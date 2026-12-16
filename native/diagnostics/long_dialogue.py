@@ -32,22 +32,28 @@ def soundtrack(media, level):
                        for v in array("h", pcm))).tobytes()
 
 
-def replay(link, pcm, period):
+def replay(link, pcm, period, cycles=1, frames=None):
     # Pre-render the moving counter. The third customer question changes names.
     lists = [["Olivia Green", "Henry Cole", "Maya Reed"], ["Sarah White", "Oliver Clark", "Lee Brown"]]
     screens = [[page(i, hotels) for i in range(10)] for hotels in (False, True)]
     screens.extend([frame(names, i) for i in range(10)] for names in lists)
     switches = (31*50, 58*50, 76*50)
-    pcm += bytes(-len(pcm) % (period*3200) + 3200)
+    pcm += bytes(-len(pcm) % (period*3200))
+    cycle = len(pcm)//640
+    pcm = pcm*cycles + bytes(3200)
     link.start("actions")
     rows = []
     for i in range(len(pcm)//640):
         if i >= period*5+5 and (i-5) % (period*5) == 0:
             while link.pending:
                 rows.append(link.result())
-        if i % 20 == 0 or i in switches:
-            scene = sum(i >= boundary for boundary in switches)
-            link.video(screens[scene][(i//20) % 10])
+        j = i % cycle
+        if i < cycle*cycles and (j % 20 == 0 or j in switches):
+            scene = sum(j >= boundary for boundary in switches)
+            png = screens[scene][(j//20) % 10]
+            key = link.video(png)
+            if frames is not None:
+                frames[key] = png
         link.sample(pcm[i*640:(i+1)*640])
     while link.pending:
         rows.append(link.result())
