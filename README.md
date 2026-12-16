@@ -2,11 +2,25 @@
 
 # QwenDive
 
-**Can one local model keep up with a conversation while the screen changes underneath it?**
+**A local realtime inference engine for computer use.**
 
-QwenDive is an experimental inference server and Mac client. You can speak, change what's on screen, interrupt the answer and ask the model to point. In a separate practice window it can also propose edits. The project takes its interaction goal from [OpenAI Skydive](https://openai.com/index/meet-skydive/). This is an independent implementation using open weights. We have no access to Skydive's internal architecture.
+QwenDive is an experiment in building the kind of inference system that makes [OpenAI Skydive](https://openai.com/index/meet-skydive/) possible. The goal is to keep a model listening and watching while it acts, so you can correct it mid-task and see it respond on screen.
 
-[Try it](#try-it) · [Italian quick start](docs/italiano.md) · [How it works](docs/design.md) · [All experiments](results/README.md) · [Server protocol](realtime/README.md)
+We are building the server, Mac client and replay tests now, in preparation for an open-weight multimodal model capable of closing the gap with [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive). Today we use Realtime-Venus-Omni on NVIDIA GB10 to measure what the runtime can improve with the weights held fixed.
+
+[Try it](#try-it) · [Italian quick start](docs/italiano.md) · [Engineering review](docs/design.md) · [All experiments](results/README.md) · [Server protocol](realtime/README.md)
+
+## What we are trying to reproduce
+
+[OpenAI reports](https://openai.com/index/meet-skydive/) that Skydive reacted to new visual information and clicked **17× faster on Default and 26× faster on Fastest** than the previous ChatGPT computer-use implementation on Fast. Both used GPT‑6.1 Terra. That same-model comparison motivates our research into how much latency comes from the system surrounding the model.
+
+| System | How input reaches the model | How actions reach the screen |
+|---|---|---|
+| [Skydive](https://openai.com/index/meet-skydive/) | Live desktop video continues during actions. Speech enters GPT‑6.1 Terra as audio tokens. | The agent can click, type, navigate and annotate while the user gives feedback. |
+| [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) | Changed screenshots and partial transcripts feed a planner and a fast decision model. | A safety gate checks streamed commands before the Mac executor acts. |
+| **QwenDive today** | One local model receives native audio and changed screenshots. Its encoders run independently and share one ordered language history. | The Mac renders captions and a pointer. Clicks and edits are confined to Studio. |
+
+Our implementation follows publicly described behavior. OpenAI's internal scheduler and cache design are unknown to us. The speedups above are OpenAI's measurements. We have yet to run a matched comparison against either system.
 
 > **Research status** — The streaming pipeline works on our Mac and GB10 host. Visual grounding is unreliable. In the [five-request Studio test](results/studio.md), Venus read the number **742** correctly, pointed outside the requested field, missed both interactive targets and changed “Call Maya” to “Call my colleague”. The scripted replay shows what the interface can execute. Live mode shows what the model can actually do.
 
@@ -67,7 +81,7 @@ These are separate experiments. Packet latency excludes time spent speaking. The
 
 ## Why Venus in a project named QwenDive?
 
-We started with Qwen4 and a separate speech recognizer. That branch remains useful for measuring screenshot grounding, action sequences and transcript revisions. [Realtime-Venus-Omni](https://huggingface.co/inclusionAI/Realtime-Venus/tree/4446d79ab89d0fbe8e1ded7ef69bce8183bfcad7) gives us native audio input, visual features, listening decisions and access to the decoder state. We can change how work is scheduled while holding the weights fixed.
+We started with Qwen4 and a separate speech recognizer. That branch remains useful for measuring screenshot grounding, action sequences and transcript revisions. [Realtime-Venus-Omni](https://huggingface.co/inclusionAI/Realtime-Venus/tree/4446d79ab89d0fbe8e1ded7ef69bce8183bfcad7) gives us native audio input, visual features, listening decisions and access to the decoder state. The weights download separately under the [upstream terms](https://huggingface.co/inclusionAI/Realtime-Venus).
 
 The long-term deliverable is the runtime and a set of repeatable tests for the next multimodal model. A replacement still needs an adapter for its processor, cache layout, turn markers and cancellation semantics. [Engineering review and roadmap](docs/design.md).
 
@@ -78,10 +92,8 @@ The long-term deliverable is the runtime and a set of repeatable tests for the n
 | [demo.command](demo.command) · [setup.sh](setup.sh) | One launcher and provisioning for the two machines |
 | [desktop.py](desktop.py) · [studio.py](studio.py) · [mac/](mac/) | Capture, session control, Swift UI and the isolated action surface |
 | [realtime/](realtime/) | Private SSH transport, service, scheduler, Venus adapter and GPU experiments |
-| [fixtures/](fixtures/) · [tests/](tests/) | Fictional applications, attributed reference images and regression tests |
+| [fixtures/](fixtures/) · [tests/](tests/) | Fictional applications, [Spark Flow screenshots and license](fixtures/spark-flow/) and regression tests |
 | [lab/](lab/) · [omni/](omni/) · [patches/](patches/) | Replay tools, shared model loader, MiniCPM-o and experimental HyperFlare patches |
 | [results/](results/README.md) · [EXPERIMENTS.md](EXPERIMENTS.md) | Measurements, failures, selected traces and earlier Qwen launch instructions |
 
 Run `.venv/bin/python -m unittest discover -v` from the root. Use [the synthetic Studio replay](results/studio.md) to check a model without recording a person. GPU and microphone tests are separate from the offline suite.
-
-[Freedive](https://github.com/AnshKanyadi/freedive) and [DwarfStar](https://github.com/antirez/ds4) inspired the project presentation and the emphasis on hardware-specific measurement. Model weights are downloaded separately and remain subject to the [upstream terms](https://huggingface.co/inclusionAI/Realtime-Venus). The [Spark Flow screenshots](fixtures/spark-flow/) retain their own attribution.

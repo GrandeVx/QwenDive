@@ -4,6 +4,14 @@
 
 The system has to keep receiving audio during a long GPU operation, notice a screen change, and avoid showing an obsolete answer when the speaker interrupts. Each of those is independently testable. Whether the answer is correct and whether the model can locate a button are additional questions.
 
+## Separating runtime progress from model progress
+
+[OpenAI's Skydive comparison](https://openai.com/index/meet-skydive/) holds GPT‑6.1 Terra fixed across two computer-use implementations. We can apply the same principle locally. [Freefall](https://github.com/walidboulanouar/freefall#how-it-works) provides a useful comparison at the application level, where partial transcripts, planning and fast decisions are separate responsibilities. Our experiments also reach inside the model runtime to control when speech and vision enter the decoder and which work survives an interruption.
+
+The next end-to-end test should time a target from the first rendered frame in which it appears to the first correct click. Vary its position and onset, include no-target trials and interrupt some requests while a click is pending. Report latency percentiles for hits alongside misses, unintended clicks and obsolete actions. Our [earlier pointer timings](../results/incremental.md) stop at a prediction. Our [Studio replay](../results/studio.md) applies commands after a fixed recording. Neither measures this full interval.
+
+Run the same inputs twice with one checkpoint and different scheduling policies to isolate runtime changes. Then hold the runtime and task set as stable as the adapters allow and change the checkpoint. A future model should improve grounding, correction handling and task completion while retaining responsiveness. The current evidence cannot quantify the gap to Terra on those tasks.
+
 ## Follow one interruption
 
 1. A Mac callback supplies 320 mono PCM16 samples every 20 ms at 16 kHz. [Activity](../realtime/duplex.py) marks an onset after three energetic frames and releases after eight quiet frames. It knows nothing about commands. A bystander's voice can interrupt a useful reply.

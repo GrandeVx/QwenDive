@@ -2,7 +2,9 @@
 
 [README](../README.md) · [Installazione](setup.md) · [I 26 esperimenti](../results/README.md)
 
-Vogliamo capire quanto velocemente un modello locale possa seguire voce e schermo, capire una correzione e indicare un elemento. Il progetto comprende un client Mac e un server di inferenza sulla Spark. Il modello attuale è Realtime-Venus-Omni. Riceve direttamente audio e immagini. Risponde con testo o con un comando visivo.
+QwenDive punta a ricostruire in locale le capacità di inferenza in tempo reale che rendono possibile [Skydive](https://openai.com/index/meet-skydive/). Vogliamo che il modello continui a guardare lo schermo e ad ascoltare la voce anche mentre agisce, così da poter cambiare direzione durante un'operazione.
+
+[Freefall](https://github.com/walidboulanouar/freefall#how-it-works) combina trascrizioni parziali, un modello che pianifica le azioni e uno che prende decisioni rapide. In QwenDive studiamo cosa succede all'interno del motore quando un unico modello riceve direttamente voce e immagini. Oggi usiamo Realtime-Venus-Omni sulla Spark. Prepariamo il server, il client Mac e le prove ripetibili in vista di un modello a pesi aperti capace di colmare il divario con [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
 
 ## Sul Mac già configurato
 
