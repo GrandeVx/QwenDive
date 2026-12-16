@@ -30,7 +30,7 @@ class Vision(nn.Module):
 
 
 class Speech(nn.Module):
-    """Five Whisper positions per update. The caller owns all previous keys and values."""
+    """Five Whisper positions per 100 ms of the current window. The caller owns all previous keys and values."""
     def __init__(self, model):
         super().__init__()
         self.encoder = model.apm
@@ -40,22 +40,57 @@ class Speech(nn.Module):
 
     def forward(self, mel, positions, past):
         enc = self.encoder
-        h = F.gelu(enc.conv2(F.gelu(enc.conv1(mel))))[:, :, -6:-1].transpose(1, 2)
+        size = positions.size(0)
+        h = F.gelu(enc.conv2(F.gelu(enc.conv1(mel))))[:, :, -size-1:-1].transpose(1, 2)
         h = h + enc.embed_positions.weight.index_select(0, positions)
         update = []
         for i, layer in enumerate(enc.layers):
             a = layer.self_attn
             z = layer.self_attn_layer_norm(h)
-            q, k, v = [p(z).view(1, 5, self.heads, -1).transpose(1, 2)
+            q, k, v = [p(z).view(1, size, self.heads, -1).transpose(1, 2)
                        for p in (a.q_proj, a.k_proj, a.v_proj)]
             update.extend((k, v))
             k = torch.cat((past[2*i], k), 2)
             v = torch.cat((past[2*i+1], v), 2)
             z = F.scaled_dot_product_attention(q, k, v)
-            h = h + a.out_proj(z.transpose(1, 2).reshape(1, 5, -1))
+            h = h + a.out_proj(z.transpose(1, 2).reshape(1, size, -1))
             h = h + layer.fc2(layer.activation_fn(layer.fc1(layer.final_layer_norm(h))))
         x = self.project(enc.layer_norm(h))
         return self.pool(x.transpose(1, 2)).transpose(1, 2)[0], torch.stack(update)
+
+
+def export_speech(model, out, bins=80):
+    speech = Speech(model).eval()
+    n = len(model.apm.layers)
+    heads = speech.heads
+    width = model.apm.config.d_model//heads
+    past = torch.zeros(2*n, 1, heads, 25, width, device="cuda", dtype=torch.bfloat16)
+    mel = torch.randn(1, bins, 54, dtype=torch.bfloat16, device="cuda")
+    example = (mel[:, :, :14].contiguous(), torch.arange(5, device="cuda"), past)
+    # Freezing changes BF16 results for 20- and 25-position windows on GB10.
+    # The checkpoint directory name contains hyphens, which LibTorch rejects
+    # in the qualified names of submodules retained by an unfrozen graph.
+    modules = {type(m): type(m).__module__ for m in speech.modules() if "-" in type(m).__module__}
+    try:
+        for cls, module in modules.items():
+            cls.__module__ = module.replace("-", "_")
+        trace = torch.jit.trace(speech, example, check_trace=False)
+    finally:
+        for cls, module in modules.items():
+            cls.__module__ = module
+    trace.save(str(out/"speech.pt"))
+    trace = torch.jit.load(str(out/"speech.pt"))
+    # Match the native worker, which disables JIT graph specialization.
+    with torch.jit.optimized_execution(False):
+        for count in range(1, 6):
+            for offset in (0, 25):
+                x = mel[:, :, :10*count+(4 if offset else 2)].contiguous()
+                pos = torch.arange(offset, offset+5*count, device="cuda")
+                kv = past[:, :, :, :offset]
+                result = trace(x, pos, kv)
+                assert result[0].shape == (count, 4096) and result[1].size(3) == 5*count
+                torch.testing.assert_close(result, speech(x, pos, kv))
+    return n, heads, width
 
 
 def encoders(model, d, out):
@@ -68,19 +103,9 @@ def encoders(model, d, out):
     trace = torch.jit.trace(vision, (rgb,), check_trace=False)
     torch.testing.assert_close(trace(rgb), vision(rgb))
     torch.jit.freeze(trace.eval()).save(str(out/"vision.pt"))
-    speech = Speech(model).eval()
-    n = len(model.apm.layers)
-    heads = speech.heads
-    width = model.apm.config.d_model//heads
     filters = d.processor._streaming_mel_processor.feature_extractor.mel_filters
     torch.from_numpy(filters).float().numpy().tofile(out/"mel.bin")
-    past = torch.zeros(2*n, 1, heads, 5, width, device="cuda", dtype=torch.bfloat16)
-    mel = torch.randn(1, filters.shape[1], 14, dtype=torch.bfloat16, device="cuda")
-    pos = torch.arange(5, device="cuda")
-    trace = torch.jit.trace(speech, (mel, pos, past), check_trace=False)
-    for x, kv in ((mel[:, :, 2:], past[:, :, :, :0]), (mel, past)):
-        torch.testing.assert_close(trace(x, pos, kv), speech(x, pos, kv))
-    torch.jit.freeze(trace.eval()).save(str(out/"speech.pt"))
+    n, heads, width = export_speech(model, out, filters.shape[1])
     params = [h, w, n, heads, width, filters.shape[1], len(model.apm.embed_positions.weight)]
     print("encoders", params)
     (out/"geometry").write_text(" ".join(map(str, params)))

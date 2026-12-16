@@ -107,7 +107,8 @@ final class Desktop: NSObject, NSWindowDelegate {
     let toggle = NSButton()
     let profile = NSPopUpButton()
     let modes = ProcessInfo.processInfo.environment["QWENDIVE_CONTROL"] == "1"
-        ? [("Controllo Mac · 500 ms", "actions")]
+        ? [(ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
+            ? "Controllo Mac · Audio rivisto" : "Controllo Mac · 500 ms", "actions")]
         : ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
         ("Live HD · GB10 nativo", "live"), ("Continuo · pausa adattiva", "responsive"),
         ("Visione continua · 500 ms", "vision"), ("Autonomo · 500 ms", "open"),

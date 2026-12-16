@@ -1,7 +1,14 @@
 #include "session.h"
 #include <ATen/Parallel.h>
 
-int main() try {
+int main(int argc, char** argv) try {
+    unsigned window = 1;
+    if (argc!=1) {
+        TORCH_CHECK(argc==3 && std::string(argv[1])=="--audio-window" &&
+                    std::string(argv[2]).size()==1 && argv[2][0]>='1' && argv[2][0]<='5',
+                    "Expected --audio-window 1..5");
+        window = argv[2][0]-'0';
+    }
     at::InferenceMode guard;
     at::set_num_threads(4);
     std::ios::sync_with_stdio(false);
@@ -22,7 +29,7 @@ int main() try {
         auto [op,id,len] = header;
         if (op==1 && id<=6 && !len) {
             session.reset();
-            session = std::make_unique<qd::Session>(media,model,id);
+            session = std::make_unique<qd::Session>(media,model,id,window);
             std::cout << R"({"event":"ready","session":1,"block_ms":100})" << std::endl;
         } else if (session && op==2 && len && len<=8*1024*1024) {
             std::string bytes(len,'\0');

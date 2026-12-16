@@ -14,13 +14,13 @@ float relative(Tensor a, Tensor b) {
     return ((a-b).to(at::kFloat).norm()/b.to(at::kFloat).norm()).item<float>();
 }
 
-void run(Language& model, Encoders& enc, std::string name, int period) {
+void run(Language& model, Encoders& enc, std::string name, int period, bool revise) {
     std::string prefix = "/out/"+name+"-"+std::to_string(period);
     std::ifstream records(prefix+".bin", std::ios::binary);
     std::ifstream audio("/out/"+name+"-100.bin", std::ios::binary);
     std::ifstream pcm("/work/media/"+name+".pcm", std::ios::binary);
     std::ifstream png("/work/media/"+name+".png", std::ios::binary);
-    TORCH_CHECK(records && pcm && png && audio);
+    TORCH_CHECK(records && pcm && png && (revise || audio));
     enc.reset();
     auto image = enc.image(std::string(std::istreambuf_iterator<char>(png), {}),false)[0];
     std::vector<Unit> units;
@@ -38,16 +38,18 @@ void run(Language& model, Encoders& enc, std::string name, int period) {
             std::vector<int16_t> samples(1600);
             pcm.read(reinterpret_cast<char*>(samples.data()),3200);
             TORCH_CHECK(pcm);
-            parts.push_back(enc.audio(samples));
+            auto block = enc.audio(samples, revise ? j+1 : 1);
+            if (!revise || j+1==count) parts.push_back(block);
         }
         auto x = at::cat(parts);
         for (int i : {0,1,66}) TORCH_CHECK(at::equal(ref[i],x[i]));
-        auto short_audio = read_tensor(audio,{count,4096},at::kFloat).to(at::kBFloat16);
+        auto short_audio = revise ? Tensor() : read_tensor(audio,{count,4096},at::kFloat).to(at::kBFloat16);
         units.push_back({ref,x,short_audio,ids});
     }
-    TORCH_CHECK(!units.empty() && records.peek()==EOF && audio.peek()==EOF);
-    std::ofstream out(prefix+"-paired.jsonl");
+    TORCH_CHECK(!units.empty() && records.peek()==EOF && (revise || audio.peek()==EOF));
+    std::ofstream out(prefix+(revise ? "-revised.jsonl" : "-paired.jsonl"));
     for (int mask : {0,1,2,3,4}) {
+        if (revise && mask!=3) continue;
         model.reset(6);
         int step = 0;
         for (const auto& u : units) {
@@ -59,9 +61,9 @@ void run(Language& model, Encoders& enc, std::string name, int period) {
                 << ",\"listen\":" << logits[model.listen].item<float>()
                 << ",\"speak\":" << logits[model.speak].item<float>()
                 << ",\"top\":" << logits.argmax().item<int>()
-                << ",\"audio_l2\":" << relative(u.native.slice(0,67),u.reference.slice(0,67))
-                << ",\"short_l2\":" << relative(u.native.slice(0,67),u.short_audio)
-                << ",\"vision_l2\":" << relative(u.native.slice(0,2,66),u.reference.slice(0,2,66)) << "}\n";
+                << ",\"audio_l2\":" << relative(u.native.slice(0,67),u.reference.slice(0,67));
+            if (!revise) out << ",\"short_l2\":" << relative(u.native.slice(0,67),u.short_audio);
+            out << ",\"vision_l2\":" << relative(u.native.slice(0,2,66),u.reference.slice(0,2,66)) << "}\n";
             auto& ids = u.ids;
             for (size_t j=0; j+2<ids.size(); ++j) model.feed(model.token(ids[j]));
             model.feed(at::cat({model.token(ids[ids.size()-2]),model.token(ids.back())}));
@@ -73,7 +75,9 @@ void run(Language& model, Encoders& enc, std::string name, int period) {
     }
 }
 
-int main() try {
+int main(int argc, char** argv) try {
+    bool revise = argc==2 && std::string(argv[1])=="revision";
+    TORCH_CHECK(argc==1 || revise);
     at::InferenceMode guard;
     at::set_num_threads(4);
     Encoders enc;
@@ -81,8 +85,10 @@ int main() try {
     enc.load();
     model.load();
     torch::jit::setGraphExecutorOptimize(false);
-    for (int period : {500,1000})
-        for (auto name : {"search","channel"}) run(model,enc,name,period);
+    for (int period : {500,1000}) {
+        if (revise && period!=500) continue;
+        for (auto name : {"search","channel"}) run(model,enc,name,period,revise);
+    }
 } catch (const std::exception& e) {
     std::cerr << e.what() << std::endl;
     return 1;

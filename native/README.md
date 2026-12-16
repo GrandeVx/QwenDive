@@ -18,6 +18,28 @@ Launch one mode at a time. Native Studio waits for a button before enabling the 
 
 The [installer](install.sh) refuses to overwrite an existing installation. It compiles in a private staging directory, converts weights offline, checks startup and moves the result to `~/qwendive-native`. Keep the converted files private. Treat the checkpoint, conversion code and generated TorchScript modules as trusted executable inputs. The [launcher](run.sh) uses an exclusive lock, a read-only mount and a container without IP networking. A second native session receives a busy response. The reference service uses a separate lock, so avoid running both on a busy GPU.
 
+## Incremental speech revision
+
+See the [comparison with fixed 100 ms audio](../results/revision.md) before enabling this experiment.
+
+The [optional Mac control launcher](../mac/native-revision.command) uses a separate worker and speech graph under `~/qwendive-native/revision`. It shares the existing checkpoint, prompt, MLP library, visual encoder and exclusive session lock. The ordinary launcher still runs the original worker. Both require the user to approve every click and edit.
+
+To reproduce from the Mac, provision both the original Venus checkpoint and the base native worker as above. The first command benchmarks temporary artifacts only. The second runs the same benchmark and installs the isolated variant after validation. Run one of them.
+
+```sh
+bash native/diagnostics/run.sh revision
+bash native/diagnostics/run.sh revision --install
+```
+
+Launch `mac/native-revision.command` after installation. The installer refuses to overwrite an existing revision. Source and converted graph must agree on variable-length updates. The worker's `--audio-window` accepts 1–5 blocks and defaults to 1. Only the actions profile uses revision.
+
+### What changes in memory
+
+- Every 20 ms of PCM enters the existing stream. Every five packets trigger one encoder update. The 100 ms hop adds five speech positions and one pooled token.
+- With a five-block window the speech graph processes 5, 10, 15, 20 and 25 positions in succession. Old provisional keys and values are overwritten, never appended twice. The mel spectrogram still advances once per hop. The maximum newly available right context is 400 ms for the first block and zero for the last.
+- Only pending audio is revised. At 500 ms the language model receives the five latest embeddings together with the images. The next update starts a new unit. No committed language KV, generated text or issued action is rewritten.
+- This spends more work on recent speech without extending the decision interval. Only the final embeddings in each unit affect the decoder. The earlier ones could support a future low-latency decision path. This prototype does not make the decoder react every 100 ms.
+
 ## Mac control
 
 [Diagnostic replay](../results/logits.md) compares raw listen and speak preferences with the original Venus decoder and separates them from actual text output.

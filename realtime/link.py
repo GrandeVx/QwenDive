@@ -188,6 +188,8 @@ def connect(on_open=None):
     host = os.environ.get("OMNI_HOST", "qwendive-spark")
     native = os.environ.get("QWENDIVE_NATIVE") == "1"
     command = "bash qwendive-native/run.sh" if native else "python3 -u qwendive-realtime/connect.py"
+    if native and os.environ.get("QWENDIVE_REVISE") == "1":
+        command = "bash qwendive-native/revision/run.sh"
     with subprocess.Popen(["ssh", "-T", "-oBatchMode=yes", "-oConnectTimeout=8",
                            "-oServerAliveInterval=10", "-oServerAliveCountMax=2",
                            "--", host, command],

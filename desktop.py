@@ -287,7 +287,7 @@ class Session:
                     stats.update(block_ms=link.block_ms, revision=revision, stale=stale)
                 stats["stage_ms"] = stage_ms
                 for key in ("phase", "release", "loop", "duplicate", "recovered", "observed_frames", "autonomous", "retry", "superseded", "committed_frame", "graph_hits", "image_hits", "revoked", "stop_ms", "settled_ms",
-                            "deferred", "unit_closed", "refreshed", "prepared", "frame", "videos", "dropped", "vision_ms", "ready_ms", "audio_ms",
+                            "deferred", "unit_closed", "refreshed", "prepared", "frame", "videos", "dropped", "vision_ms", "ready_ms", "audio_ms", "audio_window_blocks",
                             "voice", "interrupted", "forced_listen", "staged", "precision", "vision_hit", "context_tokens", "evicted_tokens", "forwards", "output_tokens",
                             "attention", "graph_replays", "capture_ms"):
                     if key in reply:

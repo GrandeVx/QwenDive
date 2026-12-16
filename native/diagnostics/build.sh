@@ -8,4 +8,9 @@ compile() {
         -ltorch -ltorch_cpu -ltorch_cuda -lc10_cuda -lc10 -lcudart -lpng
 }
 compile /work/native/diagnostics/probe.cpp -o /out/probe
+if [[ "${1:-}" == revision ]]; then
+    compile /work/native/main.cpp -o /out/qwendive
+    compile /work/native/diagnostics/revision.cpp -o /out/revision
+    exit 0
+fi
 compile -DQD_TRACE_LOGITS /work/native/main.cpp -o /out/trace

@@ -1,0 +1,209 @@
+{
+  "paired": {
+    "listen": 30,
+    "speak": 42,
+    "other": 2,
+    "changed": 5,
+    "speak_to_listen": 4,
+    "lost_text_candidates": 2,
+    "listen_to_speak": 0,
+    "gap_mae": 0.655,
+    "gap_shift": -0.325
+  },
+  "windows": {
+    "1": {
+      "blocks": 370,
+      "relative_l2": 0.47256,
+      "encoder_ms": [
+        6.317,
+        7.919
+      ],
+      "close_encoder_ms": [
+        6.258,
+        7.181
+      ],
+      "close_roundtrip_ms": [
+        122.431,
+        658.265
+      ],
+      "text_blocks": 11,
+      "output": {
+        "search": {
+          "1": "Click the 'Hotel Luna' button.",
+          "3": "POINT|100|300",
+          "7": "WRITE|100|300|Hotel Luna",
+          "9": "<think>",
+          "29": "The first hotel is called 'Hotel Luna'."
+        },
+        "channel": {
+          "1": "Search for 'Ocean Studio'",
+          "2": " in the search bar.",
+          "7": "742",
+          "8": " subscribers.",
+          "18": "The channel name is 'Ocean Studio'.",
+          "30": "12 videos."
+        }
+      }
+    },
+    "3": {
+      "blocks": 370,
+      "relative_l2": 0.13082,
+      "encoder_ms": [
+        7.431,
+        9.081
+      ],
+      "close_encoder_ms": [
+        7.321,
+        8.816
+      ],
+      "close_roundtrip_ms": [
+        133.379,
+        703.837
+      ],
+      "text_blocks": 17,
+      "output": {
+        "search": {
+          "1": "Click the 'Hotel Luna' button.",
+          "3": "POINT|100|300",
+          "7": "WRITE|300|100|Hotels in Rome",
+          "17": "Click the 'Hotel Roma' button.",
+          "19": "POINT|400|300",
+          "21": "Click the 'Hotel Blu' button.",
+          "23": "POINT|700|300",
+          "24": "Click the 'Hotel Luna' button.",
+          "29": "Click the 'Hotel Roma' button.",
+          "31": "Click the 'Hotel Blu' button.",
+          "33": "Click the 'Hotel Luna' button.",
+          "35": "Click the 'Hotel Roma' button."
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "3": "TYPE|Ocean Studio",
+          "11": "TYPE|Ocean Studio",
+          "23": "TYPE|Ocean Studio",
+          "35": "TYPE|Ocean Studio"
+        }
+      }
+    },
+    "5": {
+      "blocks": 370,
+      "relative_l2": 0.012,
+      "encoder_ms": [
+        6.575,
+        10.088
+      ],
+      "close_encoder_ms": [
+        5.936,
+        10.335
+      ],
+      "close_roundtrip_ms": [
+        123.297,
+        713.195
+      ],
+      "text_blocks": 9,
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "3": "TYPE|Ocean Studio",
+          "11": "TYPE|Ocean Studio",
+          "23": "TYPE|Ocean Studio",
+          "35": "TYPE|Ocean Studio"
+        }
+      }
+    }
+  },
+  "paced": {
+    "baseline": {
+      "search": {
+        "blocks": 180,
+        "close_ms": [
+          166.634,
+          746.971
+        ],
+        "revoked_steps": [
+          3,
+          15,
+          25
+        ],
+        "output": {
+          "1": "Click the 'Hotel Luna' button.",
+          "7": "Write 'Rome' in the search bar.",
+          "18": "Click the 'Hotel Roma' button.",
+          "29": "Click the 'Hotel Blu' button."
+        }
+      },
+      "channel": {
+        "blocks": 190,
+        "close_ms": [
+          168.059,
+          1186.018
+        ],
+        "revoked_steps": [
+          3,
+          15,
+          27
+        ],
+        "output": {
+          "1": "Search for 'Ocean Studio'",
+          "2": " in the search bar.",
+          "7": "I'll search for 'Ocean Studio' in the search bar.",
+          "8": "Search for 'Ocean Studio' in the search bar.",
+          "23": "I'll read the channel name from the screen.",
+          "35": "I'll read the number of videos from the screen."
+        }
+      },
+      "close_ms": [
+        167.419,
+        889.569
+      ]
+    },
+    "revision": {
+      "search": {
+        "blocks": 180,
+        "close_ms": [
+          166.598,
+          863.708
+        ],
+        "revoked_steps": [
+          3,
+          15,
+          25
+        ],
+        "output": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        }
+      },
+      "channel": {
+        "blocks": 190,
+        "close_ms": [
+          167.474,
+          387.68
+        ],
+        "revoked_steps": [
+          3,
+          15,
+          27
+        ],
+        "output": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      },
+      "close_ms": [
+        166.995,
+        809.521
+      ]
+    }
+  }
+}

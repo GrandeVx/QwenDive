@@ -29,8 +29,8 @@ struct Encoders {
         length = 0;
     }
 
-    Tensor audio(const std::vector<int16_t>& pcm) {
-        TORCH_CHECK(pcm.size()==1600);
+    Tensor audio(const std::vector<int16_t>& pcm, int window_blocks=1) {
+        TORCH_CHECK(pcm.size()==1600 && window_blocks>=1 && window_blocks<=5);
         auto samples = at::from_blob(const_cast<int16_t*>(pcm.data()),{1600},at::kShort).to(at::kFloat)/32768;
         history = at::cat({history,samples});
         // First chunk has 135 ms left padding + signal, aligned down to 130 ms.
@@ -47,15 +47,22 @@ struct Encoders {
         auto spectra = at::fft_rfft(padded.unfold(0,400,160).slice(0,0,-1)*window);
         auto features = at::mm(filters,spectra.abs().square().t()).clamp_min(1e-10).log10();
         mel = start ? at::cat({mel.slice(1,0,start+2),features.slice(1,2)},1) : features;
-        int count = n==2080 ? 12 : 14;
+        // Only the pending suffix may change. Reuse earlier KV and overwrite the
+        // old provisional positions with the window including this new block.
+        int positions = 5*window_blocks;
+        int offset = length - (positions-5);
+        TORCH_CHECK(offset>=0, "Audio revision before session start");
+        int count = 10*window_blocks + (n==1600*window_blocks+480 ? 2 : 4);
         auto x = mel.narrow(1,mel.size(1)-count-1,count);
         if (n>=80000) x = at::maximum(x,mel.amax()-8);
         x = ((x+4)/4).unsqueeze(0).to(past.options());
-        if (length+(count+1)/2 >= max_audio) length = 0;
-        auto pos = at::arange(length,length+5,past.options().dtype(at::kLong));
-        auto result = speech.forward({x,pos,past.narrow(3,0,length)}).toTuple();
-        past.narrow(3,length,5).copy_(result->elements()[1].toTensor());
-        length += 5;
+        if (offset+(count+1)/2 >= max_audio) offset = 0;
+        auto pos = at::arange(offset,offset+positions,past.options().dtype(at::kLong));
+        auto result = speech.forward({x,pos,past.narrow(3,0,offset)}).toTuple();
+        TORCH_CHECK(result->elements()[0].toTensor().size(0)==window_blocks &&
+                    result->elements()[1].toTensor().size(3)==positions, "Incompatible speech graph");
+        past.narrow(3,offset,positions).copy_(result->elements()[1].toTensor());
+        length = offset+positions;
         return result->elements()[0].toTensor();
     }
 

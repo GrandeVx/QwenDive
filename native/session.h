@@ -79,7 +79,7 @@ struct Session {
     std::shared_ptr<Picture> submitted, latest;
     Screens changes;
     const bool retain, autonomous, responsive, actions;
-    const unsigned period;
+    const unsigned period, audio_window;
     Block input;
     Activity voice;
     unsigned index = 0, pending = 0, dropped = 0, hits = 0;
@@ -88,9 +88,9 @@ struct Session {
     int detailed = 0;
     std::thread sound, sight, writer;
 
-    Session(Encoders& e, Language& l, unsigned mode) : enc(e), llm(l),
+    Session(Encoders& e, Language& l, unsigned mode, unsigned window=1) : enc(e), llm(l),
         retain(mode>=2), autonomous(mode==3 || mode==4 || mode==6),
-        responsive(mode==5), actions(mode==6), period(mode==4 ? 2 : 5) {
+        responsive(mode==5), actions(mode==6), period(mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
         enc.reset();
         llm.reset(mode);
         c10::cuda::getCurrentCUDAStream().synchronize();
@@ -185,7 +185,7 @@ struct Session {
             audio.pop_front();
             lock.unlock();
             auto start = Clock::now();
-            b.feature = enc.audio(b.pcm);
+            b.feature = enc.audio(b.pcm, std::min(audio_window, 1+(b.seq-1)%period));
             c10::cuda::getCurrentCUDAStream().synchronize();
             b.elapsed = ms(start);
             lock.lock();
@@ -311,7 +311,15 @@ struct Session {
                 base = llm.pos;
                 written = 0;
             }
-            tail.push_back(b.feature);
+            // Actions defer language prefill until close, so no committed token
+            // needs to be rewound when the speech encoder revises this unit.
+            auto rows = b.feature.size(0);
+            if (rows==1) tail.push_back(b.feature);
+            else {
+                TORCH_CHECK(actions && !written && rows<=int(tail.size())+1);
+                tail.resize(tail.size()+1-rows);
+                for (int i=0; i<rows; ++i) tail.push_back(b.feature.narrow(0,i,1));
+            }
             if (!defer) {
                 auto start = Clock::now();
                 std::vector<Tensor> parts;
@@ -450,7 +458,7 @@ struct Session {
                 << ",\"unit_closed\":" << close << ",\"deferred\":" << defer << ",\"voice\":" << a.active
                 << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << forced << ",\"retry\":" << retry
                 << ",\"interrupted\":" << interrupted << ",\"revoked\":" << revoked
-                << ",\"audio_tokens\":1,\"image_tokens\":" << visual << ",\"output_tokens\":" << count
+                << ",\"audio_tokens\":1,\"audio_window_blocks\":" << rows << ",\"image_tokens\":" << visual << ",\"output_tokens\":" << count
                 << ",\"context_tokens\":" << llm.pos << ",\"evicted_tokens\":" << evicted
                 << ",\"audio_ms\":" << b.elapsed << ",\"vision_ms\":" << pic.elapsed
                 << ",\"image_hits\":" << cached << ",\"dropped\":" << skipped
