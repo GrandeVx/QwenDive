@@ -287,6 +287,7 @@ class Session:
                     stats.update(block_ms=link.block_ms, revision=revision, stale=stale)
                 stats["stage_ms"] = stage_ms
                 for key in ("phase", "release", "loop", "duplicate", "recovered", "observed_frames", "autonomous", "retry", "superseded", "committed_frame", "graph_hits", "image_hits", "revoked", "stop_ms", "settled_ms",
+                            "sync_media", "ahead_ms", "sync_wait_ms", "discard", "discarded_tokens",
                             "deferred", "unit_closed", "refreshed", "prepared", "frame", "videos", "dropped", "vision_ms", "ready_ms", "audio_ms", "audio_window_blocks",
                             "voice", "interrupted", "forced_listen", "staged", "precision", "vision_hit", "context_tokens", "evicted_tokens", "forwards", "output_tokens",
                             "attention", "graph_replays", "capture_ms"):
@@ -295,7 +296,7 @@ class Session:
                 stats["held"] = reply["held"]
                 stats["text_chars"] = len(reply["text"])
                 stats["end"] = reply["end"]
-                update = {} if stale else turns.update(reply)
+                update = {} if stale or reply.get("revoked") else turns.update(reply)
                 if ("point" in update or "action" in update) and (reply["committed_frame"] != link.frame
                                           or not self.frame or hashlib.sha256(self.frame).digest() != link.previous):
                     update = dict(point_missing=True)

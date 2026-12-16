@@ -107,7 +107,8 @@ final class Desktop: NSObject, NSWindowDelegate {
     let toggle = NSButton()
     let profile = NSPopUpButton()
     let modes = ProcessInfo.processInfo.environment["QWENDIVE_CONTROL"] == "1"
-        ? [(ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
+        ? [(ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1"
+            ? "Controllo Mac · Sincronizzato" : ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
             ? "Controllo Mac · Audio rivisto" : "Controllo Mac · 500 ms", "actions")]
         : ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
         ("Live HD · GB10 nativo", "live"), ("Continuo · pausa adattiva", "responsive"),
@@ -619,6 +620,10 @@ final class Desktop: NSObject, NSWindowDelegate {
             }
             if proposal != nil { return }
             dismissPreview()
+            if msg["discard"] as? String == "timeout" {
+                caption.stringValue = "Flusso audio in ritardo. Risposta scartata."
+                pin.isEnabled = false
+            }
             if msg["recovered"] as? Bool == true {
                 caption.stringValue = "Ripetizione rilevata. Riparto con la domanda in corso e lo schermo attuale."
                 pin.isEnabled = false

@@ -78,7 +78,7 @@ struct Session {
     std::deque<std::shared_ptr<Picture>> pinned;
     std::shared_ptr<Picture> submitted, latest;
     Screens changes;
-    const bool retain, autonomous, responsive, actions;
+    const bool retain, autonomous, responsive, actions, sync_media;
     const unsigned period, audio_window;
     Block input;
     Activity voice;
@@ -88,9 +88,10 @@ struct Session {
     int detailed = 0;
     std::thread sound, sight, writer;
 
-    Session(Encoders& e, Language& l, unsigned mode, unsigned window=1) : enc(e), llm(l),
+    Session(Encoders& e, Language& l, unsigned mode, unsigned window=1, bool sync=false) : enc(e), llm(l),
         retain(mode>=2), autonomous(mode==3 || mode==4 || mode==6),
-        responsive(mode==5), actions(mode==6), period(mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
+        responsive(mode==5), actions(mode==6), sync_media(sync && actions),
+        period(mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
         enc.reset();
         llm.reset(mode);
         c10::cuda::getCurrentCUDAStream().synchronize();
@@ -148,7 +149,10 @@ struct Session {
     void sample(unsigned id, const int16_t* pcm) {
         std::lock_guard lock(mutex);
         TORCH_CHECK(latest && id==index+1 && pending<25, "Invalid audio sequence or queue full");
-        if (voice.add(pcm)) revision = voice.revision;
+        if (voice.add(pcm)) {
+            revision = voice.revision;
+            if (sync_media) changed.notify_all();
+        }
         input.pcm.insert(input.pcm.end(),pcm,pcm+320);
         if (++index%5) return;
         input.seq = index/5;
@@ -302,11 +306,16 @@ struct Session {
                 decisions = empty = 0;
             }
             const char* phase = a.active ? "voice" : pending_turn ? (started ? "answer" : "thinking") : "idle";
-            bool forced = revision!=seen || (!autonomous && (a.active || !pending_turn || interrupted));
+            // A synchronized unit always has the same prefill shape, even if a
+            // later onset is already buffered. Roll back only generated IDs.
+            bool forced = (!sync_media && revision!=seen) || (!autonomous && (a.active || !pending_turn || interrupted));
             bool listen = true, end = false, retry = false, revoked = false;
             int evicted = 0, count = 0;
             std::string text;
-            double prefill = 0, decode = 0;
+            double prefill = 0, decode = 0, wait_ms = 0;
+            const char* discard = "";
+            unsigned ahead = 0;
+            int discarded_tokens = 0;
             if (tail.empty()) {
                 base = llm.pos;
                 written = 0;
@@ -391,7 +400,28 @@ struct Session {
                     if (stopped) return;
                     // Reject a repeated multi-token fragment before it can feed
                     // the next generation. Never synthesize a command terminator.
-                    const bool stale = revision!=seen;
+                    if (sync_media) {
+                        // Generation is speculative until one further 100 ms hop
+                        // has arrived. Most or all of it overlaps GPU work.
+                        c10::cuda::getCurrentCUDAStream().synchronize();
+                        const auto wait_start = Clock::now();
+                        const auto candidate = body+text;
+                        const bool proposal = candidate.starts_with("POINT|") ||
+                            candidate.starts_with("CLICK|") || candidate.starts_with("WRITE|");
+                        lock.lock();
+                        const unsigned boundary = b.seq*5;
+                        const bool ready = changed.wait_for(lock,std::chrono::milliseconds(350),[&] {
+                            return stopped || revision!=seen || index>=boundary+5;
+                        });
+                        if (stopped) return;
+                        ahead = (index-boundary)*20;
+                        if (revision!=seen) discard = "voice";
+                        else if (!ready) discard = "timeout";
+                        else if (proposal && latest->id!=committed) discard = "frame";
+                        lock.unlock();
+                        wait_ms = ms(wait_start);
+                    }
+                    const bool stale = sync_media ? *discard!=0 : revision!=seen;
                     loop = !stale && responsive && !last_chunk.empty() && text==last_chunk;
                     if (stale || loop) {
                         llm.pos = cursor;
@@ -399,6 +429,13 @@ struct Session {
                         llm.feed(at::cat({llm.token(llm.listen),llm.token(llm.close)}));
                         revoked = listen = true;
                         interrupted = stale;
+                        if (sync_media) {
+                            discarded_tokens = count;
+                            count = 0;
+                            body.clear();
+                            started = false;
+                            decisions = empty = 0;
+                        }
                         if (loop) {
                             phase = "stalled";
                             refresh = true;
@@ -433,7 +470,7 @@ struct Session {
                         } else if (started) phase = "answer";
                     }
                     c10::cuda::getCurrentCUDAStream().synchronize();
-                    decode = ms(start);
+                    decode = ms(start)-wait_ms;
                 }
                 if (close) {
                     evicted = llm.finish(base);
@@ -459,6 +496,8 @@ struct Session {
                 << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << forced << ",\"retry\":" << retry
                 << ",\"interrupted\":" << interrupted << ",\"revoked\":" << revoked
                 << ",\"audio_tokens\":1,\"audio_window_blocks\":" << rows << ",\"image_tokens\":" << visual << ",\"output_tokens\":" << count
+                << ",\"sync_media\":" << sync_media << ",\"ahead_ms\":" << ahead << ",\"sync_wait_ms\":" << wait_ms
+                << ",\"discard\":\"" << discard << "\",\"discarded_tokens\":" << discarded_tokens
                 << ",\"context_tokens\":" << llm.pos << ",\"evicted_tokens\":" << evicted
                 << ",\"audio_ms\":" << b.elapsed << ",\"vision_ms\":" << pic.elapsed
                 << ",\"image_hits\":" << cached << ",\"dropped\":" << skipped

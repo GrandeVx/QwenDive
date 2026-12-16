@@ -1,0 +1,211 @@
+{
+  "revision": {
+    "paced": {
+      "decisions": 74,
+      "forced": 0,
+      "revoked": 6,
+      "timeouts": 0,
+      "changed_text": 0,
+      "changed_result": 0,
+      "different_revocation": 0,
+      "close_ms": [
+        163.533,
+        802.178
+      ],
+      "wait_ms": null,
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    },
+    "delayed": {
+      "decisions": 74,
+      "forced": 0,
+      "revoked": 1,
+      "timeouts": 0,
+      "changed_text": 0,
+      "changed_result": 0,
+      "different_revocation": 5,
+      "close_ms": [
+        164.63,
+        801.936
+      ],
+      "wait_ms": null,
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    },
+    "ahead": {
+      "decisions": 74,
+      "forced": 6,
+      "revoked": 0,
+      "timeouts": 0,
+      "changed_text": 3,
+      "changed_result": 20,
+      "different_revocation": 6,
+      "close_ms": null,
+      "wait_ms": null,
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "17": "What is on my screen",
+          "29": "What is the first hotel called"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    }
+  },
+  "sync": {
+    "paced": {
+      "decisions": 74,
+      "forced": 0,
+      "revoked": 6,
+      "timeouts": 0,
+      "changed_text": 0,
+      "changed_result": 0,
+      "different_revocation": 0,
+      "close_ms": [
+        164.101,
+        803.883
+      ],
+      "wait_ms": [
+        0.001,
+        0.001
+      ],
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    },
+    "delayed": {
+      "decisions": 74,
+      "forced": 0,
+      "revoked": 6,
+      "timeouts": 0,
+      "changed_text": 0,
+      "changed_result": 0,
+      "different_revocation": 0,
+      "close_ms": [
+        167.028,
+        808.128
+      ],
+      "wait_ms": [
+        0.001,
+        126.673
+      ],
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    },
+    "ahead": {
+      "decisions": 74,
+      "forced": 0,
+      "revoked": 6,
+      "timeouts": 0,
+      "changed_text": 0,
+      "changed_result": 0,
+      "different_revocation": 0,
+      "close_ms": null,
+      "wait_ms": [
+        0.001,
+        0.001
+      ],
+      "output": {
+        "search": {
+          "1": "POINT|300|200",
+          "7": "WRITE|300|200|Hotels in Rome",
+          "18": "CLICK|300|200",
+          "29": "CLICK|300|200"
+        },
+        "channel": {
+          "1": "Click the search bar.",
+          "7": "742",
+          "18": "Ocean Studio",
+          "30": "12"
+        }
+      }
+    }
+  },
+  "checks": {
+    "control": {
+      "text": "POINT|300|200",
+      "revoked": false,
+      "discard": "",
+      "discarded_tokens": 0,
+      "context_tokens": 206,
+      "sync_wait_ms": 0.001168
+    },
+    "voice": {
+      "text": "",
+      "revoked": true,
+      "discard": "voice",
+      "discarded_tokens": 3,
+      "context_tokens": 195,
+      "sync_wait_ms": 0.000848
+    },
+    "frame": {
+      "text": "",
+      "revoked": true,
+      "discard": "frame",
+      "discarded_tokens": 12,
+      "context_tokens": 195,
+      "sync_wait_ms": 0.00112
+    },
+    "timeout": {
+      "text": "",
+      "revoked": true,
+      "discard": "timeout",
+      "discarded_tokens": 12,
+      "context_tokens": 195,
+      "sync_wait_ms": 350.516
+    }
+  }
+}

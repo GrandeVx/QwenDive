@@ -18,6 +18,12 @@ Launch one mode at a time. Native Studio waits for a button before enabling the 
 
 The [installer](install.sh) refuses to overwrite an existing installation. It compiles in a private staging directory, converts weights offline, checks startup and moves the result to `~/qwendive-native`. Keep the converted files private. Treat the checkpoint, conversion code and generated TorchScript modules as trusted executable inputs. The [launcher](run.sh) uses an exclusive lock, a read-only mount and a container without IP networking. A second native session receives a busy response. The reference service uses a separate lock, so avoid running both on a busy GPU.
 
+## Synchronized Mac control
+
+After installing [speech revision](#incremental-speech-revision), run `bash native/install-sync.sh` from the Mac. The installer places the C++ worker under `~/qwendive-native/sync` on the Spark and reuses the existing revised speech graph. It refuses to overwrite an installation. Launch [native-sync.command](../mac/native-sync.command) and look for “Controllo Mac · Sincronizzato”. Other launchers keep their existing behavior.
+
+This profile uses `--sync-media` with the five-block speech window. The client must continue sending 20 ms packets while waiting for results. At least one additional 100 ms hop is required before publication. A disconnected stream, a new voice onset or a superseded control can invalidate pending output. The Mac logs numeric timing and cancellation reasons only. See the [replay and limitations](../results/sync.md).
+
 ## Incremental speech revision
 
 See the [comparison with fixed 100 ms audio](../results/revision.md) before enabling this experiment.
