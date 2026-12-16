@@ -40,7 +40,28 @@ The GPU worker runs without IP networking and serves one session over a Unix soc
 
 For command-line probes run `source realtime/host.sh` in the current shell. The ignored `.omni-host` is read by launchers. An exported `OMNI_HOST` takes precedence. The fallback is an SSH alias named `qwendive-spark`.
 
+## Native Mac session
+
+After provisioning the Mac and Spark above, reserve another 20 GiB plus temporary space on the Spark. Wait for any active Python GPU worker to exit. Run each installation once from the repository root. Skip installed steps. If the two 500 ms workers already work, install only `dialogue-1s`.
+
+```sh
+bash native/install.sh
+bash native/diagnostics/run.sh revision --install
+bash native/install-sync.sh dialogue-1s
+bash native/install-sync.sh dialogue
+bash native/install-sync.sh
+./demo.command sync
+```
+
+The [native guide](../native/README.md#synchronized-mac-control) explains the profiles. The installer compiles the worker on the Spark. Each launch opens a private SSH session. No public endpoint is required.
+
+Select a display and press **Condividi e parla**. The entire display, including notifications, and the microphone stream reach your Spark. Terminal needs Screen Recording and Microphone permissions. Local desktop logs contain counters, timings and signal levels. They omit the audio, images and answers. Use fictional data for research scripts, which can retain inputs and outputs.
+
+Start in read-only conversation mode. Speak in English and watch the text panel. **Ferma** stops sharing. Switching profiles starts a new session. Control mode also needs Accessibility. Inspect the pink target and the exact replacement text. **Esegui clic** and **Sostituisci testo** affect real apps. A replacement overwrites the field. **Scarta** dismisses a proposal and Escape stops control.
+
 ## Using the two live modes
+
+The following commands use the original Python reference service.
 
 ### Studio
 

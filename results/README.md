@@ -1,8 +1,8 @@
 # Measurement notebook
 
-[Project home](../README.md) · [Design review](../docs/design.md) · [Experiment commands](../EXPERIMENTS.md)
+[Project home](../README.md) · [Design review](../docs/design.md) · [Experiment commands](../lab/README.md)
 
-These 30 reports cover the December 15–16, 2026 experiments. Start with [Studio](studio.md) for user-visible behavior and [Flow](flow.md) for the current scheduling design. The studies used different prompts, fixtures and timing boundaries. Read the protocol in each report before comparing numbers. The repository includes selected synthetic traces, annotations and aggregates. Private desktop and microphone sessions are excluded.
+Start with [the live failure and long replays](sync.md#long-conversations), [the native worker](runtime.md) and [the paired reading and pointing test](density.md). These studies use different prompts, fixtures and clocks. We retained the failed experiments and earlier model families so results can be checked in context. Only synthetic traces and aggregates belong here.
 
 ## Native audio and vision on Venus
 

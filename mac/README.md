@@ -1,8 +1,12 @@
-# QwenDive window demo
+# Mac client
 
 [First installation](../docs/setup.md) · [Live Studio and Desktop](../README.md) · [Benchmark index](../results/README.md)
 
-Requires macOS 14+ and Swift from Xcode or Command Line Tools. Run from the repository root.
+For the current native runtime, use [native-sync.command](native-sync.command) after [provisioning](../docs/setup.md#native-mac-session). [desktop.swift](desktop.swift) owns the panel, screen capture, pointer and confirmation of real actions. [desktop.py](../desktop.py) owns audio capture and transport.
+
+## Earlier Qwen window demo
+
+The remaining sections describe earlier experiments with separate dependencies. Run from the repository root.
 
 ```sh
 swift mac/qwendive.swift --self-test

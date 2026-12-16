@@ -11,7 +11,7 @@ The active service on the GX10 was **Qwen4-35B-A3B-NVFP4**. Its [single-Spark re
 
 ## Method
 
-Each run used `--hyperflare --trials 60 --warmup 3`. The main seed ranges were chosen for 30 positive and 30 negative frames before inference. The final holdout used the next independent round seed without balancing. All scenes are synthetic. For ordinary runs the next scene becomes available after the preceding reply. Only burst runs impose a deadline. See the [CLI and scoring definitions](../EXPERIMENTS.md).
+Each run used `--hyperflare --trials 60 --warmup 3`. The main seed ranges were chosen for 30 positive and 30 negative frames before inference. The final holdout used the next independent round seed without balancing. All scenes are synthetic. For ordinary runs the next scene becomes available after the preceding reply. Only burst runs impose a deadline. See the [CLI and scoring definitions](../lab/README.md).
 
 The primary series used fresh images. Changes in `flare_graph_launches_total{kind="vision"}` matched sent requests plus warmups, with no increase in `flare_cache_reused_tokens_total`. Replaying an identical idle prompt in a separate probe took 41 ms after 191 ms on its first submission, with all 296 prompt tokens cached. Changing the image invalidates that comparison.
 

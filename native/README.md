@@ -2,7 +2,7 @@
 
 [Live measurements](../results/runtime.md) · [Inference architecture](../docs/design.md) · [Python reference](../realtime/venus_stream.py)
 
-This is the optional inference process for **Native Desktop** and **Native Studio**. It runs the Venus speech encoder, visual encoder and language decoder in a single C++ process with CUDA. The Mac retains its Swift interface and Python media controller. The Spark needs Python during conversion. It starts the compiled executable directly for each native session.
+This is the inference process behind `./demo.command sync`, Native Desktop and Native Studio. It runs the Venus speech encoder, visual encoder and language decoder in a single C++ process with CUDA. The Mac retains its Swift interface and Python media controller. The Spark needs Python during conversion. It starts the compiled executable directly for each native session.
 
 ## Install on a provisioned Spark
 
@@ -20,20 +20,24 @@ The [installer](install.sh) refuses to overwrite an existing installation. It co
 
 ## Synchronized Mac control
 
-After installing [speech revision](#incremental-speech-revision), run these commands on the Mac. Skip the first command if the synchronized control worker is already installed. Both installers refuse to overwrite existing profiles.
+After installing [speech revision](#incremental-speech-revision), run the commands below from the Mac. Skip profiles you already installed. Each uses its own directory under `~/qwendive-native` and shares the speech graph, weights and session lock.
 
 ```sh
-bash native/install-sync.sh
+bash native/install-sync.sh dialogue-1s
 bash native/install-sync.sh dialogue
-./mac/native-sync.command
+bash native/install-sync.sh
+./demo.command sync
 ```
 
-Select a profile before sharing. Stop the session before switching. Both profiles transmit microphone audio and the entire selected display to the Spark. The Mac logs timing and state, without storing the audio, screen or answers.
+| Panel selection | Worker | Input to each decoder decision |
+|---|---|---|
+| Conversazione · 1 s (default) | `dialogue-1s` | 10 speech tokens and the last image |
+| Conversazione · 500 ms | `dialogue` | 5 speech tokens and up to 3 images |
+| Controllo Mac · Sincronizzato | `sync` | 5 speech tokens and up to 3 images, with the action prompt |
 
-- **Conversazione · Solo lettura** opens by default. This worker lives in `~/qwendive-native/dialogue`. It reuses the synchronized media protocol with a separate tokenized `Streaming Omni Conversation.` prompt. It requires the original checkpoint tokenizer and installed tokenizers package at setup. The client accepts captions only. It never requests Accessibility or dispatches model commands. You can manually pin a caption.
-- **Controllo Mac · Sincronizzato** uses the original `~/qwendive-native/sync` worker and action prompt. Accessibility and confirmation are required for real clicks and field edits. The Mac ignores unsolicited output before the first acoustic onset. The original control worker may still store those tokens in its own history.
+Both conversation profiles use the stock Venus conversation prefix and accept captions only. Before the first acoustic onset they commit LISTEN at each boundary. After that Venus decides whether to speak. An onset is an energy threshold. Noise can trigger it. Control mode suppresses pre-voice output on the Mac, though it may remain in model history. Every real click or field edit requires Accessibility and approval.
 
-The conversation worker uses `--sync-dialogue`. Before the first acoustic onset it processes the media normally and restricts the decoder to LISTEN at each 500 ms boundary. An onset is an energy threshold, so noise can trigger it. Afterwards Venus chooses whether to respond. Neither profile parses spoken commands or forces an answer. Both reuse the five-block speech window and need a further 100 ms of audio for synchronization. See the [replay and limitations](../results/sync.md).
+All three profiles ingest 20 ms samples, refresh speech every 100 ms and require a further 100 ms of audio for synchronization. See the [long replay](../results/sync.md#long-conversations) and [privacy notes](../docs/setup.md#native-mac-session).
 
 ## Incremental speech revision
 
@@ -84,13 +88,13 @@ These profiles retain up to three distinct successive frames per unit. On bursts
 
 ## Runtime boundary
 
-1. [NativeLink](../realtime/link.py) sends binary media over SSH. Three unsigned little-endian 32-bit words encode operation, index and byte count. Operation 1 starts or resets a session (0 for Live, 1 for Studio, 2–5 for observation profiles, 6 for Mac control). Operation 2 carries a changed RGB-compatible PNG up to 1280 pixels on either edge. Operation 3 carries exactly 320 mono PCM16 samples. Video and audio indices start at one. Replies use the existing newline-delimited JSON protocol.
-2. [The executable](main.cpp) warms the encoders before the client starts capture. [The scheduler](session.h) runs separate speech, vision and history threads on distinct CUDA streams. Every 100 ms it acknowledges five ordered packets. Up to 25 audio updates may be outstanding. Backpressure fails visibly. A pending preview may be replaced. The image at each 500 ms decision boundary is pinned, even when the writer falls behind.
-3. [The encoders](media.h) use frozen tensor graphs with LibTorch. A rolling STFT revisits only the audio overlap except at the 30 s window slide. The speech cache advances by five Whisper positions per update and resets before its 1,500-position capacity. Vision resizes to a fixed 602 × 336 grid, with a 64-token overview and up to four additional 64-token tiles after speech. This can distort tall displays. Four encoded images can be reused by exact byte comparison.
+1. [NativeLink](../realtime/link.py) sends binary media over SSH. Three unsigned little-endian 32-bit words encode operation, index and byte count. Operation 1 starts or resets a session (0 for Live, 1 for Studio, 2–5 for observation profiles, 6 for synchronized conversation and Mac control). Operation 2 carries a changed RGB-compatible PNG up to 1280 pixels on either edge. Operation 3 carries exactly 320 mono PCM16 samples. Video and audio indices start at one. Replies use the existing newline-delimited JSON protocol.
+2. [The executable](main.cpp) warms the encoders before the client starts capture. [The scheduler](session.h) runs separate speech, vision and history threads on distinct CUDA streams. Every 100 ms it acknowledges five ordered packets. Up to 25 audio updates may be outstanding. Backpressure fails visibly. A pending preview may be replaced. The image at each decision boundary is pinned, even when the writer falls behind.
+3. [The encoders](media.h) use TorchScript graphs with LibTorch. A rolling STFT revisits only the audio overlap except at the 30 s window slide. The speech cache advances by five Whisper positions per update and resets before its 1,500-position capacity. Vision resizes to a fixed 602 × 336 grid, with a 64-token overview. Synchronized profiles use only that overview. Live HD can add four 64-token tiles after speech. This can distort tall displays. Four encoded images can be reused by exact byte comparison.
 4. [The decoder](language.h) implements 36 Qwen3 layers, rotary positions, grouped FlashAttention and a fixed KV cache. Multi-token MLP projections use FP8 scaled matrix multiplication. Single-vector calls use the two [CUDA kernels](venus_mlp.cu) with per-row FP8 weights. The two weight layouts coexist. Compression removes whole units and shifts retained RoPE keys while preserving the system prefix. A new picture can replace the provisional portion of the current unit.
-5. The model receives audio directly. In Live HD, Studio, vision and responsive a speech-energy gate controls listening and revokes unpublished generation on a new onset. A model-initiated POINT prefix constrains coordinates. Profile 6 also accepts CLICK and WRITE prefixes. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Studio acts inside its own page. Only profile 6 can request a user-approved action in another app.
+5. The model receives audio directly. In Live HD, Studio, vision and responsive a speech-energy gate controls listening and revokes unpublished generation on a new onset. A model-initiated POINT prefix constrains coordinates. Profile 6 also accepts CLICK and WRITE prefixes. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Studio acts inside its own page. Only the control selection can request a user-approved action in another app. The conversation client drops all model commands.
 
-The model answers with captions and optional commands. Speech output is disabled. The token table decodes individual tokens, so split multibyte characters can render incorrectly. The 500 ms decision cadence, loss of short visual events, acoustic interruptions and grounding errors remain research limitations.
+The model answers with captions and optional commands. Speech output is disabled. The token table decodes individual tokens, so split multibyte characters can render incorrectly. Discrete decisions, missed visual events, acoustic interruptions and grounding errors remain research limitations.
 
 ## Replays
 

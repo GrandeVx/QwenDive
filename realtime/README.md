@@ -1,6 +1,8 @@
-# QwenDive live inference
+# Python reference service and shared client transport
 
 [First installation](../docs/setup.md) · [Live Studio and Desktop](../README.md) · [Benchmark index](../results/README.md)
+
+The current [C++ worker](../native/README.md) shares [the SSH client](link.py) with this service. The scheduling and precision experiments below describe the Python implementation.
 
 **Studio** uses the Live HD pipeline with a dedicated action prompt. It can edit only the bundled WebKit workspace. The desktop modes below have no click or typing executor. The original conversation profile uses one-second packets. Live HD and Studio use 20 ms samples, 100 ms acoustic steps and 500 ms unit boundaries. The [live scheduler test](../docs/design.md#one-second-through-the-scheduler) shows how a short visual event can be lost and when the host forces listening.
 
