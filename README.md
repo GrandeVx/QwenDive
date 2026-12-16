@@ -53,7 +53,7 @@ The [native inference path](native/README.md) runs speech, vision, scheduling, m
 
 After provisioning below, run `bash native/install.sh` once on the Mac. Choose **6** or **7** in the launcher, or run `./demo.command native-studio` or `./demo.command native-desktop`. The two original modes keep the reference backend. Read the [end-to-end measurements and failed tasks](results/runtime.md) before relying on model output.
 
-For the latest experiment, launch [native-continuous.command](mac/native-continuous.command). It selects **Continuo · pausa adattiva** in Native Desktop. The model can choose to speak during silence. A detected pause adds an early decision and favors speech once. Provisional text streams to the Mac. The profile keeps more short-lived changes at lower spatial detail than Live HD. In a small [GB10 test](results/continuity.md), it recalled all three names shown for 200 ms. The two unguided modes are available for comparison.
+For the latest experiment, launch [native-continuous.command](mac/native-continuous.command). It selects **Continuo · pausa adattiva** in Native Desktop. Audio and video keep flowing while you speak. A detected pause opens one response window. Two identical replies or a detected loop within an answer trigger a fresh conversation on the next voice onset. This can discard useful context even when the answer was correct. Provisional text streams to the Mac. The profile keeps more short-lived changes at lower spatial detail than Live HD. In a small [GB10 test](results/continuity.md), an earlier version recalled all three names shown for 200 ms. The two unguided modes are available for comparison.
 
 ### With a Mac and a Spark
 

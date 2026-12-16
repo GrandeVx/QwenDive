@@ -27,7 +27,9 @@ The [adaptive launcher](../mac/native-continuous.command) selects `responsive` i
 | 2 | vision | Keep intermediate frames, baseline speech gate |
 | 3 | open | Model choice every 500 ms |
 | 4 | fast | Model choice every 200 ms, experimental |
-| 5 | responsive | Model choice every 500 ms plus speech release, with a one-time speak bias and caption previews |
+| 5 | responsive | Listen during speech, then allow one response per voice turn with an early release boundary and caption previews |
+
+In `responsive`, the worker continues to commit media while speech is active. The first release after at least 200 ms of voiced samples gets a one-time speak bias. An explicit turn terminator closes the chunk immediately. Two consecutive nonempty replies with exactly the same bytes set `duplicate` on the second completion or at the next onset if a turn terminator was missing. Both answers reach the user. Within a turn, an exact repeat of the last nonempty chunk (at least eight bytes and four decoder steps including control tokens) sets `loop`. The worker withholds matching preview prefixes, rolls back the repeated chunk, closes the response window and reports a stall. It never turns a partial response into a completed command. On the next voice onset, `recovered` marks a reset of dialogue KV and token penalties. The prompt, pending media, encoder state and local pinned notes survive. This heuristic can lose relevant history after a legitimate repetition. It cannot catch paraphrases. The desktop records these flags without logging the caption text.
 
 These profiles retain up to three distinct successive frames per unit. On bursts the oldest excess frame is dropped. A still frame is replayed from the current embedding. An ordered list of committed frame IDs travels in `observed_frames`. Nonterminal `partial` replies carry the cumulative text of the current block. They leave the request in flight. A final result consumes exactly one acknowledgement. Cancelled or stale previews must be discarded.
 
@@ -37,7 +39,7 @@ These profiles retain up to three distinct successive frames per unit. On bursts
 2. [The executable](main.cpp) warms the encoders before the client starts capture. [The scheduler](session.h) runs separate speech, vision and history threads on distinct CUDA streams. Every 100 ms it acknowledges five ordered packets. Up to 25 audio updates may be outstanding. Backpressure fails visibly. A pending preview may be replaced. The image at each 500 ms decision boundary is pinned, even when the writer falls behind.
 3. [The encoders](media.h) use frozen tensor graphs with LibTorch. A rolling STFT revisits only the audio overlap except at the 30 s window slide. The speech cache advances by five Whisper positions per update and resets before its 1,500-position capacity. Vision resizes to a fixed 602 × 336 grid, with a 64-token overview and up to four additional 64-token tiles after speech. This can distort tall displays. Four encoded images can be reused by exact byte comparison.
 4. [The decoder](language.h) implements 36 Qwen3 layers, rotary positions, grouped FlashAttention and a fixed KV cache. Multi-token MLP projections use FP8 scaled matrix multiplication. Single-vector calls use the two [CUDA kernels](venus_mlp.cu) with per-row FP8 weights. The two weight layouts coexist. Compression removes whole units and shifts retained RoPE keys while preserving the system prefix. A new picture can replace the provisional portion of the current unit.
-5. The model receives audio directly. In Live HD and Studio a speech-energy gate controls listening and revokes unpublished generation on a new onset. Only a model-initiated POINT prefix constrains coordinates. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Clicks and writes are confined to the fictional Studio page.
+5. The model receives audio directly. In Live HD, Studio, vision and responsive a speech-energy gate controls listening and revokes unpublished generation on a new onset. Only a model-initiated POINT prefix constrains coordinates. No input transcript or app-specific target lookup is used. A stalled turn expires after six empty decisions or 24 total decisions. The Mac accepts only completed, current commands. Clicks and writes are confined to the fictional Studio page.
 
 The model answers with captions and optional commands. Speech output is disabled. The token table decodes individual tokens, so split multibyte characters can render incorrectly. The 500 ms decision cadence, loss of short visual events, acoustic interruptions and grounding errors remain research limitations.
 
@@ -53,9 +55,13 @@ source realtime/host.sh
 .venv/bin/python -m lab.native_live results/web/native-gb10 results/web/responsive.jsonl --profile responsive
 .venv/bin/python -m lab.native_live results/web/native-gb10 results/web/interrupt-early.jsonl --profile responsive --interrupt
 .venv/bin/python -m lab.native_flash results/web/flash.jsonl
+.venv/bin/python -m lab.native_dialogue
+.venv/bin/python -m lab.native_dialogue --italian
 QWENDIVE_NATIVE=1 .venv/bin/python -m lab.studio_check
 .venv/bin/python -m lab.native_studio
 ```
+
+The [dialogue replay](../lab/native_dialogue.py) uses the macOS Samantha voice and checks four English answers, one duplicate and one recovery. The optional Italian diagnostic uses Alice and prints the captions for inspection. It has no semantic pass criterion. Both use a synthetic page, with no microphone or display capture.
 
 The interruption probe injects sustained PCM energy at 9.18 s for Live HD and 7.30 s for the adaptive profile. It expects to overlap the first decode. A timing miss returns failure. The two-request Studio test also returns failure when the model gives an incorrect answer or fails to save the requested note.
 

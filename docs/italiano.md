@@ -12,7 +12,9 @@ Se dici «le fatture di marzo» e poi «anzi, solo quelle pagate», spetta al mo
 
 Apri [Continuo · pausa adattiva](../mac/native-continuous.command), scegli il monitor e premi **Condividi e parla**. Il Mac invia solo il monitor scelto e l’audio del microfono. Prova in inglese. Il testo con i puntini è provvisorio. Puoi interrompere la risposta. Il profilo osserva e indica posizioni con un puntatore virtuale. Studio resta separato.
 
-Il nuovo profilo conserva fino a tre schermate diverse nello stesso blocco. Usa una panoramica da 64 token per schermata. Per leggere testo molto piccolo puoi tornare a Live HD. Nella modalità adattiva il modello può parlare anche in assenza di una domanda. Una pausa della voce anticipa la decisione e aumenta una volta la preferenza per la risposta. Nei due profili autonomi questa preferenza è disattivata. Il profilo da 200 ms può accumulare ritardo. Vedi le [prove sul GB10](../results/continuity.md).
+Il nuovo profilo conserva fino a tre schermate diverse nello stesso blocco. Usa una panoramica da 64 token per schermata. Per leggere testo molto piccolo puoi tornare a Live HD. Nella modalità adattiva la Spark continua a elaborare audio e video mentre parli. Attende una pausa per rispondere una sola volta per intervento. Una pausa interna alla frase può dividere la domanda. Se due risposte sono identiche, anche senza il segnale di fine, il motore riparte da un contesto nuovo alla domanda successiva. Lo stesso accade quando interrompe un frammento ripetuto nella stessa risposta. Il pannello segnala il ripristino. Le note fissate restano sul Mac. Si perde la conversazione precedente anche se la ripetizione era corretta.
+
+Una pausa della voce anticipa la decisione e aumenta una volta la preferenza per la risposta. Nei due profili autonomi questa preferenza è disattivata. Il profilo da 200 ms può accumulare ritardo. Vedi le [prove sul GB10](../results/continuity.md).
 
 ## Quanto è continuo il flusso di Live HD e Studio?
 

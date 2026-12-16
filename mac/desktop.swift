@@ -445,6 +445,10 @@ final class Desktop: NSObject, NSWindowDelegate {
                 if current > revision { voiceOnset(current) }
             }
             dismissPreview()
+            if msg["recovered"] as? Bool == true {
+                caption.stringValue = "Ripetizione rilevata. Riparto con la domanda in corso e lo schermo attuale."
+                pin.isEnabled = false
+            }
             if let phase = msg["phase"] as? String {
                 if continuous {
                     if let frames = msg["observed_frames"] as? [Int], !frames.isEmpty { detail = frames.count }
@@ -463,7 +467,9 @@ final class Desktop: NSObject, NSWindowDelegate {
                     caption.stringValue = "Venus non ha risposto. Puoi parlare di nuovo."
                     pin.isEnabled = false
                 } else if phase == "stalled" {
-                    if caption.stringValue.isEmpty { caption.stringValue = "Puoi parlare di nuovo." }
+                    if msg["loop"] as? Bool == true {
+                        caption.stringValue = "Venus si stava ripetendo. Puoi fare un’altra domanda."
+                    } else if caption.stringValue.isEmpty { caption.stringValue = "Puoi parlare di nuovo." }
                     pin.isEnabled = false
                 }
             } else {
@@ -527,6 +533,12 @@ Task { @MainActor in
         desktop.update(["id":0,"epoch":0,"seq":4,"revision":2,"phase":"silent"])
         precondition(desktop.caption.stringValue == "Last reply")
         precondition(desktop.state.stringValue.contains("Nessuna risposta"))
+        desktop.update(["id":0,"epoch":0,"seq":5,"revision":2,"phase":"stalled","loop":true])
+        precondition(desktop.caption.stringValue.contains("ripetendo") && !desktop.pin.isEnabled)
+        desktop.update(["id":0,"epoch":0,"seq":6,"revision":3,"phase":"voice","recovered":true])
+        precondition(desktop.caption.stringValue.contains("Ripetizione rilevata") && !desktop.pin.isEnabled)
+        desktop.update(["id":0,"epoch":0,"seq":7,"revision":3,"caption":"Fresh reply"])
+        precondition(desktop.caption.stringValue == "Fresh reply" && desktop.pin.isEnabled)
         desktop.active = false
         desktop.stop("Test")
         precondition(!desktop.presence.isVisible && !desktop.pointer.isVisible)

@@ -91,3 +91,14 @@ class NativeProtocol(unittest.TestCase):
         self.assertEqual(session.inflight, 3)
         self.assertEqual(seen, [bytes([i]) for i in range(4)])
         session.stop()
+
+    def test_dialogue_recovery_after_two_equal_answers(self):
+        from lab.native_dialogue import check
+        rows = [dict(seq=i, voice=not text, text=text, end=bool(text),
+                     duplicate=i==4, recovered=i==5) for i, text in
+                enumerate(("", "742", "", "742", "", "12 videos.", "", "Ocean Studio."), 1)]
+        check(rows)
+        for index, change in [(1, dict(voice=True)), (3, dict(duplicate=False)),
+                              (4, dict(recovered=False)), (5, dict(text="742"))]:
+            with self.assertRaises(ValueError):
+                check([dict(r, **change) if i == index else r for i, r in enumerate(rows)])

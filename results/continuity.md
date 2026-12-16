@@ -2,6 +2,18 @@
 
 [Native runtime](../native/README.md) · [Measured outputs](continuity.json) · [Earlier baseline](runtime.md)
 
+## Repeated captions on the same screen
+
+The original adaptive worker could start an answer during speech and start another one without a new voice onset. The revised [adaptive policy](../native/README.md#continuous-observation-profiles) keeps processing media, waits for a pause and limits generation to one response window per detected speech segment. It also checks for repeated output. The earlier benchmarks below describe the original worker.
+
+We ran the [dialogue probe](../lab/native_dialogue.py) with synthetic speech. These are individual cases on the GB10.
+
+- **Static hotel search, Italian.** With “Hotels in Rome” in the search box, we asked what the user had searched for, what was on screen and the first hotel's name. The original worker answered “The search bar is at the top center” twice and began repeating the phrase again during silence. The revised worker still got both opening questions wrong. It detected the duplicate despite a missing first turn terminator, reset dialogue history on the next onset and answered “Hotel Luna” correctly. The original also named the hotel during a longer, unfinished response. Suppressing unchanged images between releases in a separate experiment still gave “The search bar” twice.
+- **Changing counter, English.** On a fictional video page, the same subscriber question twice produced “742” twice. The installed worker reported one duplicate and one recovery. It then answered “12 videos.” and “Ocean Studio.” Both identical replies were appropriate. This demonstrates the cost of the heuristic. A legitimate repeat can clear useful context.
+- **Repetition within one answer.** With a changing counter on the hotel page, a candidate repeatedly emitted “Search for hotels in Rome” and exhausted the input queue. After adding rollback the repeated chunk was withheld. The next two questions received a description of a travel app and the first hotel's name. A stalled response remains incomplete.
+
+The recovery mechanism provides no guarantee of understanding the next question. It does not classify speech, block phrases or change the weights.
+
 ## A name that disappears before the decision
 
 The Mac showed an empty fictional customer list. At 1.2 s a single name appeared. At 1.4 s it disappeared. The question began after the list was empty again. Each trial reset the session. The three names were absent from the spoken question and instructions.

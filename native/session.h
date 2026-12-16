@@ -89,7 +89,7 @@ struct Session {
     std::thread sound, sight, writer;
 
     Session(Encoders& e, Language& l, unsigned mode) : enc(e), llm(l),
-        retain(mode>=2), autonomous(mode>=3), responsive(mode==5), period(mode==4 ? 2 : 5) {
+        retain(mode>=2), autonomous(mode==3 || mode==4), responsive(mode==5), period(mode==4 ? 2 : 5) {
         enc.reset();
         llm.reset(mode==1);
         c10::cuda::getCurrentCUDAStream().synchronize();
@@ -255,7 +255,8 @@ struct Session {
         int written = 0, visual = 0;
         std::vector<Tensor> tail;
         Ids recent;
-        std::string body;
+        std::string body, previous, last_chunk;
+        bool refresh = false;
         while (true) {
             std::unique_lock lock(mutex);
             changed.wait(lock,[&]{return stopped || !encoded.empty();});
@@ -273,7 +274,25 @@ struct Session {
             auto a = b.activity;
             bool onset = seen!=a.revision;
             bool interrupted = onset && speaking;
+            bool duplicate = false, recovered = false, loop = false;
             if (onset) {
+                // Some captions remain visible without an explicit end token.
+                if (responsive && !body.empty() && !refresh) {
+                    duplicate = body==previous;
+                    refresh = duplicate;
+                    previous = body;
+                }
+                // Responsive units are buffered until close. Keep the current
+                // media tail and system prefix, discard the repetitive dialogue.
+                if (refresh) {
+                    base = llm.pos = llm.prefix;
+                    llm.units.clear();
+                    recent.clear();
+                    previous.clear();
+                    refresh = false;
+                    recovered = true;
+                }
+                last_chunk.clear();
                 seen = a.revision;
                 body.clear();
                 pending_turn = true;
@@ -325,14 +344,13 @@ struct Session {
                 if (close && !forced) {
                     start = Clock::now();
                     ++decisions;
-                    // Preserve free listen/speak decisions at every live boundary.
-                    // Move the existing one-shot speak prior to the first acoustic release.
-                    retry = !started && (b.release || (!autonomous && decisions==4 && a.voiced>=10));
+                    // Bias speech once per turn, after the acoustic release in responsive mode.
+                    retry = !started && (b.release || (!responsive && !autonomous && decisions==4 && a.voiced>=10));
                     int cursor = llm.pos;
                     auto history = recent;
                     for (int j=0; j<8 && revision==seen && !stopped; ++j) {
-                        int id = j==7 ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
-                        if (!autonomous && id==llm.listen && speaking) id = llm.bos;
+                        int id = j==7 || (responsive && end) ? llm.chunk_end : choose(logits,recent,retry && j==0,body+text,end);
+                        if (!responsive && !autonomous && id==llm.listen && speaking) id = llm.bos;
                         listen = id==llm.listen;
                         ++count;
                         if (std::find(llm.chunks.begin(),llm.chunks.end(),id)!=llm.chunks.end()) {
@@ -344,7 +362,7 @@ struct Session {
                         text += llm.vocab[id];
                         if (!llm.vocab[id].empty()) {
                             // A provisional caption cannot authorize a command or finish a turn.
-                            if (responsive && !a.active && revision==seen && !stopped) {
+                            if (responsive && !last_chunk.starts_with(text) && revision==seen && !stopped) {
                                 std::cout << "{\"event\":\"result\",\"session\":1,\"partial\":true,\"seq\":" << b.seq
                                     << ",\"frame\":" << b.frame << ",\"text\":\"" << escape(text) << "\"}" << std::endl;
                             }
@@ -354,11 +372,20 @@ struct Session {
                         logits = llm.feed(llm.token(id),true);
                     }
                     if (stopped) return;
-                    if (revision!=seen) {
+                    // Reject a repeated multi-token fragment before it can feed
+                    // the next generation. Never synthesize a command terminator.
+                    const bool stale = revision!=seen;
+                    loop = !stale && responsive && !last_chunk.empty() && text==last_chunk;
+                    if (stale || loop) {
                         llm.pos = cursor;
                         recent = std::move(history);
                         llm.feed(at::cat({llm.token(llm.listen),llm.token(llm.close)}));
-                        revoked = interrupted = listen = true;
+                        revoked = listen = true;
+                        interrupted = stale;
+                        if (loop) {
+                            phase = "stalled";
+                            refresh = true;
+                        }
                         speaking = pending_turn = end = false;
                         text.clear();
                     } else if (autonomous && listen && text.empty() && !started) {
@@ -368,11 +395,17 @@ struct Session {
                             pending_turn = false;
                         }
                     } else {
+                        if (responsive && !text.empty())
+                            last_chunk = count>=4 && text.size()>=8 ? text : "";
                         body += text;
                         started |= !text.empty();
                         empty = text.empty() ? empty+1 : 0;
                         if (!autonomous && !started && decisions<4) end = false;
                         if (end || empty>=6 || decisions>=24) {
+                            if (responsive && started && end) {
+                                duplicate = body==previous;
+                                refresh = duplicate;
+                            }
                             phase = !started ? "silent" : end ? "idle" : "stalled";
                             pending_turn = speaking = false;
                             if (autonomous) {
@@ -402,7 +435,8 @@ struct Session {
             std::cout << std::boolalpha << "{\"event\":\"result\",\"session\":1,\"held\":false"
                 << ",\"seq\":" << b.seq << ",\"frame\":" << b.frame << ",\"committed_frame\":" << committed
                 << ",\"text\":\"" << escape(text) << "\",\"end\":" << end << ",\"listen\":" << listen
-                << ",\"release\":" << b.release
+                << ",\"release\":" << b.release << ",\"loop\":" << loop
+                << ",\"duplicate\":" << duplicate << ",\"recovered\":" << recovered
                 << ",\"observed_frames\":[" << observed << "],\"autonomous\":" << autonomous
                 << ",\"unit_closed\":" << close << ",\"deferred\":" << defer << ",\"voice\":" << a.active
                 << ",\"phase\":\"" << phase << "\",\"forced_listen\":" << forced << ",\"retry\":" << retry

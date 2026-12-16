@@ -48,8 +48,8 @@ def in_order(names, words):
     return True
 
 
-def utterance(question, path, tail):
-    subprocess.run(["say", "-v", "Samantha", "-r", "160", "-o", str(path),
+def utterance(question, path, tail, voice="Samantha"):
+    subprocess.run(["say", "-v", voice, "-r", "160", "-o", str(path),
                     "--file-format=WAVE", "--data-format=LEI16@16000", question], check=True)
     pcm = bytes(16000) + load_wav(path) + bytes(tail*32000)
     return pcm + bytes(-len(pcm)%32000)
