@@ -92,6 +92,10 @@ In a [one-second scheduler test](docs/design.md#one-second-through-the-scheduler
 
 These are separate experiments. Packet latency excludes time spent speaking. The first acoustic token is an internal representation. The last two rows are closer to the experience a person notices. [Read the evidence and limitations for every study](results/README.md).
 
+### First native GPU experiment
+
+We compiled [two CUDA kernels for the Venus feed-forward block](native/README.md) on GB10. For single-token inputs, one layer took 1.56 ms in PyTorch BF16, 1.23 ms in native BF16 and 0.59 ms with FP8 weights. The weight-only kernel saved **8%** over the full serial replay. The existing PyTorch FP8 path finished that replay faster overall because it also covers prefill. All variants passed 11 checks, with some answers moving to different audio blocks. [Timing, memory and behavioral differences](results/native.md). The live service keeps its original backend.
+
 ## Why Venus in a project named QwenDive?
 
 We started with Qwen4 and a separate speech recognizer. That branch remains useful for measuring screenshot grounding, action sequences and transcript revisions. [Realtime-Venus-Omni](https://huggingface.co/inclusionAI/Realtime-Venus/tree/4446d79ab89d0fbe8e1ded7ef69bce8183bfcad7) gives us native audio input, visual features, listening decisions and access to the decoder state. The weights download separately under the [upstream terms](https://huggingface.co/inclusionAI/Realtime-Venus).
@@ -105,6 +109,7 @@ The long-term deliverable is the runtime and a set of repeatable tests for the n
 | [demo.command](demo.command) · [setup.sh](setup.sh) | One launcher and provisioning for the two machines |
 | [desktop.py](desktop.py) · [studio.py](studio.py) · [mac/](mac/) | Capture, session control, Swift UI and the isolated action surface |
 | [realtime/](realtime/) | Private SSH transport, service, scheduler, Venus adapter and GPU experiments |
+| [native/](native/) | Experimental CUDA C++ decoder kernels and isolated GB10 replays |
 | [fixtures/](fixtures/) · [tests/](tests/) | Fictional applications, [Spark Flow screenshots and license](fixtures/spark-flow/) and regression tests |
 | [lab/](lab/) · [omni/](omni/) · [patches/](patches/) | Replay tools, shared model loader, MiniCPM-o and experimental HyperFlare patches |
 | [results/](results/README.md) · [EXPERIMENTS.md](EXPERIMENTS.md) | Measurements, failures, selected traces and earlier Qwen launch instructions |

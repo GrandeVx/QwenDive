@@ -1,0 +1,788 @@
+{
+  "device": "NVIDIA GB10",
+  "torch": "2.13.0a0+9186a08b2c.nv26.07",
+  "cuda": "13.3",
+  "microbench": {
+    "torch_bf16": {
+      "relative_l2": 0.0,
+      "batches_us": [
+        1551.88,
+        1576.85,
+        1555.54,
+        1555.81,
+        1653.44,
+        1596.9,
+        1552.97,
+        1747.76,
+        1733.34,
+        1633.46,
+        1556.9,
+        1556.51,
+        1554.52,
+        1556.3,
+        1604.68,
+        1554.01,
+        1556.75,
+        1565.6,
+        1559.21,
+        1556.36,
+        1557.33,
+        1555.59,
+        1558.18,
+        1560.13
+      ],
+      "p50_us": 1557.12,
+      "p95_us": 1733.34
+    },
+    "cuda_bf16": {
+      "relative_l2": 5.7632885727798566e-05,
+      "batches_us": [
+        1244.61,
+        1236.24,
+        1226.7,
+        1232.49,
+        1267.44,
+        1226.3,
+        1226.38,
+        1265.64,
+        1254.0,
+        1258.75,
+        1265.81,
+        1253.06,
+        1227.25,
+        1226.83,
+        1227.47,
+        1227.27,
+        1228.9,
+        1257.3,
+        1253.5,
+        1226.45,
+        1226.45,
+        1227.44,
+        1227.5,
+        1227.51
+      ],
+      "p50_us": 1228.2,
+      "p95_us": 1265.81
+    },
+    "cuda_w8": {
+      "relative_l2": 0.030214181169867516,
+      "batches_us": [
+        599.63,
+        610.56,
+        588.88,
+        593.5,
+        600.29,
+        612.06,
+        594.32,
+        601.85,
+        614.29,
+        613.71,
+        605.59,
+        589.44,
+        588.77,
+        589.65,
+        589.08,
+        589.2,
+        589.33,
+        589.38,
+        594.41,
+        588.58,
+        588.66,
+        588.77,
+        588.25,
+        590.42
+      ],
+      "p50_us": 590.03,
+      "p95_us": 613.71
+    }
+  },
+  "runs": {
+    "torch_bf16": {
+      "calls_per_layer": null,
+      "peak_mib": 18836,
+      "blocks": 75,
+      "projections": 0,
+      "matches": 11,
+      "over_budget": 0,
+      "ms": {
+        "p50": 262.72,
+        "p95": 698.25,
+        "p100": 781.27
+      },
+      "text_ms": {
+        "p50": 613.67,
+        "p95": 781.27,
+        "p100": 781.27
+      },
+      "total_ms": 25872.76,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "match": true,
+          "ends": 0,
+          "first": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "update": {
+          "text": "Paul Brown",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "correction": {
+          "text": "David Day",
+          "match": true,
+          "ends": 1,
+          "first": 5
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "one": {
+          "text": "Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "recall": {
+          "text": "The name in the second row is Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "pin": {
+          "text": "NOTE|Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "erase": {
+          "text": "ERASE",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        }
+      },
+      "native_calls": 0,
+      "matched_decode": {
+        "packets": 13,
+        "reference_ms": {
+          "p50": 421.39,
+          "p95": 596.37,
+          "p100": 596.37
+        },
+        "candidate_ms": {
+          "p50": 421.39,
+          "p95": 596.37,
+          "p100": 596.37
+        }
+      },
+      "changed_packets": [],
+      "motion": {
+        "turns": {
+          "quiet": {
+            "text": "",
+            "ends": 0,
+            "match": true,
+            "first_text_ms": null
+          },
+          "first": {
+            "text": "Lily Adams",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 3232.77
+          },
+          "followup": {
+            "text": "Nora Scott",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 2739.9
+          }
+        },
+        "updates": 160,
+        "observations": 32,
+        "native_calls": 0,
+        "max_input_lag_ms": 1.91,
+        "delay_ms": {
+          "p50": 168.26,
+          "p95": 1052.88,
+          "p100": 1181.44
+        },
+        "decode_ms": {
+          "p50": 759.72,
+          "p95": 772.25,
+          "p100": 772.25
+        }
+      }
+    },
+    "cuda_bf16": {
+      "calls_per_layer": [
+        159,
+        150
+      ],
+      "peak_mib": 18836,
+      "blocks": 75,
+      "projections": 108,
+      "matches": 11,
+      "over_budget": 0,
+      "ms": {
+        "p50": 263.75,
+        "p95": 641.37,
+        "p100": 725.62
+      },
+      "text_ms": {
+        "p50": 572.48,
+        "p95": 725.62,
+        "p100": 725.62
+      },
+      "total_ms": 25096.25,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "match": true,
+          "ends": 0,
+          "first": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "update": {
+          "text": "Paul Brown",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "correction": {
+          "text": "David Day",
+          "match": true,
+          "ends": 1,
+          "first": 5
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "one": {
+          "text": "Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "recall": {
+          "text": "The name in the second row is Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "pin": {
+          "text": "NOTE|Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "erase": {
+          "text": "ERASE",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        }
+      },
+      "native_calls": 2628,
+      "matched_decode": {
+        "packets": 12,
+        "reference_ms": {
+          "p50": 421.39,
+          "p95": 596.37,
+          "p100": 596.37
+        },
+        "candidate_ms": {
+          "p50": 382.79,
+          "p95": 534.0,
+          "p100": 534.0
+        }
+      },
+      "changed_packets": [
+        19,
+        20,
+        21
+      ],
+      "motion": {
+        "turns": {
+          "quiet": {
+            "text": "",
+            "ends": 0,
+            "match": true,
+            "first_text_ms": null
+          },
+          "first": {
+            "text": "Lily Adams",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 3032.85
+          },
+          "followup": {
+            "text": "Nora Scott",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 2674.63
+          }
+        },
+        "updates": 160,
+        "observations": 32,
+        "native_calls": 468,
+        "max_input_lag_ms": 1.24,
+        "delay_ms": {
+          "p50": 167.58,
+          "p95": 895.64,
+          "p100": 1070.02
+        },
+        "decode_ms": {
+          "p50": 680.69,
+          "p95": 682.6,
+          "p100": 682.6
+        }
+      }
+    },
+    "cuda_w8": {
+      "calls_per_layer": [
+        167,
+        150
+      ],
+      "peak_mib": 24021,
+      "blocks": 75,
+      "projections": 108,
+      "matches": 11,
+      "over_budget": 0,
+      "ms": {
+        "p50": 261.64,
+        "p95": 535.7,
+        "p100": 954.89
+      },
+      "text_ms": {
+        "p50": 468.42,
+        "p95": 954.89,
+        "p100": 954.89
+      },
+      "total_ms": 23813.49,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "match": true,
+          "ends": 0,
+          "first": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "update": {
+          "text": "Paul Brown",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "correction": {
+          "text": "David Day",
+          "match": true,
+          "ends": 1,
+          "first": 5
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "one": {
+          "text": "Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "recall": {
+          "text": "The name in the second row is Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "replace": {
+          "text": "The first name and surname in this list are Alex Lake.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "pin": {
+          "text": "NOTE|Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "erase": {
+          "text": "ERASE",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        }
+      },
+      "native_calls": 2916,
+      "matched_decode": {
+        "packets": 9,
+        "reference_ms": {
+          "p50": 421.39,
+          "p95": 504.43,
+          "p100": 504.43
+        },
+        "candidate_ms": {
+          "p50": 285.02,
+          "p95": 349.28,
+          "p100": 349.28
+        }
+      },
+      "changed_packets": [
+        19,
+        20,
+        21,
+        51,
+        52,
+        53,
+        57,
+        58,
+        59
+      ],
+      "motion": {
+        "turns": {
+          "quiet": {
+            "text": "",
+            "ends": 0,
+            "match": true,
+            "first_text_ms": null
+          },
+          "first": {
+            "text": "Lily Adams",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 2859.67
+          },
+          "followup": {
+            "text": "Nora Scott",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 2546.13
+          }
+        },
+        "updates": 160,
+        "observations": 32,
+        "native_calls": 468,
+        "max_input_lag_ms": 2.27,
+        "delay_ms": {
+          "p50": 91.55,
+          "p95": 846.13,
+          "p100": 1080.8
+        },
+        "decode_ms": {
+          "p50": 480.07,
+          "p95": 541.14,
+          "p100": 541.14
+        }
+      }
+    },
+    "torch_mlp8": {
+      "calls_per_layer": null,
+      "peak_mib": 24018,
+      "blocks": 75,
+      "projections": 108,
+      "matches": 11,
+      "over_budget": 1,
+      "ms": {
+        "p50": 218.75,
+        "p95": 570.16,
+        "p100": 1036.24
+      },
+      "text_ms": {
+        "p50": 499.23,
+        "p95": 1036.24,
+        "p100": 1036.24
+      },
+      "total_ms": 21456.61,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "match": true,
+          "ends": 0,
+          "first": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "update": {
+          "text": "Paul Brown",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "correction": {
+          "text": "David Day",
+          "match": true,
+          "ends": 1,
+          "first": 5
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "one": {
+          "text": "Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "recall": {
+          "text": "The name in the second row is Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "pin": {
+          "text": "NOTE|Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "erase": {
+          "text": "ERASE",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        }
+      },
+      "native_calls": 0,
+      "matched_decode": {
+        "packets": 9,
+        "reference_ms": {
+          "p50": 421.39,
+          "p95": 504.43,
+          "p100": 504.43
+        },
+        "candidate_ms": {
+          "p50": 331.89,
+          "p95": 427.96,
+          "p100": 427.96
+        }
+      },
+      "changed_packets": [
+        19,
+        20,
+        21,
+        51,
+        52,
+        53,
+        57,
+        58,
+        59
+      ]
+    },
+    "torch_bf16_repeat": {
+      "calls_per_layer": null,
+      "peak_mib": 18836,
+      "blocks": 75,
+      "projections": 0,
+      "matches": 11,
+      "over_budget": 0,
+      "ms": {
+        "p50": 262.42,
+        "p95": 705.35,
+        "p100": 784.09
+      },
+      "text_ms": {
+        "p50": 602.81,
+        "p95": 784.09,
+        "p100": 784.09
+      },
+      "total_ms": 25789.53,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "match": true,
+          "ends": 0,
+          "first": null
+        },
+        "first": {
+          "text": "Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "update": {
+          "text": "Paul Brown",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "correction": {
+          "text": "David Day",
+          "match": true,
+          "ends": 1,
+          "first": 5
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "one": {
+          "text": "Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 3
+        },
+        "recall": {
+          "text": "The name in the second row is Simon Page.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "pin": {
+          "text": "NOTE|Lily Adams",
+          "match": true,
+          "ends": 1,
+          "first": 4
+        },
+        "erase": {
+          "text": "ERASE",
+          "match": true,
+          "ends": 1,
+          "first": 2
+        }
+      },
+      "native_calls": 0,
+      "matched_decode": {
+        "packets": 13,
+        "reference_ms": {
+          "p50": 421.39,
+          "p95": 596.37,
+          "p100": 596.37
+        },
+        "candidate_ms": {
+          "p50": 420.49,
+          "p95": 599.31,
+          "p100": 599.31
+        }
+      },
+      "changed_packets": [],
+      "motion": {
+        "turns": {
+          "quiet": {
+            "text": "",
+            "ends": 0,
+            "match": true,
+            "first_text_ms": null
+          },
+          "first": {
+            "text": "Lily Adams",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 3080.88
+          },
+          "followup": {
+            "text": "Nora Scott",
+            "ends": 1,
+            "match": true,
+            "first_text_ms": 2791.31
+          }
+        },
+        "updates": 160,
+        "observations": 32,
+        "native_calls": 0,
+        "max_input_lag_ms": 1.77,
+        "delay_ms": {
+          "p50": 176.14,
+          "p95": 987.58,
+          "p100": 1110.62
+        },
+        "decode_ms": {
+          "p50": 690.49,
+          "p95": 777.5,
+          "p100": 777.5
+        }
+      }
+    }
+  },
+  "media_digest": "6000ac66ceb9879f04778ca917af5d54da784eaf703a26586e1b428e8c61dce2",
+  "screens_digest": "8c6abca37e42b6d81d2d1984286f16cbe2f7178383ab841f5703a04bdcd1c34b"
+}

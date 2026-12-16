@@ -59,7 +59,9 @@ Memory is bounded. An embedding cache accelerates repeated pixels. The language 
 - **MiniCPM-o 4.5** accepted native audio. It understood several whole utterances in isolation, then failed all eight complete filtering trials in [the conversational study](../results/conversation.md).
 - **Realtime-Venus-Omni** exposes native speech and vision processing, listening markers and cache state that we can inspect and schedule. This lets us measure overlapping work, rollback and visual detail without retraining. The live path is English-first, uses BF16 and emits captions. It has weak coordinate following, occasional silence and inconsistent turn endings. These tests do not establish a general model ranking.
 
-## Where native code could help
+## Where native code helps
+
+Our [first native backend experiment](../native/README.md) isolates the dominant projection work. The native entry point takes borrowed device pointers and the active CUDA stream. The existing model adapter owns tensor lifetimes and handles other shapes. This keeps both backends available on the same weights and lets the test replace all 36 feed-forward blocks between sessions. [Measurements](../results/native.md) show that the fastest single-token implementation and the fastest full replay can differ.
 
 The Swift client handles windowing and screen capture. Python owns session control, queues, transport and model integration. PyTorch, CUDA and FlashAttention perform the heavy tensor operations. The older HyperFlare patches target the separate Qwen runtime.
 

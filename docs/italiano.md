@@ -1,6 +1,6 @@
 # Provare QwenDive
 
-[README](../README.md) · [Installazione](setup.md) · [I 26 esperimenti](../results/README.md)
+[README](../README.md) · [Installazione](setup.md) · [I 27 esperimenti](../results/README.md)
 
 QwenDive nasce per costruire un **motore di inferenza audio-video in tempo reale** ispirato al [lavoro di OpenAI su Skydive](https://openai.com/index/meet-skydive/). L'obiettivo è dare a un unico modello accesso continuo a ciò che vedi e dici, anche mentre risponde o agisce. Il client Mac serve a misurare il comportamento del motore. Oggi usiamo Realtime-Venus-Omni sulla Spark, in vista di un modello a pesi aperti capace di colmare il divario con [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
 
@@ -13,6 +13,10 @@ Se dici «le fatture di marzo» e poi «anzi, solo quelle pagate», spetta al mo
 Il Mac continua a catturare audio e schermo durante la generazione. L'audio arriva in pacchetti consecutivi da 20 ms e l'encoder avanza ogni 100 ms. Il client invia fino a cinque immagini diverse al secondo. Ogni 500 ms il motore inserisce nel contesto al massimo un'osservazione visiva. Nella [prova dello scheduler](design.md#one-second-through-the-scheduler), un avviso comparso a 200 ms e scomparso a 400 ms è arrivato al server, ma è rimasto fuori dal contesto.
 
 Finché rileva voce, o se manca una richiesta vocale in sospeso, il software impone l'ascolto. Una novità sullo schermo da sola non può provocare una risposta. Anche una frase rivolta a un'altra persona può interrompere la generazione. Vogliamo misurare come conservare gli eventi brevi e lasciare al modello maggiore autonomia nel decidere quando intervenire. I [risultati sul movimento](../results/flow.md) distinguono i tempi interni dall'attesa percepita.
+
+## Primo componente nativo su GB10
+
+Nel [confronto CUDA](../results/native.md) abbiamo sostituito il calcolo di un blocco della rete durante la generazione di un token alla volta. Con pesi FP8 il tempo del singolo blocco è sceso del 62%, mentre il tempo totale delle 75 richieste è sceso dell'8%. La versione FP8 di PyTorch è risultata più veloce sul totale. Il codice nativo è sperimentale e rimane separato dal servizio usato nella demo.
 
 ## Sul Mac già configurato
 

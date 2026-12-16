@@ -107,6 +107,10 @@ These changes depend on the pinned Venus internals. Revalidate them on checkpoin
 
 Repeat with --motion --describe --rounds 4 --tail 6 and fresh trace paths to test longer answers with an image that changes every second. Replay traces contain synthetic response text and a digest of the input block. Match digests before comparing separate runs. Desktop telemetry contains neither. Percentiles use nearest rank. Projected queue is the wait implied by serial service at the negotiated cadence, starting empty. It is not a measurement of a live microphone session. Older traces without block_ms use 1,000 ms.
 
+## Native GB10 probe
+
+The optional [native experiment](../native/README.md) compiles CUDA C++ only inside a temporary Spark container and evaluates the single-token path against PyTorch. Use `bash realtime/probe.sh --native results/web/native-gb10` with a fresh destination and an idle GPU. This is separate from the desktop installer. [Recorded results](../results/native.md).
+
 ## GB10 cache and CUDA Graph experiments
 
 The desktop profiles use fixed KV and FlashAttention. Use --profile dynamic to run the earlier optimized implementation with growing KV, --profile fixed for fixed KV, or --profile graphs to add CUDA Graph capture. The reference profile still runs the original Venus decoder. See [measurements](../results/gb10.md).
