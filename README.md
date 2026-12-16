@@ -22,6 +22,7 @@ Run `python3 -m native.diagnostics.suite` to [rescore saved experiments](docs/fi
 
 | Evidence | Result |
 |---|---|
+| [Fixed decoder history](results/n1.md) | Same first-token winner at 172/172 one-second decisions across four cache reductions. Each decoder received the original embeddings and token history. |
 | [Native vs. upstream BF16](results/fidelity.md) | Both returned the expected fact on nine synthetic questions repeated twice across four cache reductions. Turn endings differed on 10 of 18 answers. |
 | [Timing and cancellation](results/sync.md) | Identical text at 74 decision boundaries across three delivery schedules. Three interruption tests discarded pending proposals. |
 | [Kernel experiment](results/native.md#whole-model-with-serial-input) | Custom FP8 kernels cut a serial replay from 25.87 to 23.81 s. PyTorch FP8 finished in 21.46 s. |

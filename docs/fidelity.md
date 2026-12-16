@@ -12,11 +12,11 @@ From the repository root, with Python 3.9 or later, run
 python3 -m native.diagnostics.suite
 ```
 
-This reads checked-in synthetic evidence. It requires no GPU, model, microphone or network. A zero exit means the scorer could read and evaluate the samples. It makes no release decision. To rescore new evidence with the same layout, replace any input with `--logits DIR`, `--dialogue FILE` or `--density FILE`. Check the reported source paths. Omitted inputs still use the saved results.
+This reads checked-in synthetic evidence. It requires no GPU, model, microphone or network. A zero exit means the scorer could read and evaluate the samples. It makes no release decision. To rescore new evidence with the same layout, replace any input with `--logits DIR`, `--dialogue FILE` or `--density FILE`. Pass `--n1 FILE` with a custom dialogue to include its fixed-history probe. We check the media digest, forced decisions and reference eviction steps. Check the reported source paths for the remaining inputs.
 
 | Level | Evidence available today | Missing experiment |
 |---|---|---|
-| Numerical | [Two short, fixed histories](../results/logits.md) at 500 and 1,000 ms. Raw vocabulary winner and mean absolute error in the SPEAK minus LISTEN logit gap. | Same tokens and eviction boundaries through multiple cache reductions. |
+| Numerical | [Short histories](../results/logits.md) and [N1](../results/n1.md) across four cache reductions with the same inputs and generated IDs. | Isolate cache rotation, precision and kernel effects. |
 | Perceptual | [Encoder substitutions](../native/diagnostics/probe.cpp) on those histories. [Read and point](../results/density.md) across five visual budgets. | Paired acoustic and visual stress tests on unseen inputs. |
 | Conversational | [172 seconds](../results/fidelity.md) of free generation. Nine visible questions repeated twice. | Recall after the relevant screen disappears, corrections and interruptions. |
 | Operational | [Studio](../results/runtime.md#what-the-app-actually-did) has separate model and scripted executor checks. | Both engines performing the same tasks with an independent check of effects. |
@@ -29,9 +29,9 @@ This reads checked-in synthetic evidence. It requires no GPU, model, microphone 
 - `visible_dialogue` lists question start steps by completion outcome. Completion requires visible text and exactly one end marker at or after the last fragment. `completion_retention` is the fraction of finished BF16 windows that also finished on the native side. It is null if BF16 finished none. Factual accuracy needs separate review. Forced decisions stay out of agreement. The first cache reduction on either side starts the second interval.
 - `density_follow_up` rescores 15 read-then-point trials from the reference implementation. A correct number, a finished reading, a valid point and a point inside the target are separate counts. This provides a single-model baseline. `unmeasured` lists the main gaps.
 
-## Next paired runs
+## Paired protocols
 
-The following cases are proposed protocols. Keep the current fixtures in development. Freeze inputs, grading and stop conditions before using a held-out set. Keep related speakers, screens and app layouts in one split. Use synthetic data or explicitly consented recordings. Keep raw media outside Git.
+N1 has run on development data. P1 through O1 remain proposed extensions. Keep the current fixtures in development. Freeze inputs, grading and stop conditions before using a held-out set. Keep related speakers, screens and app layouts in one split. Use synthetic data or explicitly consented recordings. Keep raw media outside Git.
 
 | ID | Input and control | Primary check |
 |---|---|---|
@@ -42,7 +42,7 @@ The following cases are proposed protocols. Keep the current fixtures in develop
 | C2 | Extend to 30 minutes. Include changed values, a corrected request, background speech, a second instruction during output and a cancellation. | Record obsolete answers, dropped turns, extra actions, recovery time and success by elapsed time. Compare an uninterrupted run with fresh sessions on the same local tasks. |
 | O1 | In a disposable app, ask to read, point, edit a field, save and verify. Randomize layouts. Repeat with the target missing and with cancellation before saving. | Check each point against hidden bounds and compare the final state and mutation log against the allowed changes. Count wrong and extra edits even if later undone. |
 
-For N1, first verify the input hashes, token sequence, removal spans and cache positions. Abort that comparison at the first mismatch in the supplied history. The [current probe](../native/diagnostics/probe.cpp) explicitly stops at eviction. N1 needs a new probe. In free conversation each engine keeps its own history. After different actions in O1, replay from the last shared screen to isolate the first divergence. The evaluator alone may access expected values, geometry and app state.
+For N1, first verify the input hashes, token sequence, removal spans and cache positions. Abort that comparison at the first mismatch in the supplied history. The [short probe](../native/diagnostics/probe.cpp) stops at eviction. The [N1 probe](../native/diagnostics/n1.cpp) validates each reduction against the reference. In free conversation each engine keeps its own history. After different actions in O1, replay from the last shared screen to isolate the first divergence. The evaluator alone may access expected values, geometry and app state.
 
 ## Decision rule
 

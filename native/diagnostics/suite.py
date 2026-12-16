@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from lab.density_report import summarize
+from native.diagnostics import n1
 from native.diagnostics.report import study
 
 RESULTS = Path("results")
@@ -65,7 +66,7 @@ def dialogue(data):
                 before=data["before_first_drop"], after=data["from_first_drop"])
 
 
-def evaluate(logits, conversation, density):
+def evaluate(logits, conversation, density, fixed=None):
     numerical, perception = {}, {}
     for period in (500, 1000):
         result = study(logits, period)
@@ -83,12 +84,21 @@ def evaluate(logits, conversation, density):
                                                        (2560,448), (2560,1024)]:
         raise ValueError("Unexpected density profiles")
     points = {k: sum(s[k] for s in scores) for k in ("trials", "exact", "read", "points", "hits")}
-    return dict(suite="venus-development-v1",
-                sources=dict(logits=str(logits), dialogue=str(conversation), density=str(density)),
+    sources = dict(logits=str(logits), dialogue=str(conversation), density=str(density))
+    comparison = json.loads(conversation.read_text())
+    missing = ["hidden_recall", "paired_action_effects"]
+    long_run = None
+    if fixed is not None:
+        trace = json.loads(fixed.read_text())
+        n1.check_pair(trace, comparison)
+        long_run = n1.summary(trace["rows"])
+        sources["n1"] = str(fixed)
+    else:
+        missing.insert(0, "fixed_history_across_eviction")
+    return dict(suite="venus-development-v1", sources=sources, fixed_history=long_run,
                 numerical_ms=numerical, substitutions_ms=perception,
-                visible_dialogue=dialogue(json.loads(conversation.read_text())),
-                density_follow_up=points,
-                unmeasured=["fixed_history_across_eviction", "hidden_recall", "paired_action_effects"])
+                visible_dialogue=dialogue(comparison),
+                density_follow_up=points, unmeasured=missing)
 
 
 if __name__ == "__main__":
@@ -96,5 +106,8 @@ if __name__ == "__main__":
     parser.add_argument("--logits", type=Path, default=RESULTS/"logits")
     parser.add_argument("--dialogue", type=Path, default=RESULTS/"fidelity.json")
     parser.add_argument("--density", type=Path, default=RESULTS/"density.json")
+    parser.add_argument("--n1", type=Path, help="Fixed history from the same dialogue input")
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.logits, args.dialogue, args.density), indent=2, allow_nan=False))
+    if args.n1 is None and args.dialogue == RESULTS/"fidelity.json":
+        args.n1 = RESULTS/"n1.json"
+    print(json.dumps(evaluate(args.logits, args.dialogue, args.density, args.n1), indent=2, allow_nan=False))

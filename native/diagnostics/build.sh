@@ -7,6 +7,10 @@ compile() {
         -Wl,-rpath,"$torch/lib" -Wl,-rpath,/engine -L/engine -l:venus_mlp.so \
         -ltorch -ltorch_cpu -ltorch_cuda -lc10_cuda -lc10 -lcudart -lpng
 }
+if [[ "${1:-}" == n1 ]]; then
+    compile /work/native/diagnostics/n1.cpp -o /out/n1
+    exit 0
+fi
 if [[ "${1:-}" == sync ]]; then
     compile /work/native/main.cpp -o /out/qwendive
     exit 0

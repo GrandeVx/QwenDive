@@ -30,7 +30,7 @@ One synthetic English voice asks nine questions on four fictional screens. We re
 
 The [short paired probe](logits.md) replayed upstream tokens and embeddings in C++. Even with both upstream encoders, 4 of 74 raw first-token winners differed at 500 ms. That probe [stops at eviction](../native/diagnostics/probe.cpp). The long free run includes differences in audio cadence, preprocessing, numeric precision, decoding rules and generated history. It cannot attribute a change to any one component.
 
-To isolate drift, force the same upstream tokens and removal boundaries in both decoders across multiple reductions. Compare the first differing token, top-token agreement and the SPEAK–LISTEN logit gap immediately before and after each reduction. Repeat with each native encoder substituted separately. For memory, change the facts in the second pass and ask about an earlier, hidden screen. For control, pair each reading with a pointing request and a verified action. Keep silence and extra actions in the score.
+The [N1 follow-up](n1.md) holds the generated history fixed across multiple reductions and compares raw logits. The next encoder check would repeat this with each native encoder substituted separately. For memory, change the facts in the second pass and ask about an earlier, hidden screen. For control, pair each reading with a pointing request and a verified action. Keep silence and extra actions in the score.
 
 ## Reproduce
 
