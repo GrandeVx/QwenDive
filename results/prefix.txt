@@ -1,0 +1,9 @@
+flare_requests_completed_total 1421
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1352
+{"seed": 614330, "mode": "full", "requests": 40, "accuracy": 0.775, "first_ms": 363.14404200000007, "first_cached_tokens": 0, "cache_reports": 40, "wall_ms": {"p50": 356.9558749999988, "p95": 370.3624579999989}, "cached_tokens": {"p50": 0, "p95": 0}, "prompt_tokens": {"p50": 955, "p95": 955}, "image_tokens": {"p50": null, "p95": null}}
+{"seed": 614330, "mode": "patch", "requests": 40, "accuracy": 0.425, "first_ms": 130.50033300000052, "first_cached_tokens": 0, "cache_reports": 40, "wall_ms": {"p50": 132.70395800000045, "p95": 145.18950000000075}, "cached_tokens": {"p50": 0, "p95": 0}, "prompt_tokens": {"p50": 148, "p95": 148}, "image_tokens": {"p50": null, "p95": null}}
+{"seed": 614330, "mode": "prefix", "requests": 40, "accuracy": 1.0, "first_ms": 427.904625, "first_cached_tokens": 0, "cache_reports": 40, "wall_ms": {"p50": 412.2991250000041, "p95": 423.8999579999998}, "cached_tokens": {"p50": 0, "p95": 0}, "prompt_tokens": {"p50": 1041, "p95": 1041}, "image_tokens": {"p50": null, "p95": null}}
+flare_requests_completed_total 1541
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1512

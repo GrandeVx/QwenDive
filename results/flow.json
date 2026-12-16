@@ -1,0 +1,328 @@
+{
+  "motion": {
+    "progressive": {
+      "acks": 160,
+      "pins": 73,
+      "closed": 32,
+      "rewrites": 73,
+      "deferred": 78,
+      "prefix_used": 1,
+      "total_prefill_ms": 11517,
+      "graph_hits": 0,
+      "capture_ms": null,
+      "decision_delay_ms": {
+        "p50": 190,
+        "p95": 718,
+        "p100": 798
+      },
+      "ack_ms": {
+        "p50": 180,
+        "p95": 517,
+        "p100": 798
+      },
+      "prefill_listen_ms": {
+        "p50": 85,
+        "p95": 162,
+        "p100": 162
+      },
+      "captions": [
+        [
+          "Lily Adams",
+          4288
+        ],
+        [
+          "Nora Scott",
+          2004
+        ]
+      ]
+    },
+    "preempt": {
+      "acks": 160,
+      "pins": 72,
+      "closed": 32,
+      "rewrites": 76,
+      "deferred": 75,
+      "prefix_used": 1,
+      "total_prefill_ms": 11907,
+      "graph_hits": 0,
+      "capture_ms": null,
+      "decision_delay_ms": {
+        "p50": 195,
+        "p95": 715,
+        "p100": 720
+      },
+      "ack_ms": {
+        "p50": 184,
+        "p95": 520,
+        "p100": 720
+      },
+      "prefill_listen_ms": {
+        "p50": 85,
+        "p95": 163,
+        "p100": 164
+      },
+      "captions": [
+        [
+          "Lily Adams",
+          4301
+        ],
+        [
+          "Nora Scott",
+          1926
+        ]
+      ]
+    },
+    "flow": {
+      "acks": 160,
+      "pins": 32,
+      "closed": 32,
+      "rewrites": 11,
+      "deferred": 117,
+      "prefix_used": 0,
+      "total_prefill_ms": 5464,
+      "graph_hits": 0,
+      "capture_ms": 0,
+      "decision_delay_ms": {
+        "p50": 189,
+        "p95": 634,
+        "p100": 729
+      },
+      "ack_ms": {
+        "p50": 82,
+        "p95": 434,
+        "p100": 729
+      },
+      "prefill_listen_ms": {
+        "p50": 83,
+        "p95": 162,
+        "p100": 163
+      },
+      "captions": [
+        [
+          "Lily Adams",
+          4198
+        ],
+        [
+          "Nora Scott",
+          1938
+        ]
+      ]
+    },
+    "flow-graphs": {
+      "acks": 160,
+      "pins": 32,
+      "closed": 32,
+      "rewrites": 12,
+      "deferred": 116,
+      "prefix_used": 0,
+      "total_prefill_ms": 5737,
+      "graph_hits": 65,
+      "capture_ms": 1249.53,
+      "decision_delay_ms": {
+        "p50": 182,
+        "p95": 614,
+        "p100": 696
+      },
+      "ack_ms": {
+        "p50": 82,
+        "p95": 418,
+        "p100": 696
+      },
+      "prefill_listen_ms": {
+        "p50": 83,
+        "p95": 165,
+        "p100": 167
+      },
+      "captions": [
+        [
+          "Lily Adams",
+          4198
+        ],
+        [
+          "Nora Scott",
+          1897
+        ]
+      ]
+    }
+  },
+  "interrupt": [
+    {
+      "profile": "progressive",
+      "seq": 50,
+      "old": "Lily Adams",
+      "decode_ms": 503.03,
+      "revoked": null,
+      "stop_ms": null,
+      "settled_ms": null,
+      "remaining_wait_ms": 317.13,
+      "followup": "David Day",
+      "ends": 2
+    },
+    {
+      "profile": "flow",
+      "seq": 50,
+      "old": "",
+      "decode_ms": 327.47,
+      "revoked": 2,
+      "stop_ms": 38.93,
+      "settled_ms": 143.76,
+      "remaining_wait_ms": 103.63,
+      "followup": "Emma StoneDavid Day",
+      "names_ok": false,
+      "ends": 1
+    }
+  ],
+  "paired": {
+    "flow": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 0,
+          "first_ms": 2718,
+          "match": false
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 0,
+          "first_ms": 1836,
+          "match": false
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "first_ms": 2416,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "first_ms": 817,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake, JohnWest, Amy BellWho is the last customer on this list?",
+          "ends": 1,
+          "first_ms": 984,
+          "match": false
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "first_ms": 954,
+          "match": true
+        },
+        "recall": {
+          "text": "I'll repeat the name I just read.",
+          "ends": 0,
+          "first_ms": 1637,
+          "match": false
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "first_ms": 2924,
+          "match": true
+        }
+      },
+      "matches": 5,
+      "blocks": 600,
+      "images": 60,
+      "deferred": 310,
+      "prepared": 167,
+      "rewrites": 3,
+      "graph_hits": 0,
+      "superseded": 10,
+      "stops": [
+        145.84,
+        49.8,
+        42.94,
+        118.29
+      ],
+      "tokens": 600,
+      "delay_ms": {
+        "p50": 103,
+        "p95": 1090,
+        "p100": 2259
+      }
+    },
+    "progressive": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": false
+        },
+        "followup": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": false
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 0,
+          "first_ms": 2826,
+          "match": false
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "first_ms": 2816,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake,John West,Amy BellWho is in the",
+          "ends": 0,
+          "first_ms": 1456,
+          "match": false
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "first_ms": 972,
+          "match": true
+        },
+        "recall": {
+          "text": "I'll repeat the name I just read.",
+          "ends": 0,
+          "first_ms": 1644,
+          "match": false
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "first_ms": 1916,
+          "match": true
+        }
+      },
+      "matches": 4,
+      "blocks": 600,
+      "images": 60,
+      "deferred": 146,
+      "prepared": 331,
+      "rewrites": 73,
+      "graph_hits": 0,
+      "superseded": 0,
+      "stops": [],
+      "tokens": 600,
+      "delay_ms": {
+        "p50": 121,
+        "p95": 1092,
+        "p100": 2132
+      }
+    }
+  }
+}

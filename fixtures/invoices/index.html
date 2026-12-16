@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatture emesse · Riga</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172944;--blue:#234ad1;--line:#dce3ed;--muted:#52647c;--row:clamp(40px,calc((100vh - 264px)/9),56px)}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;font-weight:550}
+button:hover{background:#edf2fc;color:var(--blue)}
+:focus-visible{outline:3px solid #7096ff;outline-offset:1px}
+svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:#142f65;color:white}
+main,.bar{width:min(94%,1320px);margin:auto}
+.bar,.heading,.tools,footer,.company,.brand,.sum,.actions,.options{display:flex;align-items:center}
+.bar{height:52px;gap:20px}
+.brand{font-size:25px;font-weight:750;letter-spacing:-1px;gap:8px}
+.brand svg{width:30px;height:30px;stroke:none;fill:#8de4de}
+.section{border-left:1px solid #ffffff47;padding-left:20px;color:#d9e5ff}
+.company{margin-left:auto;gap:11px;font-weight:550}
+.avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c9dcff;color:#183870;font-size:12px}
+.heading{height:70px;gap:14px}
+h1,h2,p{margin:0}
+h1{font-size:29px;letter-spacing:-1px}
+.sum{margin-left:auto;gap:12px;color:var(--muted);font-size:13px}
+.sum strong{font-size:21px;color:var(--ink);letter-spacing:-.6px}
+#notice{color:#08634b;display:flex;align-items:center;gap:6px;font-weight:600}
+.panel,dialog,.menu{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #162c5706}
+.tools{gap:10px;padding:12px 16px}
+.search,.trigger{height:38px;border:1px solid #cdd7e4;border-radius:8px;background:white}
+.search{display:flex;align-items:center;gap:9px;padding:0 12px;color:var(--muted);flex:1}
+.search:focus-within{border-color:var(--blue)}
+input{min-width:0;width:100%;border:0;outline:none!important;color:var(--ink);background:none}
+input::placeholder{color:#64758c}
+.filter{position:relative}
+.trigger{padding:0 12px;justify-content:space-between;width:188px}
+#customer .trigger{width:199px}
+.trigger span{flex:1;text-align:left;white-space:nowrap}
+.trigger[aria-expanded=true],.active{color:var(--blue);background:#eff4ff;border-color:#94b1fc}
+.menu{position:absolute;top:44px;left:0;min-width:100%;padding:5px;border-radius:10px;box-shadow:0 8px 26px #152d5526;z-index:2}
+.menu button{width:100%;height:37px;justify-content:space-between;padding:0 10px;white-space:nowrap}
+.menu [aria-pressed=true]{color:var(--blue);background:#eef3ff}
+#reset{height:38px;padding:0 9px;color:var(--blue)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+th,td{padding:0 10px;border-block:1px solid #e4e9f1}
+th{height:36px;background:#f2f5fa;color:var(--muted);font-size:13px}
+th button{height:32px}
+th svg{width:14px;height:14px}
+th[aria-sort] button{color:var(--blue)}
+td{height:var(--row)}
+:is(td,th):first-child{padding-left:20px;width:17%}
+:is(td,th):nth-child(2){width:21%}
+:is(td,th):nth-child(5){text-align:right;padding-right:24px;width:16%;font-weight:650}
+:is(td,th):last-child{width:6%;text-align:center}
+tr[data-id]{cursor:pointer}
+tr[data-id]:hover{background:#f5f8ff}
+.id{color:var(--blue);font-weight:650;height:33px}
+.client{font-weight:550}
+.edit{width:32px;height:32px;color:#516889}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;font-size:13px;font-weight:600}
+.badge svg{width:15px;height:15px;stroke-width:2}
+.s0{background:#dcf6ec;color:#066349}
+.s1{background:#fff1cd;color:#855300}
+.s2{background:#ffe5e5;color:#ac2939}
+footer{height:48px;justify-content:space-between;padding:0 17px;color:var(--muted);font-size:13px}
+nav{display:flex;gap:4px}
+nav button{width:32px;height:32px}
+[aria-current=page],.primary{background:var(--blue);color:white}
+.primary:hover,[aria-current=page]:hover{background:#163cae;color:white}
+button:disabled{opacity:.35;pointer-events:none}
+#empty{text-align:center;width:auto;height:120px;color:var(--muted)}
+dialog{width:470px;padding:26px;color:inherit;box-shadow:0 24px 80px #06183242}
+dialog::backdrop{background:#0b214e66}
+h2{font-size:23px;letter-spacing:-.5px}
+#details p{font-size:17px;margin-top:6px}
+dl{display:flex;justify-content:space-between;padding:18px 0;border-block:1px solid var(--line);margin:20px 0}
+dt{color:var(--muted);font-size:13px}
+dd{margin:5px 0 0;font-weight:600}
+.options{margin-top:11px;gap:8px}
+.options button{flex:1;height:46px;border:1px solid var(--line)}
+.options [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px;background:#f1f5ff}
+.actions{justify-content:flex-end;gap:10px;margin-top:26px}
+.actions button{height:40px;padding:0 16px}
+@media(max-width:1020px){main,.bar{width:98%}.tools{gap:5px;padding-inline:6px}.trigger,#customer .trigger{width:157px;padding-inline:7px}.trigger>svg:first-child{display:none}.panel{min-width:880px}.sum{display:none}}
+</style>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h23l5 6H7zm0 9h17l5 6H7zm0 9h11l5 6H7z"/></svg>Riga</div>
+<span class="section">Contabilità</span>
+<div class="company">Forma Lab S.r.l.<span class="avatar">FL</span></div>
+</div></header>
+<main>
+<div class="heading"><h1>Fatture emesse</h1><div id="notice" role="status"></div><div class="sum">Totale in elenco <strong id="total"></strong></div></div>
+<div class="panel">
+<div class="tools">
+<label class="search"><span id="lens"></span><input id="query" type="search" aria-label="Cerca numero o cliente" placeholder="Cerca numero o cliente"></label>
+<div class="filter" id="customer"></div><div class="filter" id="status"></div><div class="filter" id="month"></div>
+<button id="reset">Azzera filtri</button>
+</div>
+<table aria-label="Fatture emesse"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+<footer><span id="count"></span><nav aria-label="Pagine" id="pages"></nav></footer>
+</div>
+</main>
+<dialog aria-labelledby="title">
+<h2 id="title"></h2><div id="details"></div>
+<strong>Stato del pagamento</strong><div class="options" id="choices"></div>
+<div class="actions"><button id="cancel">Annulla</button><button class="primary" id="save">Salva modifiche</button></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const paths = {
+  search:'M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+  customer:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2',
+  status:'M21 12a9 9 0 1 1-9-9 M9 10l4 4 8-10',
+  month:'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18',
+  down:'M6 9l6 6 6-6', prev:'M15 6l-6 6 6 6', next:'M9 6l6 6-6 6',
+  sort:'M8 20V4L4 8m12-4v16l4-4', asc:'M12 20V4l-6 6m6-6 6 6', desc:'M12 4v16l-6-6m6 6 6-6',
+  reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6', tick:'M5 12l5 5L20 6',
+  edit:'M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4',
+  paid:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 6-6',
+  open:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  late:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 7v6m0 4v.1'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const customers = ['Aurora Studio','Casa Lario','Lario Casa','Officina Verde','Studio Aurora','Verde Officina'];
+const statuses = ['Pagata','Da pagare','Scaduta'];
+const months = {'2026-01':'Gennaio 2026','2026-02':'Febbraio 2026','2026-03':'Marzo 2026'};
+const params = new URLSearchParams(location.search);
+const alternate = params.get('layout') === 'alt';
+if (alternate) {
+  const tools = document.querySelector('.tools');
+  tools.prepend(document.querySelector('#status'), document.querySelector('#month'));
+}
+const key = 'riga:' + (params.get('run') || 'default');
+const blank = () => ({customer:'',status:'',month:''});
+function invoices(seed) {
+  const amounts = [125000,38750,244000,96000,73200,185440,54800,320000,65000,146400,40870,89750,
+    220000,78500,159900,43120,360000,97600,125500,69000,201300,52800,85400,132000,
+    183000,64660,91000,47500,275000,118950,54900,158600,82900,420000,60500,142740];
+  const list = amounts.map((amount,i) => {
+    const m = Math.floor(i/12), n = i%12;
+    const issued = Date.UTC(2026,m,[2,4,6,9,11,13,16,18,20,23,25,27][n]+m%2);
+    const iso = days => new Date(issued+days*86400000).toISOString().slice(0,10);
+    const status = statuses[(n+Math.floor(n/6)+m)%3];
+    return {id:'FT-2026-'+String(i+1).padStart(3,'0'),customer:customers[(n+2*m)%6],
+      date:iso(0),due:iso(status==='Scaduta'?15:status==='Da pagare'?[120,90,60][m]:30),amount,status};
+  });
+  for(let i=list.length-1;i>0;i--){
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    const j = Math.floor(seed/4294967296*(i+1));
+    [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+}
+const state = JSON.parse(sessionStorage.getItem(key)) ?? {
+  invoices:invoices(Number(params.get('seed')??42)),changes:[],filters:blank(),query:'',sort:'',direction:1,page:1
+};
+const size=9;
+const money = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+const euros = cents => money.format(cents/100);
+const date = value => value.split('-').reverse().join('/');
+const columns = {id:'Numero',customer:'Cliente',date:'Emissione',due:'Scadenza',amount:'Importo',status:'Stato'};
+const filters = {
+  customer:['Cliente','Tutti i clienti',customers],status:['Stato','Tutti gli stati',statuses],month:['Mese emissione','Tutti i mesi',Object.keys(months)]
+};
+function matching(){
+  const {customer,status,month}=state.filters;
+  const term=state.query.trim().toLowerCase();
+  const result=state.invoices.filter(row=>
+    (!customer || row.customer===customer) && (!status || row.status===status) &&
+    row.date.startsWith(month) && (row.id+' '+row.customer).toLowerCase().includes(term));
+  const field=state.sort;
+  if(field) result.sort((a,b)=>state.direction*(field==='amount'?a.amount-b.amount:a[field].localeCompare(b[field],'it')));
+  return result;
+}
+const pageRows = list => list.slice((state.page-1)*size,state.page*size);
+window.snapshot = () => {
+  const list=matching();
+  return structuredClone({...state,menu,editing:dialog.open,visibleIds:pageRows(list).map(r=>r.id),filteredIds:list.map(r=>r.id)});
+};
+const badge = status => {
+  const i=statuses.indexOf(status);
+  return `<span class="badge s${i}">${icon(['paid','open','late'][i])}${status}</span>`;
+};
+let menu='';
+function drawFilters(){
+  for(const [field,[label,all,values]] of Object.entries(filters)){
+    const value=state.filters[field];
+    const options=['',...(alternate ? [...values].reverse() : values)].map(v=>`<button data-value="${v}" aria-pressed="${v===value}">${months[v]||v||all}${v===value?icon('tick'):''}</button>`).join('');
+    $(field).innerHTML=`<button class="trigger ${value?'active':''}" aria-expanded="${menu===field}">${icon(field)}<span>${months[value]||value||label}</span>${icon('down')}</button>${menu===field?'<div class="menu">'+options+'</div>':''}`;
+  }
+}
+function render(){
+  menu='';
+  drawFilters();
+  const list=matching();
+  const pages=Math.max(1,Math.ceil(list.length/size));
+  state.page=Math.min(state.page,pages);
+  sessionStorage.setItem(key,JSON.stringify(state));
+  $('total').textContent=euros(list.reduce((sum,r)=>sum+r.amount,0));
+  const last=state.changes.at(-1);
+  $('notice').innerHTML=last?icon('paid')+last.id+' · Stato aggiornato a “'+last.to+'”':'';
+  $('columns').innerHTML=Object.entries(columns).map(([field,label])=>{
+    const dir=state.sort===field?(state.direction===1?'asc':'desc'):'';
+    return `<th ${dir?'aria-sort="'+dir+'ending"':''}><button data-sort="${field}">${label}${icon(dir||'sort')}</button></th>`;
+  }).join('')+'<th aria-label="Modifica"></th>';
+  $('rows').innerHTML=pageRows(list).map(r=>`<tr data-id="${r.id}">
+    <td><button class="id">${r.id}</button></td><td class="client">${r.customer}</td>
+    <td>${date(r.date)}</td><td>${date(r.due)}</td><td>${euros(r.amount)}</td>
+    <td>${badge(r.status)}</td><td><button class="edit" aria-label="Modifica ${r.id}">${icon('edit')}</button></td></tr>`).join('') ||
+    '<tr><td id="empty" colspan="7">Nessuna fattura trovata. Prova ad azzerare i filtri.</td></tr>';
+  if (alternate) {
+    for (const tr of document.querySelectorAll('tr')) {
+      if (tr.children.length === 7) tr.insertBefore(tr.children[5], tr.children[2]);
+    }
+  }
+  $('count').textContent=list.length?`${(state.page-1)*size+1}–${Math.min(state.page*size,list.length)} di ${list.length} fatture`:'0 fatture';
+  $('pages').innerHTML=`<button data-page="${state.page-1}" aria-label="Precedente" ${state.page===1?'disabled':''}>${icon('prev')}</button>`+
+    Array.from({length:pages},(_,i)=>`<button data-page="${i+1}" ${state.page===i+1?'aria-current="page"':''}>${i+1}</button>`).join('')+
+    `<button data-page="${state.page+1}" aria-label="Successiva" ${state.page===pages?'disabled':''}>${icon('next')}</button>`;
+}
+function refresh(){ state.page=1; render(); }
+$('lens').innerHTML=icon('search');
+$('reset').innerHTML=icon('reset')+'Azzera filtri';
+$('query').value=state.query;
+$('query').oninput=e=>{state.query=e.target.value;refresh()};
+$('reset').onclick=()=>{
+  state.query=$('query').value='';
+  state.filters=blank();
+  state.sort='';
+  refresh();
+};
+document.addEventListener('click',e=>{
+  const field=e.target.closest('.filter')?.id;
+  const button=e.target.closest('button');
+  if(field && button){
+    if(button.dataset.value!==undefined){
+      state.filters[field]=button.dataset.value;
+      refresh();
+    }else{
+      menu=menu===field?'':field;
+      drawFilters();
+    }
+  }else if(menu){menu='';drawFilters()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu){menu='';drawFilters()}});
+$('columns').onclick=e=>{
+  const field=e.target.closest('button')?.dataset.sort;
+  if(!field)return;
+  state.direction=state.sort===field?-state.direction:1;
+  state.sort=field;
+  refresh();
+};
+$('pages').onclick=e=>{
+  const page=e.target.closest('button')?.dataset.page;
+  if(page){state.page=Number(page);render()}
+};
+const dialog=document.querySelector('dialog');
+let editing,selected;
+function choose(status){
+  selected=status;
+  $('choices').innerHTML=statuses.map(s=>`<button data-status="${s}" aria-pressed="${s===status}">${badge(s)}</button>`).join('');
+  $('save').disabled=editing.status===selected;
+}
+$('rows').onclick=e=>{
+  const id=e.target.closest('tr')?.dataset.id;
+  if(!id)return;
+  editing=state.invoices.find(r=>r.id===id);
+  $('title').textContent='Fattura '+id;
+  $('details').innerHTML=`<p>${editing.customer}</p><dl>
+    <div><dt>Emissione</dt><dd>${date(editing.date)}</dd></div>
+    <div><dt>Scadenza</dt><dd>${date(editing.due)}</dd></div>
+    <div><dt>Importo</dt><dd>${euros(editing.amount)}</dd></div></dl>`;
+  choose(editing.status);
+  dialog.showModal();
+};
+$('choices').onclick=e=>{
+  const status=e.target.closest('button')?.dataset.status;
+  if(status)choose(status);
+};
+$('cancel').onclick=()=>dialog.close();
+$('save').onclick=()=>{
+  state.changes.push({id:editing.id,from:editing.status,to:selected});
+  editing.status=selected;
+  dialog.close();
+  render();
+};
+render();
+</script>
+</html>

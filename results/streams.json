@@ -1,0 +1,905 @@
+{
+  "static": {
+    "standalone": {
+      "answers": [
+        "",
+        "",
+        "Sarah",
+        ""
+      ],
+      "videos": 2,
+      "prepared": 0,
+      "block_ms": 500,
+      "blocks": 74,
+      "held": 0,
+      "over_budget": 1,
+      "vision_hits": 0,
+      "ms": {
+        "p50": 165.5,
+        "p95": 342.39,
+        "p100": 591.18
+      },
+      "text_ms": {
+        "p50": 359.77,
+        "p95": 359.77,
+        "p100": 359.77
+      },
+      "prefill_ms": {
+        "p50": 72.96,
+        "p95": 77.88,
+        "p100": 109.0
+      },
+      "decode_ms": {
+        "p50": 66.31,
+        "p95": 73.28,
+        "p100": 250.47
+      },
+      "projected_queue_ms": {
+        "p50": 0,
+        "p95": 0,
+        "p100": 91.18
+      }
+    },
+    "split": {
+      "answers": [
+        "Olivia Green",
+        "Maya Reed",
+        "Sarah White",
+        "Oliver Clark"
+      ],
+      "videos": 2,
+      "prepared": 0,
+      "block_ms": 500,
+      "blocks": 74,
+      "held": 0,
+      "over_budget": 3,
+      "vision_hits": 0,
+      "ms": {
+        "p50": 110.6,
+        "p95": 448.85,
+        "p100": 546.94
+      },
+      "text_ms": {
+        "p50": 523.14,
+        "p95": 546.94,
+        "p100": 546.94
+      },
+      "prefill_ms": {
+        "p50": 84.34,
+        "p95": 92.28,
+        "p100": 175.19
+      },
+      "decode_ms": {
+        "p50": 0.02,
+        "p95": 336.86,
+        "p100": 432.3
+      },
+      "projected_queue_ms": {
+        "p50": 0,
+        "p95": 0,
+        "p100": 46.94
+      }
+    },
+    "split-prefix": {
+      "answers": [
+        "The first customer'sOlivia Green.",
+        "Maya Reed.",
+        "Sarah White.",
+        "Oliver Clark."
+      ],
+      "videos": 2,
+      "prepared": 2,
+      "block_ms": 500,
+      "blocks": 74,
+      "held": 0,
+      "over_budget": 5,
+      "vision_hits": 0,
+      "ms": {
+        "p50": 114.6,
+        "p95": 601.67,
+        "p100": 680.3
+      },
+      "text_ms": {
+        "p50": 616.73,
+        "p95": 680.3,
+        "p100": 680.3
+      },
+      "prefill_ms": {
+        "p50": 84.54,
+        "p95": 93.47,
+        "p100": 104.81
+      },
+      "decode_ms": {
+        "p50": 0.02,
+        "p95": 490.02,
+        "p100": 511.1
+      },
+      "projected_queue_ms": {
+        "p50": 0,
+        "p95": 101.67,
+        "p100": 180.3
+      }
+    }
+  },
+  "motion": {
+    "duplex": {
+      "blocks": 32,
+      "ms": {
+        "p50": 283,
+        "p95": 645,
+        "p100": 649
+      },
+      "queue": {
+        "p50": 0,
+        "p95": 148,
+        "p100": 152
+      },
+      "answer_ms": {
+        "p50": 623,
+        "p95": 649,
+        "p100": 649
+      },
+      "over_500": 5,
+      "captions": [
+        [
+          19,
+          "Lily Adams"
+        ],
+        [
+          28,
+          "Nora Scott"
+        ]
+      ],
+      "frames": 32,
+      "accepted": 32,
+      "dropped": 0,
+      "prepared": 0
+    },
+    "split-prefix": {
+      "blocks": 32,
+      "ms": {
+        "p50": 124,
+        "p95": 557,
+        "p100": 589
+      },
+      "queue": {
+        "p50": 0,
+        "p95": 1,
+        "p100": 1
+      },
+      "answer_ms": {
+        "p50": 557,
+        "p95": 589,
+        "p100": 589
+      },
+      "over_500": 4,
+      "captions": [
+        [
+          19,
+          "Lily Adams"
+        ],
+        [
+          28,
+          "Nora Scott"
+        ]
+      ],
+      "frames": 72,
+      "accepted": 69,
+      "dropped": 3,
+      "prepared": 5
+    },
+    "split": {
+      "blocks": 32,
+      "ms": {
+        "p50": 122,
+        "p95": 535,
+        "p100": 580
+      },
+      "queue": {
+        "p50": 0,
+        "p95": 1,
+        "p100": 1
+      },
+      "answer_ms": {
+        "p50": 535,
+        "p95": 580,
+        "p100": 580
+      },
+      "over_500": 2,
+      "captions": [
+        [
+          19,
+          "Lily Adams"
+        ],
+        [
+          28,
+          "Nora Scott"
+        ]
+      ],
+      "frames": 74,
+      "accepted": 74,
+      "dropped": 0,
+      "prepared": 0
+    }
+  },
+  "immediate": [
+    {
+      "profile": "split",
+      "block": 8,
+      "segment": "Lily Adams",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "Lily Adams,",
+      "listen": false,
+      "end": false
+    },
+    {
+      "profile": "split",
+      "block": 9,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": true,
+      "text": "",
+      "listen": true,
+      "end": false
+    },
+    {
+      "profile": "split",
+      "block": 16,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "David Day.",
+      "listen": false,
+      "end": false
+    },
+    {
+      "profile": "split",
+      "block": 17,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "",
+      "listen": false,
+      "end": true
+    },
+    {
+      "profile": "split-prefix",
+      "block": 8,
+      "segment": "Lily Adams",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "Lily Adams,",
+      "listen": false,
+      "end": false
+    },
+    {
+      "profile": "split-prefix",
+      "block": 9,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": true,
+      "text": "",
+      "listen": true,
+      "end": false
+    },
+    {
+      "profile": "split-prefix",
+      "block": 16,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "David Day.",
+      "listen": false,
+      "end": false
+    },
+    {
+      "profile": "split-prefix",
+      "block": 17,
+      "segment": "Emma Stone",
+      "block_ms": 500,
+      "interrupted": false,
+      "text": "",
+      "listen": false,
+      "end": true
+    }
+  ],
+  "timed_interruption": [
+    {
+      "ms": 563,
+      "id": 1,
+      "epoch": 0,
+      "onset": 1
+    },
+    {
+      "ms": 635,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 0,
+      "seq": 1,
+      "listen": true,
+      "audio": 5,
+      "vision": 64,
+      "delay": 130,
+      "queue": 0,
+      "prefill": 80,
+      "decode": 0,
+      "block_ms": 500,
+      "revision": 0,
+      "stale": true,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 1,
+      "videos": 1,
+      "dropped": 0,
+      "vision_ms": 99.78,
+      "ready_ms": 24.02,
+      "audio_ms": 22.74,
+      "voice": false,
+      "interrupted": false,
+      "forced_listen": true,
+      "precision": "bf16",
+      "context_tokens": 82,
+      "evicted_tokens": 0,
+      "forwards": 1,
+      "output_tokens": 0,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 0,
+      "end": false
+    },
+    {
+      "ms": 5656,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 0,
+      "seq": 10,
+      "listen": false,
+      "audio": 5,
+      "vision": 64,
+      "delay": 647,
+      "queue": 0,
+      "prefill": 87,
+      "decode": 518,
+      "block_ms": 500,
+      "revision": 1,
+      "stale": false,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 1,
+      "videos": 0,
+      "dropped": 0,
+      "vision_ms": 0,
+      "ready_ms": 18.14,
+      "audio_ms": 17.58,
+      "voice": false,
+      "interrupted": false,
+      "forced_listen": false,
+      "precision": "bf16",
+      "context_tokens": 753,
+      "evicted_tokens": 0,
+      "forwards": 7,
+      "output_tokens": 4,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 11,
+      "end": false,
+      "caption": "Lily Adams,"
+    },
+    {
+      "switch": 282,
+      "ms": 5667
+    },
+    {
+      "ms": 5727,
+      "id": 1,
+      "epoch": 0,
+      "onset": 2
+    },
+    {
+      "ms": 6316,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 0,
+      "seq": 11,
+      "listen": false,
+      "audio": 5,
+      "vision": 64,
+      "delay": 810,
+      "queue": 0,
+      "prefill": 86,
+      "decode": 576,
+      "block_ms": 500,
+      "revision": 1,
+      "stale": true,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 1,
+      "videos": 0,
+      "dropped": 0,
+      "vision_ms": 0,
+      "ready_ms": 124.96,
+      "audio_ms": 43.53,
+      "voice": false,
+      "interrupted": false,
+      "forced_listen": false,
+      "precision": "bf16",
+      "context_tokens": 832,
+      "evicted_tokens": 0,
+      "forwards": 7,
+      "output_tokens": 4,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 16,
+      "end": false
+    },
+    {
+      "ms": 6402,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 22794,
+      "seq": 12,
+      "listen": true,
+      "audio": 5,
+      "vision": 64,
+      "delay": 396,
+      "queue": 0,
+      "prefill": 87,
+      "decode": 0,
+      "block_ms": 500,
+      "revision": 2,
+      "stale": false,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 2,
+      "videos": 1,
+      "dropped": 0,
+      "vision_ms": 153.26,
+      "ready_ms": 284.85,
+      "audio_ms": 73.88,
+      "voice": true,
+      "interrupted": true,
+      "forced_listen": true,
+      "precision": "bf16",
+      "context_tokens": 906,
+      "evicted_tokens": 0,
+      "forwards": 1,
+      "output_tokens": 0,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 0,
+      "end": false
+    },
+    {
+      "ms": 6422,
+      "id": 1,
+      "epoch": 0,
+      "onset": 3
+    },
+    {
+      "ms": 10118,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 0,
+      "seq": 19,
+      "listen": false,
+      "audio": 5,
+      "vision": 64,
+      "delay": 615,
+      "queue": 0,
+      "prefill": 89,
+      "decode": 499,
+      "block_ms": 500,
+      "revision": 3,
+      "stale": false,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 2,
+      "videos": 0,
+      "dropped": 0,
+      "vision_ms": 0,
+      "ready_ms": 12.12,
+      "audio_ms": 11.45,
+      "voice": false,
+      "interrupted": false,
+      "forced_listen": false,
+      "precision": "bf16",
+      "context_tokens": 1429,
+      "evicted_tokens": 0,
+      "forwards": 7,
+      "output_tokens": 4,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 13,
+      "end": false,
+      "caption": "Stone, Brown,"
+    },
+    {
+      "ms": 10553,
+      "id": 1,
+      "epoch": 0,
+      "peak_audio": 0,
+      "seq": 20,
+      "listen": false,
+      "audio": 5,
+      "vision": 64,
+      "delay": 548,
+      "queue": 0,
+      "prefill": 87,
+      "decode": 345,
+      "block_ms": 500,
+      "revision": 3,
+      "stale": false,
+      "stage_ms": 0,
+      "prepared": false,
+      "frame": 2,
+      "videos": 0,
+      "dropped": 0,
+      "vision_ms": 0,
+      "ready_ms": 82.18,
+      "audio_ms": 30.71,
+      "voice": false,
+      "interrupted": false,
+      "forced_listen": false,
+      "precision": "bf16",
+      "context_tokens": 1506,
+      "evicted_tokens": 0,
+      "forwards": 5,
+      "output_tokens": 2,
+      "attention": "flash_kv",
+      "held": false,
+      "text_chars": 4,
+      "end": false,
+      "caption": "Stone, Brown,Day."
+    }
+  ],
+  "matched": {
+    "block_ms": 500,
+    "blocks": 120,
+    "matches": 8,
+    "ms": {
+      "p50": 193.19,
+      "p95": 529.4,
+      "p100": 1652.5
+    },
+    "over_budget": 7,
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 183.66,
+      "p100": 1152.5
+    },
+    "audio_tokens": 600,
+    "turns": {
+      "quiet": {
+        "text": "",
+        "ends": 0,
+        "projected_first_ms": null,
+        "match": true
+      },
+      "first": {
+        "text": "Lily Adams",
+        "ends": 1,
+        "projected_first_ms": 6106,
+        "match": true
+      },
+      "followup": {
+        "text": "Nora Scott",
+        "ends": 1,
+        "projected_first_ms": 3529,
+        "match": true
+      },
+      "update": {
+        "text": "Paul Brown",
+        "ends": 1,
+        "projected_first_ms": 3455,
+        "match": true
+      },
+      "correction": {
+        "text": "David Day",
+        "ends": 1,
+        "projected_first_ms": 5465,
+        "match": true
+      },
+      "list": {
+        "text": "Alex Lake, John West, Amy Bell",
+        "ends": 1,
+        "projected_first_ms": 4629,
+        "match": true
+      },
+      "one": {
+        "text": "Simon PageGet the name in the second row of the customer accounts list.",
+        "ends": 1,
+        "projected_first_ms": 3445,
+        "match": true
+      },
+      "recall": {
+        "text": "",
+        "ends": 0,
+        "projected_first_ms": null,
+        "match": false
+      },
+      "replace": {
+        "text": "The first name andsurname is Alex Lake.",
+        "ends": 1,
+        "projected_first_ms": 3631,
+        "match": true
+      }
+    }
+  },
+  "long": {
+    "events": [
+      {
+        "seq": 10,
+        "turn": 1,
+        "text": "Olivia Green",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 11,
+        "turn": 1,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 43,
+        "turn": 2,
+        "text": "Maya Reed",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 44,
+        "turn": 2,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 76,
+        "turn": 3,
+        "text": "Sarah White",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 77,
+        "turn": 3,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 100,
+        "turn": 4,
+        "text": "Oliver Clark",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 108,
+        "turn": 4,
+        "text": "",
+        "end": false,
+        "evicted_tokens": 2078
+      },
+      {
+        "seq": 116,
+        "turn": 5,
+        "text": "Henry Cole",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 119,
+        "turn": 5,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 131,
+        "turn": 5,
+        "text": "Olivia Green",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 134,
+        "turn": 5,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 136,
+        "turn": 5,
+        "text": "",
+        "end": false,
+        "evicted_tokens": 2078
+      },
+      {
+        "seq": 161,
+        "turn": 6,
+        "text": "Maya Reed",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 164,
+        "turn": 6,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 2077
+      },
+      {
+        "seq": 192,
+        "turn": 7,
+        "text": "Sarah",
+        "end": false,
+        "evicted_tokens": 2111
+      },
+      {
+        "seq": 196,
+        "turn": 7,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 220,
+        "turn": 8,
+        "text": "",
+        "end": false,
+        "evicted_tokens": 2093
+      },
+      {
+        "seq": 228,
+        "turn": 8,
+        "text": "Oliver Clark",
+        "end": false,
+        "evicted_tokens": 0
+      },
+      {
+        "seq": 231,
+        "turn": 8,
+        "text": "",
+        "end": true,
+        "evicted_tokens": 0
+      }
+    ],
+    "answers": [
+      "Olivia Green",
+      "Maya Reed",
+      "Sarah White",
+      "Oliver Clark",
+      "Henry ColeOlivia Green",
+      "Maya Reed",
+      "Sarah",
+      "Oliver Clark"
+    ],
+    "block_ms": 500,
+    "blocks": 232,
+    "held": 0,
+    "over_budget": 7,
+    "vision_hits": 0,
+    "ms": {
+      "p50": 122.61,
+      "p95": 456.62,
+      "p100": 1457.82
+    },
+    "text_ms": {
+      "p50": 547.74,
+      "p95": 565.03,
+      "p100": 565.03
+    },
+    "prefill_ms": {
+      "p50": 87.32,
+      "p95": 96.17,
+      "p100": 145.63
+    },
+    "decode_ms": {
+      "p50": 0.02,
+      "p95": 309.09,
+      "p100": 1334.7
+    },
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 56.71,
+      "p100": 957.82
+    }
+  },
+  "unthrottled": {
+    "ms": {
+      "p50": 197,
+      "p95": 864,
+      "p100": 936
+    },
+    "frames": 80,
+    "dropped": 12,
+    "captions": [
+      [
+        19,
+        "Lily Adams"
+      ],
+      [
+        28,
+        "Nora Scott"
+      ]
+    ]
+  },
+  "previous_duplex": {
+    "block_ms": 500,
+    "blocks": 120,
+    "matches": 8,
+    "ms": {
+      "p50": 284.14,
+      "p95": 540.83,
+      "p100": 1632.58
+    },
+    "over_budget": 10,
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 220.85,
+      "p100": 1155.93
+    },
+    "audio_tokens": 600,
+    "turns": {
+      "quiet": {
+        "text": "",
+        "ends": 0,
+        "projected_first_ms": null,
+        "match": true
+      },
+      "first": {
+        "text": "Lily Adams",
+        "ends": 1,
+        "projected_first_ms": 6119,
+        "match": true
+      },
+      "followup": {
+        "text": "Nora Scott",
+        "ends": 1,
+        "projected_first_ms": 3541,
+        "match": true
+      },
+      "update": {
+        "text": "Paul Brown",
+        "ends": 1,
+        "projected_first_ms": 3453,
+        "match": true
+      },
+      "correction": {
+        "text": "David Day",
+        "ends": 1,
+        "projected_first_ms": 5523,
+        "match": true
+      },
+      "list": {
+        "text": "Alex Lake, John West, Amy Bell",
+        "ends": 1,
+        "projected_first_ms": 4641,
+        "match": true
+      },
+      "one": {
+        "text": "Simon PageGet the name in the second row of the customer accounts list.",
+        "ends": 1,
+        "projected_first_ms": 3523,
+        "match": true
+      },
+      "recall": {
+        "text": "",
+        "ends": 0,
+        "projected_first_ms": null,
+        "match": false
+      },
+      "replace": {
+        "text": "The first name andsurname is Alex Lake.",
+        "ends": 1,
+        "projected_first_ms": 3636,
+        "match": true
+      }
+    }
+  }
+}

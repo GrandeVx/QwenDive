@@ -1,0 +1,47 @@
+Run 1 · 640 px · 50 ms
+flare_requests_completed_total 1385
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1316
+PASS startup absent -> W (frame-to-result 357 ms, inference 224 ms) event-to-result 1463 ms
+PASS  3s visible [667, 742, 933, 876] -> C 802 816 (frame-to-result 345 ms, inference 291 ms) event-to-result 348 ms
+PASS  5s absent -> W (frame-to-result 286 ms, inference 232 ms) event-to-result 267 ms
+PASS  7s visible [67, 742, 333, 876] -> C 199 812 (frame-to-result 379 ms, inference 325 ms) event-to-result 483 ms
+PASS  9s absent -> W (frame-to-result 266 ms, inference 213 ms) event-to-result 354 ms
+PASS 11s visible [367, 742, 633, 876] -> C 499 816 (frame-to-result 344 ms, inference 285 ms) event-to-result 401 ms
+PASS 13s absent -> W (frame-to-result 296 ms, inference 234 ms) event-to-result 358 ms
+7/7 passed, 0 missed
+flare_requests_completed_total 1392
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1323
+
+Run 2 · 640 px · 50 ms
+flare_requests_completed_total 1392
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1323
+PASS startup absent -> W (frame-to-result 370 ms, inference 235 ms) event-to-result 1431 ms
+PASS  3s visible [667, 742, 933, 876] -> C 804 816 (frame-to-result 331 ms, inference 278 ms) event-to-result 383 ms
+PASS  5s absent -> W (frame-to-result 282 ms, inference 228 ms) event-to-result 331 ms
+PASS  7s visible [67, 742, 333, 876] -> C 197 815 (frame-to-result 352 ms, inference 298 ms) event-to-result 371 ms
+PASS  9s absent -> W (frame-to-result 280 ms, inference 223 ms) event-to-result 274 ms
+PASS 11s visible [367, 742, 633, 876] -> C 499 815 (frame-to-result 373 ms, inference 319 ms) event-to-result 378 ms
+PASS 13s absent -> W (frame-to-result 291 ms, inference 233 ms) event-to-result 302 ms
+7/7 passed, 0 missed
+flare_requests_completed_total 1399
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1330
+
+Run 3 · 640 px · 50 ms
+flare_requests_completed_total 1399
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1330
+PASS startup absent -> W (frame-to-result 368 ms, inference 237 ms) event-to-result 1418 ms
+PASS  3s visible [667, 742, 933, 876] -> C 800 816 (frame-to-result 353 ms, inference 298 ms) event-to-result 410 ms
+PASS  5s absent -> W (frame-to-result 280 ms, inference 227 ms) event-to-result 327 ms
+PASS  7s visible [67, 742, 333, 876] -> C 199 812 (frame-to-result 342 ms, inference 290 ms) event-to-result 427 ms
+PASS  9s absent -> W (frame-to-result 273 ms, inference 217 ms) event-to-result 264 ms
+PASS 11s visible [367, 742, 633, 876] -> C 498 818 (frame-to-result 369 ms, inference 315 ms) event-to-result 357 ms
+PASS 13s absent -> W (frame-to-result 296 ms, inference 241 ms) event-to-result 401 ms
+7/7 passed, 0 missed
+flare_requests_completed_total 1406
+flare_cache_reused_tokens_total 2487459
+flare_graph_launches_total{kind="vision"} 1337

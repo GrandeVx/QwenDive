@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How many subscribers are there? Just say the number.",
+    "caption": "742",
+    "action": null,
+    "execution": null,
+    "ends": 1,
+    "phase": "idle"
+  },
+  {
+    "question": "Please point to the New task field.",
+    "caption": null,
+    "action": "POINT|100|0",
+    "execution": "Point indicated",
+    "ends": 1,
+    "phase": "idle"
+  },
+  {
+    "question": "Write Call Alex in the New task field.",
+    "caption": null,
+    "action": "WRITE|100|250|Call Alex.Add task to call Alex",
+    "execution": "No matching control at this position",
+    "ends": 1,
+    "phase": "idle"
+  },
+  {
+    "question": "Click the first task on the checklist.",
+    "caption": null,
+    "action": "CLICK|107|23",
+    "execution": "No matching control at this position",
+    "ends": 1,
+    "phase": "idle"
+  },
+  {
+    "question": "Pin a note saying Call Maya.",
+    "caption": null,
+    "action": "NOTE|Call Maya before publishing.",
+    "execution": "Note pinned",
+    "ends": 1,
+    "phase": "idle"
+  }
+]

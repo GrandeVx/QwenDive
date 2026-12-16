@@ -1,0 +1,23 @@
+<svg id="timing" xmlns="http://www.w3.org/2000/svg" width="1200" height="375" viewBox="0 0 1200 375" role="img" aria-labelledby="title desc">
+  <title id="title">Inside one nominal half-second of the live stream</title>
+  <desc id="desc">Twenty-five 20 ms samples feed five 100 ms acoustic steps. Three image updates are offered in this illustration. The decoder takes one 500 ms decision, subject to compute delay.</desc>
+  <defs>
+    <pattern id="samples" x="290" width="32" height="40" patternUnits="userSpaceOnUse"><path d="M1 0H29V40H1Z" fill="#31af9a"/></pattern>
+    <pattern id="steps" x="290" width="160" height="46" patternUnits="userSpaceOnUse"><path d="M1 0H155V46H1Z" fill="#8debd6"/></pattern>
+    <style>#timing text{font:22px Helvetica,Arial,sans-serif;fill:#e2f5f8}#timing .num{font:20px 'Courier New',monospace;fill:#bed3df}#timing .ink{font-weight:bold;fill:#0c3442}</style>
+  </defs>
+  <rect width="1200" height="375" rx="24" fill="#0b293b"/>
+  <g text-anchor="middle" class="num">
+    <text x="290" y="54" class="num">0</text><text x="450" y="54" class="num">100</text><text x="610" y="54" class="num">200</text><text x="770" y="54" class="num">300</text><text x="930" y="54" class="num">400</text><text x="1090" y="54" class="num">500 ms</text>
+  </g>
+  <path d="M290 68V314M450 68V314M610 68V314M770 68V314M930 68V314M1090 68V314" stroke="#518297" stroke-dasharray="4 5"/>
+  <text x="42" y="110">PCM · 20 ms</text><rect x="290" y="87" width="800" height="28" fill="url(#samples)"/>
+  <text x="42" y="170">Speech · 100 ms</text><rect x="290" y="142" width="800" height="40" fill="url(#steps)"/>
+  <g text-anchor="middle"><text x="370" y="170" class="ink">1</text><text x="530" y="170" class="ink">2</text><text x="690" y="170" class="ink">3</text><text x="850" y="170" class="ink">4</text><text x="1010" y="170" class="ink">5</text></g>
+  <text x="42" y="234">Screen · up to 5 Hz</text>
+  <path d="M290 227H1090" stroke="#ffe0a2" stroke-width="2"/>
+  <path d="M290 214l13 13-13 13-13-13zM610 214l13 13-13 13-13-13zM930 214l13 13-13 13-13-13z" fill="#ffe0a2"/>
+  <text x="42" y="298">Decision · 500 ms</text><rect x="290" y="269" width="800" height="41" rx="5" fill="#ffabd0"/>
+  <text x="690" y="297" text-anchor="middle" class="ink">One multimodal unit</text>
+  <text x="42" y="351" class="num">Illustrative input schedule. GPU time, queueing and response generation are additional.</text>
+</svg>

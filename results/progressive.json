@@ -1,0 +1,449 @@
+{
+  "mel": [
+    {
+      "test": "speech",
+      "frames": 600,
+      "slides": 4,
+      "max_error": 0,
+      "p50_p95_ms": [
+        [
+          2.3982,
+          0.1938
+        ],
+        [
+          4.1656,
+          0.9646
+        ]
+      ]
+    },
+    {
+      "test": "impulses",
+      "frames": 600,
+      "slides": 4,
+      "max_error": 1.1920928955078125e-07,
+      "p50_p95_ms": [
+        [
+          2.2725,
+          0.1626
+        ],
+        [
+          3.8978,
+          0.6882
+        ]
+      ]
+    }
+  ],
+  "last_loud_ms": {
+    "first": 6920,
+    "followup": 12800
+  },
+  "motion": {
+    "split": {
+      "block_ms": 500,
+      "responses": {
+        "first": {
+          "first_after_voice_ms": 3224,
+          "text": "Lily Adams",
+          "first_block": 19
+        },
+        "followup": {
+          "first_after_voice_ms": 1745,
+          "text": "Nora Scott",
+          "first_block": 28
+        }
+      },
+      "blocks": 32,
+      "images": 74,
+      "closed": 32,
+      "deferred": 0,
+      "prepared": 0,
+      "refreshes": 0,
+      "audio_tokens": 160,
+      "late": 2,
+      "delay_ms": {
+        "p50": 126,
+        "p95": 537,
+        "p100": 635
+      },
+      "encoder_ms": {
+        "p50": 15.32,
+        "p95": 60.41,
+        "p100": 71.65
+      },
+      "queue_ms": {
+        "p50": 0,
+        "p95": 0,
+        "p100": 3
+      },
+      "final_ms": 125
+    },
+    "progressive-early": {
+      "block_ms": 100,
+      "responses": {
+        "first": {
+          "first_after_voice_ms": 2483,
+          "text": "Lily Adams",
+          "first_block": 87
+        },
+        "followup": null
+      },
+      "blocks": 160,
+      "images": 65,
+      "closed": 32,
+      "deferred": 90,
+      "prepared": 1,
+      "refreshes": 61,
+      "audio_tokens": 160,
+      "late": 26,
+      "delay_ms": {
+        "p50": 183,
+        "p95": 2168,
+        "p100": 2471
+      },
+      "encoder_ms": {
+        "p50": 45.05,
+        "p95": 80.53,
+        "p100": 94.51
+      },
+      "queue_ms": {
+        "p50": 0,
+        "p95": 0,
+        "p100": 1
+      },
+      "final_ms": 108
+    },
+    "progressive": {
+      "block_ms": 100,
+      "responses": {
+        "first": {
+          "first_after_voice_ms": 4302,
+          "text": "Lily Adams",
+          "first_block": 105
+        },
+        "followup": {
+          "first_after_voice_ms": 1918,
+          "text": "Nora Scott",
+          "first_block": 140
+        }
+      },
+      "blocks": 160,
+      "images": 72,
+      "closed": 32,
+      "deferred": 76,
+      "prepared": 1,
+      "refreshes": 73,
+      "audio_tokens": 160,
+      "late": 9,
+      "delay_ms": {
+        "p50": 178,
+        "p95": 511,
+        "p100": 716
+      },
+      "encoder_ms": {
+        "p50": 47.24,
+        "p95": 80.77,
+        "p100": 84.83
+      },
+      "queue_ms": {
+        "p50": 0,
+        "p95": 0,
+        "p100": 4
+      },
+      "final_ms": 105
+    }
+  },
+  "serial": {
+    "progressive-early": {
+      "block_ms": 100,
+      "blocks": 600,
+      "matches": 8,
+      "ms": {
+        "p50": 106.8,
+        "p95": 196.84,
+        "p100": 1525.35
+      },
+      "over_budget": 510,
+      "projected_queue_ms": {
+        "p50": 3589.14,
+        "p95": 11779.73,
+        "p100": 12087.38
+      },
+      "audio_tokens": 600,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "projected_first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "Lily AdamsGet the first customer's name from the list.",
+          "ends": 1,
+          "projected_first_ms": 5749,
+          "match": true
+        },
+        "followup": {
+          "text": "Nora ScottFind the last customer's name in the list.",
+          "ends": 1,
+          "projected_first_ms": 6097,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "projected_first_ms": 10963,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "projected_first_ms": 13102,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy BellIdentify the three names in order from top to bottom.",
+          "ends": 1,
+          "projected_first_ms": 13501,
+          "match": true
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "projected_first_ms": 3077,
+          "match": true
+        },
+        "recall": {
+          "text": "The table is hidden",
+          "ends": 0,
+          "projected_first_ms": 9361,
+          "match": false
+        },
+        "replace": {
+          "text": "now. I'llAlex Lake.",
+          "ends": 1,
+          "projected_first_ms": 3516,
+          "match": true
+        }
+      }
+    },
+    "progressive": {
+      "block_ms": 100,
+      "blocks": 600,
+      "matches": 9,
+      "ms": {
+        "p50": 105.3,
+        "p95": 176.71,
+        "p100": 1758.01
+      },
+      "over_budget": 398,
+      "projected_queue_ms": {
+        "p50": 3279.28,
+        "p95": 8721.23,
+        "p100": 8966.6
+      },
+      "audio_tokens": 600,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "projected_first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "projected_first_ms": 6665,
+          "match": true
+        },
+        "followup": {
+          "text": "Nora ScottGet the first and last customer names from a list of three customer accounts.",
+          "ends": 1,
+          "projected_first_ms": 5206,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "projected_first_ms": 7591,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "projected_first_ms": 10888,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake,John West, Amy Bell",
+          "ends": 1,
+          "projected_first_ms": 10813,
+          "match": true
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "projected_first_ms": 3021,
+          "match": true
+        },
+        "recall": {
+          "text": "I'll repeat the name I just read.Repeat the second row name: Simon Page.",
+          "ends": 1,
+          "projected_first_ms": 5814,
+          "match": true
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "projected_first_ms": 7947,
+          "match": true
+        }
+      }
+    }
+  },
+  "conversation": {
+    "progressive": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": false
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "first_ms": 2260,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "first_ms": 2414,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "first_ms": 808,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake,John West,Amy BellFind the last customer name in the current list and read it aloud.",
+          "ends": 1,
+          "first_ms": 884,
+          "match": true
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "first_ms": 982,
+          "match": true
+        },
+        "recall": {
+          "text": "I'll repeat the name I just read.",
+          "ends": 0,
+          "first_ms": 1647,
+          "match": false
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "first_ms": 1925,
+          "match": true
+        }
+      },
+      "matches": 7,
+      "blocks": 600,
+      "images": 60,
+      "deferred": 147,
+      "prepared": 330,
+      "tokens": 600,
+      "delay_ms": {
+        "p50": 118,
+        "p95": 832,
+        "p100": 1915
+      },
+      "stale_text_blocks": 2,
+      "decisions": 120,
+      "unit_rewrites": 67
+    },
+    "split": {
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "first_ms": 3154,
+          "match": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "first_ms": 1750,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "first_ms": 1320,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "first_ms": 1312,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "ends": 1,
+          "first_ms": 1549,
+          "match": true
+        },
+        "one": {
+          "text": "Simon PageGet the name in the second row of the customer accounts list.",
+          "ends": 1,
+          "first_ms": 1403,
+          "match": true
+        },
+        "recall": {
+          "text": "",
+          "ends": 0,
+          "first_ms": null,
+          "match": false
+        },
+        "replace": {
+          "text": "The first name andsurname is Alex Lake.",
+          "ends": 1,
+          "first_ms": 1018,
+          "match": true
+        }
+      },
+      "matches": 8,
+      "blocks": 120,
+      "images": 60,
+      "deferred": 0,
+      "prepared": 0,
+      "tokens": 600,
+      "delay_ms": {
+        "p50": 128,
+        "p95": 732,
+        "p100": 1744
+      },
+      "stale_text_blocks": 0,
+      "decisions": 120,
+      "unit_rewrites": 0
+    }
+  }
+}

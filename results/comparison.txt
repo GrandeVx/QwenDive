@@ -1,0 +1,90 @@
+Round 1 --stream --delta
+flare_requests_completed_total 1833
+flare_cache_reused_tokens_total 2537513
+flare_graph_launches_total{kind="vision"} 1832
+PASS startup absent -> W (route full, frame-to-result 266 ms, inference 243 ms) event-to-result 2159 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route delta, frame-to-result 171 ms, inference 155 ms) event-to-result 189 ms
+PASS  5s absent -> W (route full, frame-to-result 292 ms, inference 276 ms) event-to-result 302 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route delta, frame-to-result 241 ms, inference 224 ms) event-to-result 264 ms
+PASS  9s absent -> W (route full, frame-to-result 272 ms, inference 259 ms) event-to-result 288 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route delta, frame-to-result 253 ms, inference 242 ms) event-to-result 261 ms
+PASS 13s absent -> W (route full, frame-to-result 278 ms, inference 256 ms) event-to-result 298 ms
+7/7 passed, 0 missed
+Round 1 --stream --delta --anchor
+flare_requests_completed_total 1840
+flare_cache_reused_tokens_total 2537513
+flare_graph_launches_total{kind="vision"} 1839
+PASS startup absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 253 ms, inference 232 ms) event-to-result 2144 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 173 ms, inference 157 ms) event-to-result 193 ms
+PASS  5s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 254 ms, inference 241 ms) event-to-result 279 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 156 ms, inference 144 ms) event-to-result 184 ms
+PASS  9s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 260 ms, inference 245 ms) event-to-result 275 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route anchor, cached_tokens 355, prompt_tokens 513, frame-to-result 168 ms, inference 152 ms) event-to-result 186 ms
+PASS 13s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 239 ms, inference 227 ms) event-to-result 262 ms
+7/7 passed, 0 missed
+Round 2 --stream --delta
+flare_requests_completed_total 1847
+flare_cache_reused_tokens_total 2538578
+flare_graph_launches_total{kind="vision"} 1846
+PASS startup absent -> W (route full, frame-to-result 253 ms, inference 232 ms) event-to-result 2124 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route delta, frame-to-result 166 ms, inference 148 ms) event-to-result 184 ms
+PASS  5s absent -> W (route full, frame-to-result 265 ms, inference 243 ms) event-to-result 280 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route delta, frame-to-result 176 ms, inference 151 ms) event-to-result 194 ms
+PASS  9s absent -> W (route full, frame-to-result 255 ms, inference 239 ms) event-to-result 281 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route delta, frame-to-result 154 ms, inference 141 ms) event-to-result 177 ms
+PASS 13s absent -> W (route full, frame-to-result 283 ms, inference 265 ms) event-to-result 299 ms
+7/7 passed, 0 missed
+Round 2 --stream --delta --anchor
+flare_requests_completed_total 1854
+flare_cache_reused_tokens_total 2538578
+flare_graph_launches_total{kind="vision"} 1853
+PASS startup absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 252 ms, inference 228 ms) event-to-result 2159 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 170 ms, inference 158 ms) event-to-result 193 ms
+PASS  5s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 280 ms, inference 245 ms) event-to-result 312 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 160 ms, inference 147 ms) event-to-result 176 ms
+PASS  9s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 274 ms, inference 253 ms) event-to-result 287 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route anchor, cached_tokens 355, prompt_tokens 513, frame-to-result 172 ms, inference 153 ms) event-to-result 194 ms
+PASS 13s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 264 ms, inference 245 ms) event-to-result 285 ms
+7/7 passed, 0 missed
+Round 3 --stream --delta
+flare_requests_completed_total 1861
+flare_cache_reused_tokens_total 2539643
+flare_graph_launches_total{kind="vision"} 1860
+PASS startup absent -> W (route full, frame-to-result 257 ms, inference 238 ms) event-to-result 2129 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route delta, frame-to-result 173 ms, inference 143 ms) event-to-result 201 ms
+PASS  5s absent -> W (route full, frame-to-result 269 ms, inference 244 ms) event-to-result 290 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route delta, frame-to-result 167 ms, inference 145 ms) event-to-result 195 ms
+PASS  9s absent -> W (route full, frame-to-result 261 ms, inference 235 ms) event-to-result 286 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route delta, frame-to-result 182 ms, inference 156 ms) event-to-result 198 ms
+PASS 13s absent -> W (route full, frame-to-result 245 ms, inference 233 ms) event-to-result 255 ms
+7/7 passed, 0 missed
+Round 3 --stream --delta --anchor
+flare_requests_completed_total 1868
+flare_cache_reused_tokens_total 2539643
+flare_graph_launches_total{kind="vision"} 1867
+PASS startup absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 383 ms, inference 363 ms) event-to-result 2242 ms
+PASS  3s visible [667, 742, 933, 876] -> C 801 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 182 ms, inference 152 ms) event-to-result 210 ms
+PASS  5s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 281 ms, inference 256 ms) event-to-result 304 ms
+PASS  7s visible [67, 742, 333, 876] -> C 200 812 (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 176 ms, inference 150 ms) event-to-result 197 ms
+PASS  9s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 287 ms, inference 262 ms) event-to-result 317 ms
+PASS 11s visible [367, 742, 633, 876] -> C 500 812 (route anchor, cached_tokens 355, prompt_tokens 513, frame-to-result 180 ms, inference 153 ms) event-to-result 204 ms
+PASS 13s absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 264 ms, inference 240 ms) event-to-result 276 ms
+7/7 passed, 0 missed
+flare_requests_completed_total 1875
+flare_cache_reused_tokens_total 2540708
+flare_graph_launches_total{kind="vision"} 1874
+Run 1 --stream --delta --anchor --challenge
+flare_requests_completed_total 1875
+flare_cache_reused_tokens_total 2540708
+flare_graph_launches_total{kind="vision"} 1874
+PASS startup event=empty absent -> W (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 257 ms, inference 236 ms) event-to-result 2112 ms
+PASS  3s event=Continuo absent -> W (route anchor, cached_tokens 355, prompt_tokens 508, frame-to-result 178 ms, inference 154 ms) event-to-result 195 ms
+PASS  5s event=relabel-Continua visible [67, 742, 333, 876] -> C 198 814 (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 338 ms, inference 317 ms) event-to-result 363 ms
+PASS  7s event=status-added visible [67, 742, 333, 876] -> C 198 812 (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 314 ms, inference 307 ms) event-to-result 329 ms
+PASS  9s event=moved visible [667, 742, 933, 876] -> C 800 816 (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 340 ms, inference 312 ms) event-to-result 360 ms
+MISS 11s event=Continui absent -> C 802 814 (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 347 ms, inference 323 ms) event-to-result 366 ms
+MISS 13s event=heading-Continua absent -> C 500 822 (route full, cached_tokens 0, prompt_tokens 354, frame-to-result 336 ms, inference 311 ms) event-to-result 354 ms
+5/7 passed, 2 missed
+flare_requests_completed_total 1882
+flare_cache_reused_tokens_total 2541063
+flare_graph_launches_total{kind="vision"} 1881

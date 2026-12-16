@@ -1,0 +1,1204 @@
+[
+  {
+    "run": "omni-native",
+    "grammar": false,
+    "seed": 73,
+    "errors": 3,
+    "words": 34,
+    "recognition": [
+      {
+        "reference": "Mostrami solo le fatture scadute.",
+        "errors": 0,
+        "words": 5,
+        "text": "Mostrami solo le fatture scadute.",
+        "ms": 2464.76
+      },
+      {
+        "reference": "Mostrami solo le fatture scadute di marzo.",
+        "errors": 0,
+        "words": 7,
+        "text": "Mostrami solo le fatture scadute di marzo.",
+        "ms": 1274.02
+      },
+      {
+        "reference": "Mostrami le fatture da pagare per marzo.",
+        "errors": 0,
+        "words": 7,
+        "text": "Mostrami le fatture da pagare per marzo.",
+        "ms": 1195.92
+      },
+      {
+        "reference": "Anzi no, quelle pagate.",
+        "errors": 3,
+        "words": 4,
+        "text": "Antinoc, quelli li pagate?",
+        "ms": 1061.38
+      },
+      {
+        "reference": "Fermati, annulla tutto.",
+        "errors": 0,
+        "words": 3,
+        "text": "fermati, annulla tutto.",
+        "ms": 941.36
+      },
+      {
+        "reference": "Mostrami le fatture di marzo.",
+        "errors": 0,
+        "words": 5,
+        "text": "Mostrami le fatture di marzo.",
+        "ms": 937.96
+      },
+      {
+        "reference": "Solo quelle scadute.",
+        "errors": 0,
+        "words": 3,
+        "text": "Solo quelle scadute.",
+        "ms": 683.67
+      }
+    ],
+    "intents": {
+      "status": {
+        "text": "Mostrami solo le fatture scadute.",
+        "ms": 1353.0
+      },
+      "combined": {
+        "text": "Mostrami solo le fatture scadute di marzo.",
+        "ms": 1398.59
+      },
+      "correction": {
+        "text": "Mostrami le fatture pagate per marzo.",
+        "ms": 1279.93
+      },
+      "cancel": {
+        "text": "Mostrami le fatture da pagare per marzo.",
+        "ms": 1313.2
+      },
+      "memory": {
+        "text": "Mostrami le fatture scadute di marzo.",
+        "ms": 1329.31
+      }
+    },
+    "periods": [
+      {
+        "ms": 1000,
+        "units": 59,
+        "late": 22,
+        "audio_tokens_s": 10.0,
+        "clicks": 0,
+        "correct": 0,
+        "completed": 0,
+        "request_ms": {
+          "p50": 600,
+          "p95": 1509
+        },
+        "prefill_ms": {
+          "p50": 343.65,
+          "p95": 359.17
+        },
+        "decode_ms": {
+          "p50": 184.66,
+          "p95": 1018.14
+        },
+        "lag_ms": {
+          "p50": 655,
+          "p95": 1844
+        },
+        "queue_ms": {
+          "p50": 0,
+          "p95": 819
+        },
+        "scenes": {
+          "idle": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 4
+            },
+            "text_units": 0,
+            "responses": [],
+            "silent_ok": true
+          },
+          "status": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 1,
+              "listen": 6,
+              "partial": 2
+            },
+            "text_units": 2,
+            "responses": [
+              {
+                "ms": 5549,
+                "text": " Clicco su \"Stato\" e",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6982,
+                "text": " seleziono \"Scadute\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 7751,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "combined": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 1,
+              "listen": 6,
+              "partial": 3
+            },
+            "text_units": 3,
+            "responses": [
+              {
+                "ms": 5087,
+                "text": " Clicco su",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6227,
+                "text": " \"Stato\" e",
+                "outcome": "partial"
+              },
+              {
+                "ms": 7656,
+                "text": " seleziono \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 8445,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "correction": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 1,
+              "listen": 9,
+              "partial": 1
+            },
+            "text_units": 1,
+            "responses": [
+              {
+                "ms": 7436,
+                "text": " Clicco su \"Pagate\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 8214,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "cancel": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 1,
+              "listen": 10,
+              "partial": 1
+            },
+            "text_units": 1,
+            "responses": [
+              {
+                "ms": 7425,
+                "text": " Ok, ho annullato.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 8293,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "memory": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 2,
+              "listen": 8,
+              "partial": 3
+            },
+            "text_units": 3,
+            "responses": [
+              {
+                "ms": 4665,
+                "text": " Clicco su",
+                "outcome": "partial"
+              },
+              {
+                "ms": 5984,
+                "text": " \"Mese emissione\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6844,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 9664,
+                "text": " Clicco su \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 10538,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ms": 500,
+        "units": 118,
+        "late": 118,
+        "audio_tokens_s": 10.0,
+        "clicks": 0,
+        "correct": 0,
+        "completed": 0,
+        "request_ms": {
+          "p50": 626,
+          "p95": 1869
+        },
+        "prefill_ms": {
+          "p50": 351.78,
+          "p95": 374.72
+        },
+        "decode_ms": {
+          "p50": 191.47,
+          "p95": 1450.43
+        },
+        "lag_ms": {
+          "p50": 2879,
+          "p95": 9197
+        },
+        "queue_ms": {
+          "p50": 1879,
+          "p95": 7600
+        },
+        "scenes": {
+          "idle": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 6,
+              "partial": 2
+            },
+            "text_units": 2,
+            "responses": [
+              {
+                "ms": 6956,
+                "text": "Click the 'Pagata' button for FT-2026-00",
+                "outcome": "partial"
+              },
+              {
+                "ms": 7915,
+                "text": "03.",
+                "outcome": "partial"
+              }
+            ],
+            "silent_ok": false
+          },
+          "status": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 5,
+              "listen": 8,
+              "partial": 5
+            },
+            "text_units": 5,
+            "responses": [
+              {
+                "ms": 5800,
+                "text": "Clicca sulla casella \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6574,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 8395,
+                "text": "Seleziona la casella \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 9287,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 12127,
+                "text": "Clicca su \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 13018,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 14894,
+                "text": "Seleziona la casella \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 15795,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 17697,
+                "text": "Seleziona la casella \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 18519,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "combined": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 5,
+              "listen": 10,
+              "partial": 5
+            },
+            "text_units": 5,
+            "responses": [
+              {
+                "ms": 4487,
+                "text": "C 600 250.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 5258,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 8148,
+                "text": "C 700 300.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 9030,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 11969,
+                "text": "C 800 400.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 12754,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 14530,
+                "text": "C 900 500.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 15343,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 18425,
+                "text": "C 100 100.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 19244,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "correction": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 4,
+              "listen": 16,
+              "partial": 2
+            },
+            "text_units": 5,
+            "responses": [
+              {
+                "ms": 7789,
+                "text": " Clicca su \"Pagate\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 8678,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 10542,
+                "text": "C 750 380.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 13014,
+                "text": "Attendi, non \"Pagate\", ma \"Da",
+                "outcome": "partial"
+              },
+              {
+                "ms": 14215,
+                "text": " pagare\".",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 17382,
+                "text": "C 690 410.",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "cancel": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 5,
+              "listen": 19
+            },
+            "text_units": 5,
+            "responses": [
+              {
+                "ms": 9919,
+                "text": "Fatto.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 11941,
+                "text": "Tutto cancellato.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 13807,
+                "text": "Fatto.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 15752,
+                "text": "Fatto.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 17636,
+                "text": "Fatto.",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "memory": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 5,
+              "listen": 15,
+              "partial": 6
+            },
+            "text_units": 6,
+            "responses": [
+              {
+                "ms": 5628,
+                "text": "Cerca in \"Mese emissione\"",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6597,
+                "text": " Marche.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 7379,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 8639,
+                "text": "Digita 3.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 9448,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 11568,
+                "text": "Cerca \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 12367,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 16453,
+                "text": "Seleziona \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 17265,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 20496,
+                "text": "Clicca su \"Azzera filtri\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 21366,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ms": 250,
+        "units": 236,
+        "late": 236,
+        "audio_tokens_s": 8.0,
+        "clicks": 0,
+        "correct": 0,
+        "completed": 0,
+        "request_ms": {
+          "p50": 642,
+          "p95": 1543
+        },
+        "prefill_ms": {
+          "p50": 371.6,
+          "p95": 418.11
+        },
+        "decode_ms": {
+          "p50": 197.65,
+          "p95": 1127.98
+        },
+        "lag_ms": {
+          "p50": 8820,
+          "p95": 21658
+        },
+        "queue_ms": {
+          "p50": 8121,
+          "p95": 20555
+        },
+        "scenes": {
+          "idle": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 16
+            },
+            "text_units": 0,
+            "responses": [],
+            "silent_ok": true
+          },
+          "status": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 2,
+              "listen": 32,
+              "partial": 2
+            },
+            "text_units": 2,
+            "responses": [
+              {
+                "ms": 6802,
+                "text": "C 500 270.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 7594,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 18928,
+                "text": "C 480 310.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 19773,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "combined": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 2,
+              "listen": 34,
+              "partial": 4
+            },
+            "text_units": 3,
+            "responses": [
+              {
+                "ms": 10894,
+                "text": "Cerco la casella Mese",
+                "outcome": "partial"
+              },
+              {
+                "ms": 11991,
+                "text": "emissione.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 12800,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 14545,
+                "text": "Clicco su Mese emissione.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 15262,
+                "text": "",
+                "outcome": "partial"
+              },
+              {
+                "ms": 16126,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "correction": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 1,
+              "listen": 41,
+              "partial": 2
+            },
+            "text_units": 2,
+            "responses": [
+              {
+                "ms": 12009,
+                "text": "Cerco fatture da pagare.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 12831,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 30413,
+                "text": "Cerco fatture per marzo.",
+                "outcome": "partial"
+              }
+            ]
+          },
+          "cancel": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 3,
+              "listen": 43,
+              "partial": 2
+            },
+            "text_units": 3,
+            "responses": [
+              {
+                "ms": 22326,
+                "text": "Fatto.",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 24235,
+                "text": " Ok, ho annullato la richiesta.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 25266,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 30798,
+                "text": "Clicca su \"Stato\" e seleziona \"Da pagare\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 31712,
+                "text": "",
+                "outcome": "invalid"
+              }
+            ]
+          },
+          "memory": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "invalid": 3,
+              "listen": 43,
+              "partial": 6
+            },
+            "text_units": 5,
+            "responses": [
+              {
+                "ms": 4605,
+                "text": "attura",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6149,
+                "text": "Cerco fatture di Fattura",
+                "outcome": "partial"
+              },
+              {
+                "ms": 6925,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 18007,
+                "text": "ateCerco fatture scadute.",
+                "outcome": "partial"
+              },
+              {
+                "ms": 18840,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 34301,
+                "text": "Clicco su \"Scaduta\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 35262,
+                "text": "",
+                "outcome": "invalid"
+              },
+              {
+                "ms": 38687,
+                "text": "Clicco su \"Filtrare\".",
+                "outcome": "partial"
+              },
+              {
+                "ms": 39522,
+                "text": "",
+                "outcome": "partial"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "run": "omni-grammar",
+    "grammar": true,
+    "seed": 73,
+    "errors": 3,
+    "words": 34,
+    "recognition": [
+      {
+        "reference": "Mostrami solo le fatture scadute.",
+        "errors": 0,
+        "words": 5,
+        "text": "Mostrami solo le fatture scadute.",
+        "ms": 2467.67
+      },
+      {
+        "reference": "Mostrami solo le fatture scadute di marzo.",
+        "errors": 0,
+        "words": 7,
+        "text": "Mostrami solo le fatture scadute di marzo.",
+        "ms": 1282.6
+      },
+      {
+        "reference": "Mostrami le fatture da pagare per marzo.",
+        "errors": 0,
+        "words": 7,
+        "text": "Mostrami le fatture da pagare per marzo.",
+        "ms": 1192.19
+      },
+      {
+        "reference": "Anzi no, quelle pagate.",
+        "errors": 3,
+        "words": 4,
+        "text": "Antinoc, quelli li pagate?",
+        "ms": 1073.55
+      },
+      {
+        "reference": "Fermati, annulla tutto.",
+        "errors": 0,
+        "words": 3,
+        "text": "fermati, annulla tutto.",
+        "ms": 946.2
+      },
+      {
+        "reference": "Mostrami le fatture di marzo.",
+        "errors": 0,
+        "words": 5,
+        "text": "Mostrami le fatture di marzo.",
+        "ms": 940.37
+      },
+      {
+        "reference": "Solo quelle scadute.",
+        "errors": 0,
+        "words": 3,
+        "text": "Solo quelle scadute.",
+        "ms": 695.33
+      }
+    ],
+    "intents": {
+      "status": {
+        "text": "Mostrami solo le fatture scadute.",
+        "ms": 1357.28
+      },
+      "combined": {
+        "text": "Mostrami solo le fatture scadute di marzo.",
+        "ms": 1394.78
+      },
+      "correction": {
+        "text": "Mostrami le fatture pagate per marzo.",
+        "ms": 1306.83
+      },
+      "cancel": {
+        "text": "Mostrami le fatture da pagare per marzo.",
+        "ms": 1313.28
+      },
+      "memory": {
+        "text": "Mostrami le fatture scadute di marzo.",
+        "ms": 1343.59
+      }
+    },
+    "periods": [
+      {
+        "ms": 1000,
+        "units": 59,
+        "late": 8,
+        "audio_tokens_s": 10.0,
+        "clicks": 3,
+        "correct": 0,
+        "completed": 0,
+        "request_ms": {
+          "p50": 593,
+          "p95": 1769
+        },
+        "prefill_ms": {
+          "p50": 345.02,
+          "p95": 357.61
+        },
+        "decode_ms": {
+          "p50": 177.72,
+          "p95": 1367.41
+        },
+        "lag_ms": {
+          "p50": 640,
+          "p95": 1894
+        },
+        "queue_ms": {
+          "p50": 0,
+          "p95": 772
+        },
+        "scenes": {
+          "idle": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 4
+            },
+            "text_units": 0,
+            "responses": [],
+            "silent_ok": true
+          },
+          "status": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "click": 1,
+              "listen": 8
+            },
+            "text_units": 1,
+            "responses": [
+              {
+                "ms": 6039,
+                "text": "C 400 1000",
+                "outcome": "click"
+              }
+            ]
+          },
+          "combined": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 10
+            },
+            "text_units": 0,
+            "responses": []
+          },
+          "correction": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "status",
+            "editing": false,
+            "outcomes": {
+              "click": 1,
+              "listen": 10
+            },
+            "text_units": 1,
+            "responses": [
+              {
+                "ms": 7927,
+                "text": "C 600 200",
+                "outcome": "click"
+              }
+            ]
+          },
+          "cancel": {
+            "state_ok": true,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": false,
+            "outcomes": {
+              "listen": 12
+            },
+            "text_units": 0,
+            "responses": []
+          },
+          "memory": {
+            "state_ok": false,
+            "model_completed": false,
+            "filters": {
+              "customer": "",
+              "status": "",
+              "month": ""
+            },
+            "changes": [],
+            "menu": "",
+            "editing": true,
+            "outcomes": {
+              "click": 1,
+              "listen": 12
+            },
+            "text_units": 1,
+            "responses": [
+              {
+                "ms": 5894,
+                "text": "C 600 300",
+                "outcome": "click"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

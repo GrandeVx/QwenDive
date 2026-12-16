@@ -1,0 +1,268 @@
+{
+  "profiles": [
+    {
+      "mode": "dynamic",
+      "prefix_turns": 1,
+      "wall_ms": 611.429,
+      "result": {
+        "text": "Olivia Green.",
+        "listen": false,
+        "end": false,
+        "audio_tokens": 10,
+        "image_tokens": 64,
+        "output_tokens": 4,
+        "prefill_ms": 111.83,
+        "decode_ms": 496.12,
+        "gpu_wall_ms": 607.95,
+        "context_tokens": 810,
+        "attention": "venus_gqa",
+        "vision_hit": true,
+        "forwards": 7,
+        "evicted_tokens": 0
+      },
+      "activities": 15625,
+      "active_ms": 583.978,
+      "peak_mib": 17549,
+      "top_device_us": [
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6",
+          287923
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7",
+          113544
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1",
+          56677
+        ],
+        [
+          "nvjet_sm121_tst_mma_64x40x128_3_16x40x128_tmaAB_alignCD4_bz_TNNN",
+          37569
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1",
+          34342
+        ],
+        [
+          "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, ",
+          7110
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()",
+          5175
+        ],
+        [
+          "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16,",
+          5081
+        ],
+        [
+          "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(a",
+          4105
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, ",
+          3995
+        ]
+      ],
+      "ops_us": {
+        "aten::copy_": 9418,
+        "aten::cat": 9211,
+        "aten::bmm": 0,
+        "aten::mm": 531979
+      }
+    },
+    {
+      "mode": "fixed",
+      "prefix_turns": 1,
+      "wall_ms": 602.629,
+      "result": {
+        "text": "Olivia Green.",
+        "listen": false,
+        "end": false,
+        "audio_tokens": 10,
+        "image_tokens": 64,
+        "output_tokens": 4,
+        "prefill_ms": 107.7,
+        "decode_ms": 491.5,
+        "gpu_wall_ms": 599.2,
+        "context_tokens": 810,
+        "attention": "flash_kv",
+        "vision_hit": true,
+        "forwards": 7,
+        "evicted_tokens": 0,
+        "graph_replays": 0,
+        "capture_ms": 0
+      },
+      "activities": 14839,
+      "active_ms": 571.237,
+      "peak_mib": 18572,
+      "top_device_us": [
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6",
+          287905
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7",
+          113362
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1",
+          56840
+        ],
+        [
+          "nvjet_sm121_tst_mma_64x40x128_3_16x40x128_tmaAB_alignCD4_bz_TNNN",
+          36935
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1",
+          33718
+        ],
+        [
+          "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, ",
+          5368
+        ],
+        [
+          "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, ",
+          4198
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, ",
+          4108
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2",
+          2973
+        ],
+        [
+          "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()",
+          2830
+        ]
+      ],
+      "ops_us": {
+        "aten::copy_": 4737,
+        "aten::cat": 1847,
+        "aten::bmm": 0,
+        "aten::mm": 530845
+      }
+    },
+    {
+      "mode": "graphs",
+      "prefix_turns": 1,
+      "wall_ms": 598.912,
+      "result": {
+        "text": "Olivia Green.",
+        "listen": false,
+        "end": false,
+        "audio_tokens": 10,
+        "image_tokens": 64,
+        "output_tokens": 4,
+        "prefill_ms": 103.6,
+        "decode_ms": 491.88,
+        "gpu_wall_ms": 595.48,
+        "context_tokens": 810,
+        "attention": "flash_kv",
+        "vision_hit": true,
+        "forwards": 7,
+        "evicted_tokens": 0,
+        "graph_replays": 32,
+        "capture_ms": 534.5
+      },
+      "activities": 14846,
+      "active_ms": 569.623,
+      "peak_mib": 18666,
+      "top_device_us": [
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6",
+          289678
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7",
+          114594
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1",
+          55186
+        ],
+        [
+          "nvjet_sm121_tst_mma_64x40x128_3_16x40x128_tmaAB_alignCD4_bz_TNNN",
+          37064
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1",
+          33879
+        ],
+        [
+          "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, ",
+          5350
+        ],
+        [
+          "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, ",
+          3957
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, ",
+          3725
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2",
+          2836
+        ],
+        [
+          "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()",
+          2584
+        ]
+      ],
+      "ops_us": {
+        "aten::copy_": 554,
+        "aten::cat": 348,
+        "aten::bmm": 0,
+        "aten::mm": 390
+      }
+    }
+  ],
+  "fp8": [
+    {
+      "projection": "gate_proj",
+      "tokens": 1,
+      "bf16_us": 545.21,
+      "fp8_us": 451.85,
+      "relative_l2": 0.0384
+    },
+    {
+      "projection": "gate_proj",
+      "tokens": 2,
+      "bf16_us": 401.45,
+      "fp8_us": 224.9,
+      "relative_l2": 0.03783
+    },
+    {
+      "projection": "gate_proj",
+      "tokens": 77,
+      "bf16_us": 460.64,
+      "fp8_us": 293.07,
+      "relative_l2": 0.03766
+    },
+    {
+      "projection": "down_proj",
+      "tokens": 1,
+      "bf16_us": 418.97,
+      "fp8_us": 236.87,
+      "relative_l2": 0.03694
+    },
+    {
+      "projection": "down_proj",
+      "tokens": 2,
+      "bf16_us": 408.0,
+      "fp8_us": 235.38,
+      "relative_l2": 0.03721
+    },
+    {
+      "projection": "down_proj",
+      "tokens": 77,
+      "bf16_us": 449.8,
+      "fp8_us": 321.76,
+      "relative_l2": 0.03735
+    }
+  ]
+}

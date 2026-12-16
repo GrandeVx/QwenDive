@@ -1,0 +1,1694 @@
+[
+  {
+    "seed": 3020233804,
+    "mode": "image",
+    "namespace": 27386503,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 382,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 88,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 96,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 93,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 92,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 93,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 94,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 92,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 92,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 93,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1051,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 423,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1660
+  },
+  {
+    "seed": 3020233804,
+    "mode": "extra",
+    "namespace": 27386504,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 359,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 86,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1054,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 88,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 51,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1057,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 85,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 37,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1059,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 91,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 37,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1061,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 86,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 49,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1063,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 51,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1068,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1066,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 54,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1070,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 56,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1073,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 55,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1071,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 91,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 36,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1072,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 50,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 48,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1072,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 403,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 2191
+  },
+  {
+    "seed": 3020233806,
+    "mode": "extra",
+    "namespace": 27386505,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 385,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 85,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 38,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1054,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 51,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1057,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 85,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 37,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1059,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 38,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1061,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 88,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 50,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1063,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 52,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1068,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 87,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 48,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1066,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 54,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1070,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 57,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1073,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 55,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1071,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 86,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 36,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1072,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 50,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 86,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 53,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 88,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1072,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 404,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 2222
+  },
+  {
+    "seed": 3020233806,
+    "mode": "image",
+    "namespace": 27386506,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 352,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 75,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 80,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 79,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 80,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 80,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 89,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1051,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 389,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1498
+  },
+  {
+    "seed": 3020233808,
+    "mode": "image",
+    "namespace": 27386507,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 367,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 80,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 86,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 85,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 90,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1051,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 404,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1529
+  },
+  {
+    "seed": 3020233808,
+    "mode": "extra",
+    "namespace": 27386508,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 350,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 76,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1054,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 41,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1057,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 78,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 36,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1059,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 38,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1061,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 79,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1063,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 78,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 41,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1068,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1066,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 45,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1070,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 46,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1073,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 48,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1071,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 34,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1072,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 78,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 40,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 79,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1072,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 389,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1979
+  },
+  {
+    "seed": 3020233810,
+    "mode": "extra",
+    "namespace": 27386509,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 375,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 75,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1054,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 76,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 42,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1057,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 75,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 37,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1059,
+        "cached": 1057,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 76,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 40,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1061,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 41,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1063,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 40,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1068,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1066,
+        "cached": 1063,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 79,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 46,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1070,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 47,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1073,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 44,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1071,
+        "cached": 1059,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 75,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 36,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1072,
+        "cached": 1071,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 40,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 77,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "checkpoint",
+        "ms": 39,
+        "vision": 0,
+        "prefill": true,
+        "prompt": 1077,
+        "cached": 1072,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 78,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1072,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 414,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1991
+  },
+  {
+    "seed": 3020233810,
+    "mode": "image",
+    "namespace": 27386510,
+    "requests": [
+      {
+        "kind": "image",
+        "ms": 352,
+        "vision": 1,
+        "prefill": true,
+        "prompt": 1051,
+        "cached": 13,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 76,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1076,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 76,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1081,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 80,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1083,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 85,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1085,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1087,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1092,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1090,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 81,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1094,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1097,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1095,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 82,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1096,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "partial",
+        "ms": 84,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1101,
+        "cached": 1051,
+        "visual": 805
+      },
+      {
+        "kind": "final",
+        "ms": 83,
+        "vision": 0,
+        "reply": "W",
+        "prompt": 1102,
+        "cached": 1051,
+        "visual": 805
+      }
+    ],
+    "changed": {
+      "kind": "changed",
+      "ms": 397,
+      "vision": 1,
+      "reply": "W",
+      "prompt": 1102,
+      "cached": 13,
+      "visual": 805
+    },
+    "vision": 1,
+    "total_ms": 1492
+  }
+]

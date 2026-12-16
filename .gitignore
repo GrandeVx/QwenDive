@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.jsonl
+/results/web/*
+.DS_Store
+.omni-host
+.env
+.env.*
+*.wav
+*.log
+*.safetensors

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>QwenDive · Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eff2;color:#132d3b;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:28px 32px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.7px}.brand:before{content:"";display:inline-block;width:14px;height:14px;border:4px solid #007979;border-radius:60% 40% 60% 40%;margin-right:8px;vertical-align:-3px}
+small,.hint{color:#48616b;font-size:14px}button,input{font:inherit;border:1px solid #b8cacf;border-radius:8px;padding:10px 15px;background:white;color:inherit}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#007979}button:disabled{opacity:.55;cursor:default}
+.primary{background:#00736f;color:white;border-color:#00736f}button:focus-visible,input:focus{outline:3px solid #ec3778;outline-offset:2px}
+.world{background:white;border-radius:17px;margin:20px 0 16px;box-shadow:0 6px 15px #1a405511;overflow:hidden}
+.cover{background:#12384b;position:relative;isolation:isolate;color:white;padding:28px 32px}
+.cover svg{position:absolute;z-index:-1;right:0;top:0;width:58%;height:100%}h1{font-size:clamp(28px,5vw,41px);line-height:1.1;margin:0 0 8px;letter-spacing:-1.6px}
+.cover p{margin:0;color:#beebe0;font-weight:550}.columns{display:grid;grid-template-columns:1.7fr 1fr}
+section,aside{padding:24px 30px}aside{background:#f6fafb;border-left:1px solid #e6eef1}h2{font-size:18px;margin:0 0 10px}
+#tasks{padding:0;margin:0 0 18px;list-style:none;max-height:185px;overflow:auto}
+li{border-bottom:1px solid #e4ecf0}li button{border:0;background:transparent;padding:12px 0;display:flex;align-items:center;gap:12px;text-align:left;width:100%;font-weight:500;overflow-wrap:anywhere}
+li button:before{content:"";border:2px solid #9bb3bc;width:17px;height:17px;flex:none;border-radius:50%}li button[aria-pressed=true]{color:#537078;text-decoration:line-through}li button[aria-pressed=true]:before{background:#00736f;border-color:#00736f;box-shadow:inset 0 0 0 3px #fff}
+li button:hover{color:#00736f}form{display:flex;gap:10px}input{min-width:0;flex:1}
+#note{padding:16px;background:#fff0aa;min-height:110px;box-shadow:0 4px 0 #f1e4a8;color:#4f4321;overflow-wrap:anywhere;margin:12px 0 18px}
+#clear{font-size:14px;background:none;border:none;padding:0;text-decoration:underline}
+#console{padding-top:10px}#log{margin:12px 0;font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#8f1148}
+#marker{pointer-events:none;position:fixed;z-index:5;transform:translate(-50%,-50%);border-radius:50%;width:36px;height:36px;border:3px solid #ee2869;box-shadow:0 0 0 2px white,0 0 0 9px #ee286933}
+#marker:after{content:"Dive";position:absolute;top:30px;left:25px;padding:3px 11px;background:#b61052;border-radius:12px;color:white;font-size:13px;font-weight:bold}
+body.live #console,body.live #marker{display:none}.live main{padding:18px 24px}.live .world{margin:12px 0}
+@media(max-width:670px){main{padding:16px}.columns{display:block}section,aside,.cover{padding:20px}.cover svg{opacity:.4}form{flex-wrap:wrap}.hint{max-width:25em}input{width:100%;flex-basis:160px}#note{min-height:66px}}
+</style>
+<main>
+<header><span class="brand">QwenDive Studio</span><small>Fictional workspace · Changes stay here</small></header>
+<div class="world">
+<div class="cover">
+<svg viewBox="0 0 490 142" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="380" cy="50" r="32" fill="#ffd691"/><path d="M10 144L165 58 242 98 296 55 360 81 451 40 515 79V144" fill="#477783"/>
+<path d="M60 146L213 95 276 111 401 77 512 112V146" fill="#359e99"/>
+<path d="M0 144Q85 95 223 122T500 110V144" fill="#86d5c7"/>
+<path d="M320 99V49L286 99ZM325 99V60L345 99ZM284 105H350L340 114H293Z" fill="#fffdf3"/>
+</svg>
+<h1>Harbor Journal</h1><p>742 subscribers</p>
+</div>
+<div class="columns">
+<section><div class="line"><h2>Publishing checklist</h2><small id="count"></small></div>
+<ul id="tasks"></ul>
+<form id="new"><input id="task" maxlength="96" placeholder="New task" aria-label="New task" autocomplete="off"><button id="add" class="primary">Add task</button></form>
+</section>
+<aside><h2>Desk note</h2><div id="note">Review the tide chart.</div><button id="clear">Clear note</button></aside>
+</div>
+</div>
+<footer><span id="status" role="status">Ready</span><button id="reset">Reset workspace</button></footer>
+<div id="console">
+<div class="line"><h2>Offline replay</h2><button class="primary" id="run">Play demo</button></div>
+<p class="hint">A scripted tour with no model or microphone. Try the controls yourself, or send an action below. Coordinates run from 0 to 1000 from the top left.</p>
+<form id="manual"><input id="command" aria-label="Action" value="NOTE|Meet the editor at noon" maxlength="180"><button>Send action</button></form>
+<div id="log" role="status">POINT · CLICK · WRITE · NOTE · ERASE</div>
+</div>
+</main><div id="marker" hidden></div>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const live = new URLSearchParams(location.search).has('run')
+document.body.classList.toggle('live',live)
+let tour=0, timer
+const statusText = s => $('status').textContent=s
+function count(){
+  $('count').textContent=document.querySelectorAll('#tasks [aria-pressed=true]').length+' of '+$('tasks').children.length+' done'
+}
+function add(text) {
+  const li=document.createElement('li'), button=document.createElement('button')
+  button.textContent=text
+  button.setAttribute('aria-pressed','false')
+  button.onclick=()=>{button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));count();statusText('Task updated')}
+  li.append(button);$('tasks').append(li);count()
+}
+function reset(){
+  tour++;$('run').disabled=false;$('marker').hidden=true
+  $('tasks').replaceChildren()
+  ;['Review the cover photo','Check the tide chart','Send the newsletter'].forEach(add)
+  $('note').textContent='Review the tide chart.'
+  $('task').value='';statusText('Ready')
+}
+$('reset').onclick=reset
+$('clear').onclick=()=>{$('note').textContent='';statusText('Note cleared')}
+$('new').onsubmit=e=>{
+  e.preventDefault()
+  const text=$('task').value.trim()
+  if(!text){statusText('Enter a task first');return}
+  add(text);$('task').value='';statusText('Task added')
+  $('tasks').scrollTop=$('tasks').scrollHeight
+}
+window.snapshot=()=>({draft:$('task').value,note:$('note').textContent,tasks:[...$('tasks').children].map(li=>li.textContent)})
+function applyAction(action){
+  const [kind,a,b,...tail]=action.split('|')
+  if(kind==='NOTE' && action.slice(5).trim() && action.slice(5).length<=120){
+    $('note').textContent=action.slice(5);statusText('Note pinned');return true
+  }
+  if(action==='ERASE'){$('clear').click();return true}
+  if(!['POINT','CLICK','WRITE'].includes(kind)||![a,b].every(v=>/^\d{1,4}$/.test(v)&&+v<=1000))return false
+  if(kind!=='WRITE'&&tail.length)return false
+  const x=Math.min(innerWidth-1,+a*innerWidth/1000),y=Math.min(innerHeight-1,+b*innerHeight/1000)
+  const target=document.elementFromPoint(x,y)
+  if(!live){
+    const dot=$('marker');dot.hidden=false;dot.style.left=x+'px';dot.style.top=y+'px'
+    clearTimeout(timer);timer=setTimeout(()=>dot.hidden=true,2400)
+  }
+  if(kind==='POINT')return true
+  if(kind==='CLICK'){
+    const button=target?.closest('button')
+    if(button&&button.closest('main')&&!button.closest('#console')){button.click();return true}
+    if(target===$('task')){target.focus();return true}
+  }
+  if(kind==='WRITE'&&target===$('task')&&tail.length&&tail.join('|').length<=96){
+    target.value=tail.join('|');statusText('Draft updated');return true
+  }
+  return false
+}
+function send(command){$('log').textContent=(applyAction(command)?'Applied   ':'Missed   ')+command}
+$('manual').onsubmit=e=>{e.preventDefault();send($('command').value)}
+$('run').onclick=async()=>{
+  reset();const id=tour;$('run').disabled=true
+  for(const [kind,target,body] of [['POINT','task'],['WRITE','task','Call the photographer'],['CLICK','add'],['NOTE',null,'Photo review at noon']]){
+    if(tour!==id)return
+    if(target){
+      const el=$(target);el.scrollIntoView({block:'nearest'})
+      const r=el.getBoundingClientRect()
+      send([kind,Math.round((r.x+r.width/2)*1000/innerWidth),Math.round((r.y+r.height/2)*1000/innerHeight),body].filter(v=>v!==undefined).join('|'))
+    } else send(kind+'|'+body)
+    await new Promise(resolve=>setTimeout(resolve,1300))
+  }
+  if(tour===id)$('run').disabled=false
+}
+reset()
+</script>
+</html>

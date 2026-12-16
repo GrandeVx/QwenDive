@@ -1,0 +1,1679 @@
+{
+  "corrections": [
+    {
+      "gap_ms": 200,
+      "images": 1,
+      "early": false,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": ""
+        },
+        "matches": 12,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        5450
+      ],
+      "clicks_ms": [
+        6082,
+        7545
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 3,
+      "stale": 1,
+      "predicted": 8,
+      "cache_hits": 7,
+      "cached_tokens": [
+        0,
+        13,
+        13,
+        13,
+        13,
+        13,
+        256,
+        256
+      ],
+      "median_backend_ms": 381.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 8088
+    },
+    {
+      "gap_ms": 200,
+      "images": 3,
+      "early": false,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": ""
+        },
+        "matches": 12,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        5443
+      ],
+      "clicks_ms": [
+        6106,
+        6860
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 3,
+      "stale": 0,
+      "predicted": 8,
+      "cache_hits": 8,
+      "cached_tokens": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        1061,
+        1910
+      ],
+      "median_backend_ms": 381.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 7378
+    },
+    {
+      "gap_ms": 200,
+      "images": 6,
+      "early": false,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "limit"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "",
+          "month": "2026-01"
+        },
+        "matches": 12,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        5443
+      ],
+      "clicks_ms": [
+        6154,
+        10865,
+        11681,
+        12563
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 3,
+      "stale": 1,
+      "predicted": 14,
+      "cache_hits": 14,
+      "cached_tokens": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        1064,
+        1064,
+        1064,
+        1064,
+        1064,
+        1064,
+        1064,
+        1918,
+        2770
+      ],
+      "median_backend_ms": 353.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 12563
+    },
+    {
+      "gap_ms": 2400,
+      "images": 3,
+      "early": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "interrupted",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3411,
+        7606
+      ],
+      "clicks_ms": [
+        4090,
+        4852,
+        7668,
+        8966,
+        10319,
+        11912
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 3,
+      "stale": 0,
+      "predicted": 11,
+      "cache_hits": 11,
+      "cached_tokens": [
+        13,
+        13,
+        13,
+        13,
+        1054,
+        1903,
+        1903,
+        196,
+        196,
+        196,
+        196
+      ],
+      "median_backend_ms": 541,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 13041
+    },
+    {
+      "gap_ms": 2400,
+      "images": 6,
+      "early": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "interrupted",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3451,
+        7609
+      ],
+      "clicks_ms": [
+        4026,
+        4769,
+        7645,
+        8401,
+        9206,
+        10048
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 2,
+      "stale": 1,
+      "predicted": 11,
+      "cache_hits": 11,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        1054,
+        1903,
+        1903,
+        2759,
+        3617,
+        4468,
+        196
+      ],
+      "median_backend_ms": 530,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 11992
+    },
+    {
+      "gap_ms": 2400,
+      "images": 1,
+      "early": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "interrupted",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3522,
+        7891
+      ],
+      "clicks_ms": [
+        4147,
+        4904,
+        7936,
+        8710,
+        9600,
+        10440
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 3,
+      "stale": 1,
+      "predicted": 10,
+      "cache_hits": 10,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        340,
+        340
+      ],
+      "median_backend_ms": 529.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 10968
+    },
+    {
+      "gap_ms": 6500,
+      "images": 6,
+      "early": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3611,
+        11729
+      ],
+      "clicks_ms": [
+        4267,
+        5104,
+        5834,
+        6600,
+        11769,
+        13856
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 0,
+      "stale": 1,
+      "predicted": 13,
+      "cache_hits": 13,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        1057,
+        1910,
+        2758,
+        3607,
+        4446,
+        4446,
+        4446,
+        196,
+        196
+      ],
+      "median_backend_ms": 520,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 15745
+    },
+    {
+      "gap_ms": 6500,
+      "images": 1,
+      "early": false,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "",
+          "month": "2026-03"
+        },
+        "matches": 12,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3724,
+        11691
+      ],
+      "clicks_ms": [
+        4338,
+        5730,
+        6532,
+        7379,
+        11716,
+        12448
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 1,
+      "stale": 0,
+      "predicted": 14,
+      "cache_hits": 14,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        413,
+        413,
+        413,
+        413
+      ],
+      "median_backend_ms": 374.0,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 12996
+    },
+    {
+      "gap_ms": 6500,
+      "images": 3,
+      "early": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3402,
+        11728
+      ],
+      "clicks_ms": [
+        3996,
+        4765,
+        5544,
+        6932,
+        12456,
+        13795
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 4,
+      "stale": 0,
+      "predicted": 11,
+      "cache_hits": 11,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        1054,
+        1903,
+        196,
+        196,
+        2027,
+        196,
+        196
+      ],
+      "median_backend_ms": 577,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 15267
+    }
+  ],
+  "early_corrections": [
+    {
+      "gap_ms": 200,
+      "images": 3,
+      "early": true,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": ""
+        },
+        "matches": 12,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        5485
+      ],
+      "clicks_ms": [
+        6056,
+        6819
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 3,
+      "stale": 1,
+      "predicted": 7,
+      "cache_hits": 7,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        1061,
+        1910
+      ],
+      "median_backend_ms": 327,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 7377
+    },
+    {
+      "gap_ms": 2400,
+      "images": 3,
+      "early": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "interrupted",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3571,
+        7609
+      ],
+      "clicks_ms": [
+        4158,
+        4928,
+        7679,
+        8999,
+        10334,
+        11768
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 1,
+      "cancelled": 4,
+      "stale": 0,
+      "predicted": 10,
+      "cache_hits": 10,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        1054,
+        1903,
+        1903,
+        196,
+        196,
+        196,
+        196
+      ],
+      "median_backend_ms": 541.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 12877
+    },
+    {
+      "gap_ms": 6500,
+      "images": 3,
+      "early": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        3491,
+        11688
+      ],
+      "clicks_ms": [
+        4058,
+        4836,
+        5672,
+        7084,
+        13065,
+        14392
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 5,
+      "stale": 0,
+      "predicted": 10,
+      "cache_hits": 10,
+      "cached_tokens": [
+        196,
+        1042,
+        196,
+        1054,
+        1903,
+        196,
+        196,
+        196,
+        196,
+        196
+      ],
+      "median_backend_ms": 738.5,
+      "speech": [
+        "Mostrami le fatture da pagare per marzo.",
+        "Anzi no, quelle pagate."
+      ],
+      "last_stop_ms": 15534
+    }
+  ],
+  "cadences": [
+    {
+      "preview_ms": 480,
+      "images": 6,
+      "early": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        7523
+      ],
+      "clicks_ms": [
+        8163,
+        9007,
+        9753,
+        10517
+      ],
+      "partial_clicks": 0,
+      "exact_reuse": 0,
+      "cancelled": 7,
+      "stale": 0,
+      "predicted": 11,
+      "cache_hits": 11,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        1073,
+        1926,
+        2774,
+        3623
+      ],
+      "median_backend_ms": 330,
+      "timeline": [
+        {
+          "ms": 686,
+          "kind": "partial",
+          "revision": 2,
+          "text": "Mustra"
+        },
+        {
+          "ms": 1131,
+          "kind": "prediction",
+          "revision": 2,
+          "phase": "partial",
+          "elapsed_ms": 418,
+          "id": 1,
+          "backend_ms": 320,
+          "reply": "W",
+          "prompt": 1033,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 1167,
+          "kind": "partial",
+          "revision": 3,
+          "text": "Mostrami tutte le."
+        },
+        {
+          "ms": 1646,
+          "kind": "partial",
+          "revision": 4,
+          "text": "Mostrami tutte le fatture."
+        },
+        {
+          "ms": 2167,
+          "kind": "partial",
+          "revision": 5,
+          "text": "Mostrami tutte le fatture di Marte."
+        },
+        {
+          "ms": 2650,
+          "kind": "partial",
+          "revision": 6,
+          "text": "Mostrami tutte le fatture di marzo e poi..."
+        },
+        {
+          "ms": 3127,
+          "kind": "partial",
+          "revision": 7,
+          "text": "Mostrami tutte le fatture di marzo e poi, tra l'altro."
+        },
+        {
+          "ms": 3651,
+          "kind": "partial",
+          "revision": 8,
+          "text": "Mostrami tutte le fatture di marzo e poi, tra queste,"
+        },
+        {
+          "ms": 4044,
+          "kind": "prediction",
+          "revision": 8,
+          "phase": "partial",
+          "elapsed_ms": 376,
+          "id": 7,
+          "backend_ms": 323,
+          "reply": "W",
+          "prompt": 1046,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 4210,
+          "kind": "partial",
+          "revision": 9,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrai."
+        },
+        {
+          "ms": 4635,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "partial",
+          "elapsed_ms": 401,
+          "id": 8,
+          "backend_ms": 327,
+          "reply": "W",
+          "prompt": 1050,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 4731,
+          "kind": "partial",
+          "revision": 10,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere la fratella."
+        },
+        {
+          "ms": 5251,
+          "kind": "partial",
+          "revision": 11,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto."
+        },
+        {
+          "ms": 5648,
+          "kind": "prediction",
+          "revision": 11,
+          "phase": "partial",
+          "elapsed_ms": 374,
+          "id": 10,
+          "backend_ms": 319,
+          "reply": "W",
+          "prompt": 1051,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 5687,
+          "kind": "partial",
+          "revision": 12,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle."
+        },
+        {
+          "ms": 6074,
+          "kind": "prediction",
+          "revision": 12,
+          "phase": "partial",
+          "elapsed_ms": 373,
+          "id": 11,
+          "backend_ms": 318,
+          "reply": "W",
+          "prompt": 1052,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 6163,
+          "kind": "partial",
+          "revision": 13,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono tutte le cose."
+        },
+        {
+          "ms": 6726,
+          "kind": "partial",
+          "revision": 14,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono già state fatte."
+        },
+        {
+          "ms": 7376,
+          "kind": "prediction",
+          "revision": 14,
+          "phase": "partial",
+          "elapsed_ms": 634,
+          "id": 13,
+          "backend_ms": 579,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1057,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 7523,
+          "kind": "final",
+          "revision": 15,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono già state pagate."
+        },
+        {
+          "ms": 8162,
+          "kind": "prediction",
+          "revision": 15,
+          "phase": "final",
+          "elapsed_ms": 619,
+          "id": 14,
+          "backend_ms": 566,
+          "reply": "C Mese emissione|738 207",
+          "prompt": 1060,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 8163,
+          "kind": "click",
+          "id": 14,
+          "phase": "final",
+          "point": [
+            826,
+            153
+          ]
+        },
+        {
+          "ms": 9005,
+          "kind": "prediction",
+          "revision": 15,
+          "phase": "final",
+          "elapsed_ms": 735,
+          "id": 15,
+          "backend_ms": 617,
+          "reply": "C Marzo 2026|738 427",
+          "prompt": 1911,
+          "cached": 1073,
+          "visual": 1610
+        },
+        {
+          "ms": 9007,
+          "kind": "click",
+          "id": 15,
+          "phase": "final",
+          "point": [
+            826,
+            315
+          ]
+        },
+        {
+          "ms": 9752,
+          "kind": "prediction",
+          "revision": 15,
+          "phase": "final",
+          "elapsed_ms": 634,
+          "id": 16,
+          "backend_ms": 525,
+          "reply": "C Stato|561 207",
+          "prompt": 2764,
+          "cached": 1926,
+          "visual": 2415
+        },
+        {
+          "ms": 9753,
+          "kind": "click",
+          "id": 16,
+          "phase": "final",
+          "point": [
+            628,
+            153
+          ]
+        },
+        {
+          "ms": 10516,
+          "kind": "prediction",
+          "revision": 15,
+          "phase": "final",
+          "elapsed_ms": 656,
+          "id": 17,
+          "backend_ms": 542,
+          "reply": "C Pagata|561 327",
+          "prompt": 3612,
+          "cached": 2774,
+          "visual": 3220
+        },
+        {
+          "ms": 10517,
+          "kind": "click",
+          "id": 17,
+          "phase": "final",
+          "point": [
+            628,
+            241
+          ]
+        },
+        {
+          "ms": 11047,
+          "kind": "prediction",
+          "revision": 15,
+          "phase": "final",
+          "elapsed_ms": 426,
+          "id": 18,
+          "backend_ms": 330,
+          "reply": "F",
+          "prompt": 4462,
+          "cached": 3623,
+          "visual": 4025
+        },
+        {
+          "ms": 11047,
+          "kind": "stop",
+          "revision": 15,
+          "result": "F"
+        }
+      ]
+    },
+    {
+      "preview_ms": 800,
+      "images": 6,
+      "early": true,
+      "passed": false,
+      "state_ok": true,
+      "stops": [
+        "limit"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        7572
+      ],
+      "clicks_ms": [
+        4283,
+        8294,
+        13606,
+        14360
+      ],
+      "partial_clicks": 1,
+      "exact_reuse": 0,
+      "cancelled": 1,
+      "stale": 1,
+      "predicted": 16,
+      "cache_hits": 16,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        1059,
+        1059,
+        1059,
+        1059,
+        1940,
+        1940,
+        1940,
+        1940,
+        1940,
+        1940,
+        1940,
+        1940,
+        2789
+      ],
+      "median_backend_ms": 425.5,
+      "timeline": [
+        {
+          "ms": 1291,
+          "kind": "partial",
+          "revision": 2,
+          "text": "Mostrami tu."
+        },
+        {
+          "ms": 1928,
+          "kind": "partial",
+          "revision": 3,
+          "text": "Mostrami tutte le fatture di"
+        },
+        {
+          "ms": 2340,
+          "kind": "prediction",
+          "revision": 3,
+          "phase": "partial",
+          "elapsed_ms": 393,
+          "id": 2,
+          "backend_ms": 321,
+          "reply": "W",
+          "prompt": 1040,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 2811,
+          "kind": "partial",
+          "revision": 4,
+          "text": "Mostrami tutte le fatture di marzo e poi."
+        },
+        {
+          "ms": 3441,
+          "kind": "prediction",
+          "revision": 4,
+          "phase": "partial",
+          "elapsed_ms": 630,
+          "id": 3,
+          "backend_ms": 572,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1043,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 3607,
+          "kind": "partial",
+          "revision": 5,
+          "text": "Mostrami tutte le fatture di marzo e poi, tra quei,"
+        },
+        {
+          "ms": 4281,
+          "kind": "prediction",
+          "revision": 5,
+          "phase": "partial",
+          "elapsed_ms": 626,
+          "id": 4,
+          "backend_ms": 571,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1046,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 4283,
+          "kind": "click",
+          "id": 4,
+          "phase": "partial",
+          "point": [
+            822,
+            153
+          ]
+        },
+        {
+          "ms": 4371,
+          "kind": "partial",
+          "revision": 6,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei."
+        },
+        {
+          "ms": 5144,
+          "kind": "prediction",
+          "revision": 6,
+          "phase": "partial",
+          "elapsed_ms": 753,
+          "id": 5,
+          "backend_ms": 628,
+          "reply": "C Marzo 2026|734 427",
+          "prompt": 1914,
+          "cached": 1059,
+          "visual": 1610
+        },
+        {
+          "ms": 5286,
+          "kind": "partial",
+          "revision": 7,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto."
+        },
+        {
+          "ms": 5961,
+          "kind": "prediction",
+          "revision": 7,
+          "phase": "partial",
+          "elapsed_ms": 653,
+          "id": 6,
+          "backend_ms": 587,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1916,
+          "cached": 1059,
+          "visual": 1610
+        },
+        {
+          "ms": 6170,
+          "kind": "partial",
+          "revision": 8,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che si."
+        },
+        {
+          "ms": 6691,
+          "kind": "partial",
+          "revision": 9,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono già state prese."
+        },
+        {
+          "ms": 7373,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "partial",
+          "elapsed_ms": 679,
+          "id": 8,
+          "backend_ms": 625,
+          "reply": "C Marzo 2026|734 427",
+          "prompt": 1922,
+          "cached": 1059,
+          "visual": 1610
+        },
+        {
+          "ms": 7572,
+          "kind": "final",
+          "revision": 10,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono già state pagate."
+        },
+        {
+          "ms": 8292,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 694,
+          "id": 9,
+          "backend_ms": 630,
+          "reply": "C Marzo 2026|734 427",
+          "prompt": 1925,
+          "cached": 1059,
+          "visual": 1610
+        },
+        {
+          "ms": 8294,
+          "kind": "click",
+          "id": 9,
+          "phase": "final",
+          "point": [
+            822,
+            315
+          ]
+        },
+        {
+          "ms": 8853,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 452,
+          "id": 10,
+          "backend_ms": 340,
+          "reply": "W",
+          "prompt": 2778,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 9481,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 392,
+          "id": 11,
+          "backend_ms": 333,
+          "reply": "W",
+          "prompt": 2778,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 10137,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 385,
+          "id": 12,
+          "backend_ms": 327,
+          "reply": "W",
+          "prompt": 2778,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 10794,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 394,
+          "id": 13,
+          "backend_ms": 335,
+          "reply": "W",
+          "prompt": 2779,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 11465,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 390,
+          "id": 14,
+          "backend_ms": 325,
+          "reply": "W",
+          "prompt": 2779,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 12116,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 385,
+          "id": 15,
+          "backend_ms": 328,
+          "reply": "W",
+          "prompt": 2779,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 12783,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 396,
+          "id": 16,
+          "backend_ms": 335,
+          "reply": "W",
+          "prompt": 2779,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 13605,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 573,
+          "id": 17,
+          "backend_ms": 511,
+          "reply": "C Stato|558 207",
+          "prompt": 2779,
+          "cached": 1940,
+          "visual": 2415
+        },
+        {
+          "ms": 13606,
+          "kind": "click",
+          "id": 17,
+          "phase": "final",
+          "point": [
+            624,
+            153
+          ]
+        },
+        {
+          "ms": 14359,
+          "kind": "prediction",
+          "revision": 10,
+          "phase": "final",
+          "elapsed_ms": 640,
+          "id": 18,
+          "backend_ms": 536,
+          "reply": "C Pagata|558 324",
+          "prompt": 3628,
+          "cached": 2789,
+          "visual": 3220
+        },
+        {
+          "ms": 14360,
+          "kind": "click",
+          "id": 18,
+          "phase": "final",
+          "point": [
+            624,
+            239
+          ]
+        },
+        {
+          "ms": 14360,
+          "kind": "stop",
+          "revision": 10,
+          "result": "limit"
+        }
+      ]
+    },
+    {
+      "preview_ms": 960,
+      "images": 6,
+      "early": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "observed": {
+        "filters": {
+          "customer": "",
+          "status": "Pagata",
+          "month": "2026-03"
+        },
+        "matches": 4,
+        "changes": [],
+        "query": "",
+        "open_editor": false,
+        "open_menu": ""
+      },
+      "finals_ms": [
+        7767
+      ],
+      "clicks_ms": [
+        6728,
+        8499,
+        9905,
+        10651
+      ],
+      "partial_clicks": 1,
+      "exact_reuse": 0,
+      "cancelled": 2,
+      "stale": 0,
+      "predicted": 11,
+      "cache_hits": 11,
+      "cached_tokens": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        1070,
+        1951,
+        1951,
+        2799,
+        3649
+      ],
+      "median_backend_ms": 536,
+      "timeline": [
+        {
+          "ms": 1446,
+          "kind": "partial",
+          "revision": 2,
+          "text": "Mostrami tutte le."
+        },
+        {
+          "ms": 2129,
+          "kind": "prediction",
+          "revision": 2,
+          "phase": "partial",
+          "elapsed_ms": 645,
+          "id": 1,
+          "backend_ms": 537,
+          "reply": "C 2|827 974",
+          "prompt": 1037,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 2450,
+          "kind": "partial",
+          "revision": 3,
+          "text": "Mostrami tutte le fatture di Marte."
+        },
+        {
+          "ms": 2833,
+          "kind": "prediction",
+          "revision": 3,
+          "phase": "partial",
+          "elapsed_ms": 375,
+          "id": 2,
+          "backend_ms": 319,
+          "reply": "W",
+          "prompt": 1041,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 3170,
+          "kind": "partial",
+          "revision": 4,
+          "text": "Mostrami tutte le fatture di marzo e poi, tra l'altro."
+        },
+        {
+          "ms": 3823,
+          "kind": "prediction",
+          "revision": 4,
+          "phase": "partial",
+          "elapsed_ms": 627,
+          "id": 3,
+          "backend_ms": 571,
+          "reply": "C Mese emissione|734 205",
+          "prompt": 1048,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 4131,
+          "kind": "partial",
+          "revision": 5,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrai."
+        },
+        {
+          "ms": 4512,
+          "kind": "prediction",
+          "revision": 5,
+          "phase": "partial",
+          "elapsed_ms": 374,
+          "id": 4,
+          "backend_ms": 320,
+          "reply": "W",
+          "prompt": 1050,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 5129,
+          "kind": "partial",
+          "revision": 6,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto."
+        },
+        {
+          "ms": 5822,
+          "kind": "prediction",
+          "revision": 6,
+          "phase": "partial",
+          "elapsed_ms": 644,
+          "id": 5,
+          "backend_ms": 567,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1051,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 6088,
+          "kind": "partial",
+          "revision": 7,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono tutte le cose."
+        },
+        {
+          "ms": 6726,
+          "kind": "prediction",
+          "revision": 7,
+          "phase": "partial",
+          "elapsed_ms": 627,
+          "id": 6,
+          "backend_ms": 568,
+          "reply": "C Mese emissione|734 207",
+          "prompt": 1057,
+          "cached": 196,
+          "visual": 805
+        },
+        {
+          "ms": 6728,
+          "kind": "click",
+          "id": 6,
+          "phase": "partial",
+          "point": [
+            822,
+            153
+          ]
+        },
+        {
+          "ms": 7051,
+          "kind": "partial",
+          "revision": 8,
+          "text": "Mostrami tutte le fatture di marzo e poi, tra queste, vorrei vedere soltanto quelle che sono già state pagate."
+        },
+        {
+          "ms": 7767,
+          "kind": "final",
+          "revision": 9,
+          "text": "Mostrami tutte le fatture di marzo, e poi, tra queste, vorrei vedere soltanto quelle che sono già state pagate."
+        },
+        {
+          "ms": 8496,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "final",
+          "elapsed_ms": 689,
+          "id": 9,
+          "backend_ms": 628,
+          "reply": "C Marzo 2026|734 427",
+          "prompt": 1936,
+          "cached": 1070,
+          "visual": 1610
+        },
+        {
+          "ms": 8499,
+          "kind": "click",
+          "id": 9,
+          "phase": "final",
+          "point": [
+            822,
+            315
+          ]
+        },
+        {
+          "ms": 9069,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "final",
+          "elapsed_ms": 457,
+          "id": 10,
+          "backend_ms": 339,
+          "reply": "W",
+          "prompt": 2789,
+          "cached": 1951,
+          "visual": 2415
+        },
+        {
+          "ms": 9904,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "final",
+          "elapsed_ms": 595,
+          "id": 11,
+          "backend_ms": 521,
+          "reply": "C Stato|559 207",
+          "prompt": 2789,
+          "cached": 1951,
+          "visual": 2415
+        },
+        {
+          "ms": 9905,
+          "kind": "click",
+          "id": 11,
+          "phase": "final",
+          "point": [
+            626,
+            153
+          ]
+        },
+        {
+          "ms": 10649,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "final",
+          "elapsed_ms": 642,
+          "id": 12,
+          "backend_ms": 536,
+          "reply": "C Pagata|559 327",
+          "prompt": 3638,
+          "cached": 2799,
+          "visual": 3220
+        },
+        {
+          "ms": 10651,
+          "kind": "click",
+          "id": 12,
+          "phase": "final",
+          "point": [
+            626,
+            241
+          ]
+        },
+        {
+          "ms": 11177,
+          "kind": "prediction",
+          "revision": 9,
+          "phase": "final",
+          "elapsed_ms": 412,
+          "id": 13,
+          "backend_ms": 339,
+          "reply": "F",
+          "prompt": 4488,
+          "cached": 3649,
+          "visual": 4025
+        },
+        {
+          "ms": 11177,
+          "kind": "stop",
+          "revision": 9,
+          "result": "F"
+        }
+      ]
+    }
+  ]
+}

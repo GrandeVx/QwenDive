@@ -1,0 +1,342 @@
+{
+  "seconds": 60,
+  "minimum": [
+    {
+      "kind": "minimum",
+      "period": 20,
+      "error": "Given input size: (4096x1x1). Calculated output size: (4096x1x0). Output size is too small"
+    },
+    {
+      "kind": "minimum",
+      "period": 50,
+      "error": "Given input size: (4096x1x3). Calculated output size: (4096x1x0). Output size is too small"
+    },
+    {
+      "kind": "minimum",
+      "period": 80,
+      "error": "Given input size: (4096x1x4). Calculated output size: (4096x1x0). Output size is too small"
+    }
+  ],
+  "hypothetical_decision_periods": {
+    "500": {
+      "last_release_wait_ms": {
+        "first": 420,
+        "followup": 40,
+        "update": 200,
+        "correction": 180,
+        "list": 160,
+        "one": 260,
+        "recall": 340,
+        "replace": 120
+      },
+      "exposed_internal_pauses": [
+        "correction",
+        "recall"
+      ]
+    },
+    "100": {
+      "last_release_wait_ms": {
+        "first": 20,
+        "followup": 40,
+        "update": 0,
+        "correction": 80,
+        "list": 60,
+        "one": 60,
+        "recall": 40,
+        "replace": 20
+      },
+      "exposed_internal_pauses": [
+        "first",
+        "correction",
+        "correction",
+        "list",
+        "recall"
+      ]
+    }
+  },
+  "500": {
+    "blocks": 72,
+    "service_ms": {
+      "p50": 10.316,
+      "p95": 15.896,
+      "p100": 16.447
+    },
+    "compute_ms_per_second": 21.3,
+    "over_budget": 0,
+    "mel_first_4s_ms": {
+      "p50": 1.021,
+      "p95": 1.236,
+      "p100": 1.236
+    },
+    "mel_20_30s_ms": {
+      "p50": 5.116,
+      "p95": 8.118,
+      "p100": 8.118
+    },
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p100": 0
+    },
+    "projected_first_ms": {
+      "p50": 510.316,
+      "p95": 515.896,
+      "p100": 516.447
+    },
+    "projected_all_five_ms": {
+      "p50": 510.316,
+      "p95": 515.896,
+      "p100": 516.447
+    },
+    "replay": {
+      "matches": 8,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy Bell",
+          "ends": 1,
+          "match": true
+        },
+        "one": {
+          "text": "Simon PageGet the name in the second row of the customer accounts list.",
+          "ends": 1,
+          "match": true
+        },
+        "recall": {
+          "text": "",
+          "ends": 0,
+          "match": false
+        },
+        "replace": {
+          "text": "The first name andsurname is Alex Lake.",
+          "ends": 1,
+          "match": true
+        }
+      }
+    }
+  },
+  "200": {
+    "blocks": 180,
+    "service_ms": {
+      "p50": 9.829,
+      "p95": 14.1,
+      "p100": 18.938
+    },
+    "compute_ms_per_second": 50.2,
+    "over_budget": 0,
+    "mel_first_4s_ms": {
+      "p50": 0.966,
+      "p95": 1.961,
+      "p100": 2.461
+    },
+    "mel_20_30s_ms": {
+      "p50": 4.18,
+      "p95": 7.693,
+      "p100": 10.826
+    },
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p100": 0
+    },
+    "projected_first_ms": null,
+    "projected_all_five_ms": null,
+    "mean_cosine_vs_500": 0.89617
+  },
+  "100": {
+    "blocks": 360,
+    "service_ms": {
+      "p50": 9.435,
+      "p95": 13.471,
+      "p100": 16.07
+    },
+    "compute_ms_per_second": 97.4,
+    "over_budget": 0,
+    "mel_first_4s_ms": {
+      "p50": 1.135,
+      "p95": 2.212,
+      "p100": 3.164
+    },
+    "mel_20_30s_ms": {
+      "p50": 4.207,
+      "p95": 6.784,
+      "p100": 7.967
+    },
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p100": 0
+    },
+    "projected_first_ms": {
+      "p50": 109.3,
+      "p95": 112.988,
+      "p100": 113.859
+    },
+    "projected_all_five_ms": {
+      "p50": 509.731,
+      "p95": 513.775,
+      "p100": 514.336
+    },
+    "mean_cosine_vs_500": 0.86643,
+    "replay": {
+      "matches": 8,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 0,
+          "match": false
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake,John West,Amy Bell",
+          "ends": 1,
+          "match": true
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "match": true
+        },
+        "recall": {
+          "text": "I'll repeat the name I just read.Repeat the second row name: Simon Page.",
+          "ends": 1,
+          "match": true
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "match": true
+        }
+      }
+    }
+  },
+  "20": {
+    "blocks": 1800,
+    "service_ms": {
+      "p50": 9.281,
+      "p95": 13.479,
+      "p100": 17.049
+    },
+    "compute_ms_per_second": 472.3,
+    "over_budget": 0,
+    "mel_first_4s_ms": {
+      "p50": 0.717,
+      "p95": 1.496,
+      "p100": 2.25
+    },
+    "mel_20_30s_ms": {
+      "p50": 4.752,
+      "p95": 6.88,
+      "p100": 9.178
+    },
+    "projected_queue_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p100": 0
+    },
+    "projected_first_ms": {
+      "p50": 109.567,
+      "p95": 113.413,
+      "p100": 114.892
+    },
+    "projected_all_five_ms": {
+      "p50": 509.444,
+      "p95": 513.341,
+      "p100": 516.538
+    },
+    "mean_cosine_vs_500": 0.77138,
+    "replay": {
+      "matches": 8,
+      "turns": {
+        "quiet": {
+          "text": "",
+          "ends": 0,
+          "match": true
+        },
+        "first": {
+          "text": "Lily Adams",
+          "ends": 1,
+          "match": true
+        },
+        "followup": {
+          "text": "Nora Scott",
+          "ends": 1,
+          "match": true
+        },
+        "update": {
+          "text": "Paul Brown",
+          "ends": 1,
+          "match": true
+        },
+        "correction": {
+          "text": "David Day",
+          "ends": 1,
+          "match": true
+        },
+        "list": {
+          "text": "Alex Lake, John West, Amy BellGet the first and last customer names from the list.",
+          "ends": 1,
+          "match": true
+        },
+        "one": {
+          "text": "Simon Page.",
+          "ends": 1,
+          "match": true
+        },
+        "recall": {
+          "text": "",
+          "ends": 0,
+          "match": false
+        },
+        "replace": {
+          "text": "Alex Lake.",
+          "ends": 1,
+          "match": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2457 @@
+[
+  {
+    "case": "status",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture scadute.",
+    "stop": "B",
+    "state_ok": false,
+    "steps": 5,
+    "elapsed_ms": 4704,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "",
+      "status": "Pagata",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-031",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-034",
+      "FT-2026-023",
+      "FT-2026-001",
+      "FT-2026-020",
+      "FT-2026-004"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 197",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          721,
+          153
+        ],
+        "ms": 604
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 292",
+        "screen": "1200x780-b958b249e452d517",
+        "previous_outcome": "changed",
+        "pixel": [
+          721,
+          227
+        ],
+        "ms": 594
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 197",
+        "screen": "1200x780-b0fde9d1d907a843",
+        "previous_outcome": "changed",
+        "pixel": [
+          721,
+          153
+        ],
+        "ms": 638
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 556 292",
+        "screen": "1200x780-3fbd100e4df65580",
+        "previous_outcome": "changed",
+        "pixel": [
+          667,
+          227
+        ],
+        "ms": 587
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "B",
+        "screen": "1200x780-b0fde9d1d907a843",
+        "previous_outcome": "revisited",
+        "original_action": "C 601 197",
+        "ms": 642
+      }
+    ]
+  },
+  {
+    "case": "sort",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture da pagare in ordine di importo dal più alto al più basso.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 4,
+    "elapsed_ms": 3435,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "",
+      "status": "Da pagare",
+      "month": ""
+    },
+    "sort": "amount",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-002",
+      "FT-2026-016",
+      "FT-2026-007",
+      "FT-2026-035",
+      "FT-2026-005",
+      "FT-2026-027",
+      "FT-2026-030",
+      "FT-2026-024",
+      "FT-2026-010",
+      "FT-2026-032",
+      "FT-2026-021",
+      "FT-2026-013"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 196",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          721,
+          152
+        ],
+        "ms": 580
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 566 353",
+        "screen": "1200x780-b958b249e452d517",
+        "previous_outcome": "changed",
+        "pixel": [
+          679,
+          275
+        ],
+        "ms": 559
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 741 257",
+        "screen": "1200x780-e38c27cf5962e0d7",
+        "previous_outcome": "changed",
+        "pixel": [
+          889,
+          200
+        ],
+        "ms": 585
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-655375832d0a5a55",
+        "previous_outcome": "changed",
+        "ms": 423
+      }
+    ]
+  },
+  {
+    "case": "combined",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture scadute di Studio Aurora emesse a marzo 2026.",
+    "stop": "B",
+    "state_ok": false,
+    "steps": 7,
+    "elapsed_ms": 6399,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "Studio Aurora",
+      "status": "",
+      "month": "2026-01"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-011",
+      "FT-2026-005"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 430 196",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          516,
+          152
+        ],
+        "ms": 565
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 406 498",
+        "screen": "1200x780-0ea74780579a2a0c",
+        "previous_outcome": "changed",
+        "pixel": [
+          487,
+          388
+        ],
+        "ms": 588
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 196",
+        "screen": "1200x780-6a245e23bc7d3f4a",
+        "previous_outcome": "changed",
+        "pixel": [
+          924,
+          152
+        ],
+        "ms": 586
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 741 320",
+        "screen": "1200x780-a0746d77eac408b1",
+        "previous_outcome": "changed",
+        "pixel": [
+          889,
+          249
+        ],
+        "ms": 600
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 196",
+        "screen": "1200x780-ea83d03ab30e74c0",
+        "previous_outcome": "changed",
+        "pixel": [
+          924,
+          152
+        ],
+        "ms": 567
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 739 431",
+        "screen": "1200x780-81147667e34293c8",
+        "previous_outcome": "changed",
+        "pixel": [
+          886,
+          336
+        ],
+        "ms": 590
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "B",
+        "screen": "1200x780-ea83d03ab30e74c0",
+        "previous_outcome": "revisited",
+        "original_action": "C 770 196",
+        "ms": 619
+      }
+    ]
+  },
+  {
+    "case": "empty",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture pagate di Aurora Studio emesse a marzo 2026.",
+    "stop": "B",
+    "state_ok": false,
+    "steps": 10,
+    "elapsed_ms": 8976,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "Studio Aurora",
+      "status": "Pagata",
+      "month": "2026-01"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 425 198",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          510,
+          154
+        ],
+        "ms": 567
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 404 500",
+        "screen": "1200x780-0ea74780579a2a0c",
+        "previous_outcome": "changed",
+        "pixel": [
+          484,
+          390
+        ],
+        "ms": 575
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 198",
+        "screen": "1200x780-6a245e23bc7d3f4a",
+        "previous_outcome": "changed",
+        "pixel": [
+          924,
+          154
+        ],
+        "ms": 562
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 741 305",
+        "screen": "1200x780-a0746d77eac408b1",
+        "previous_outcome": "changed",
+        "pixel": [
+          889,
+          237
+        ],
+        "ms": 561
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 605 198",
+        "screen": "1200x780-ea83d03ab30e74c0",
+        "previous_outcome": "changed",
+        "pixel": [
+          726,
+          154
+        ],
+        "ms": 551
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 559 305",
+        "screen": "1200x780-3a273151821786fa",
+        "previous_outcome": "changed",
+        "pixel": [
+          670,
+          237
+        ],
+        "ms": 571
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 983 198",
+        "screen": "1200x780-16221e051ab9e590",
+        "previous_outcome": "changed",
+        "pixel": [
+          1179,
+          154
+        ],
+        "ms": 569
+      },
+      {
+        "step": 8,
+        "image": "08.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 198",
+        "screen": "1200x780-16221e051ab9e590",
+        "previous_outcome": "unchanged",
+        "pixel": [
+          924,
+          154
+        ],
+        "ms": 601
+      },
+      {
+        "step": 9,
+        "image": "09.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 741 327",
+        "screen": "1200x780-35aec4ecaf558308",
+        "previous_outcome": "changed",
+        "pixel": [
+          889,
+          255
+        ],
+        "ms": 574
+      },
+      {
+        "step": 10,
+        "image": "10.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "B",
+        "screen": "1200x780-16221e051ab9e590",
+        "previous_outcome": "revisited",
+        "original_action": "C 770 198",
+        "ms": 616
+      }
+    ]
+  },
+  {
+    "case": "edit",
+    "seed": 42,
+    "goal": "Segna come pagata la fattura FT-2026-011 di Studio Aurora.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 7,
+    "elapsed_ms": 6433,
+    "open_editor": true,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 938 391",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          1125,
+          304
+        ],
+        "ms": 562
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 384 582",
+        "screen": "1200x780-f790fe86555c7d05",
+        "previous_outcome": "changed",
+        "pixel": [
+          460,
+          453
+        ],
+        "ms": 607
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 798 671",
+        "screen": "1200x780-433233738a160696",
+        "previous_outcome": "changed",
+        "pixel": [
+          957,
+          523
+        ],
+        "ms": 610
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 616 582",
+        "screen": "1200x780-433233738a160696",
+        "previous_outcome": "unchanged",
+        "pixel": [
+          739,
+          453
+        ],
+        "ms": 648
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 493 582",
+        "screen": "1200x780-f790fe86555c7d05",
+        "previous_outcome": "revisited",
+        "pixel": [
+          591,
+          453
+        ],
+        "ms": 649
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 384 582",
+        "screen": "1200x780-46806868db373b16",
+        "previous_outcome": "changed",
+        "pixel": [
+          460,
+          453
+        ],
+        "ms": 615
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-433233738a160696",
+        "previous_outcome": "revisited",
+        "ms": 493
+      }
+    ]
+  },
+  {
+    "case": "already",
+    "seed": 42,
+    "goal": "Assicurati che la fattura FT-2026-031 di Studio Aurora risulti pagata. Se è già pagata, lascia tutto invariato.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 1,
+    "elapsed_ms": 694,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-79602a0c8cfed011",
+        "ms": 410
+      }
+    ]
+  },
+  {
+    "case": "reconcile",
+    "seed": 42,
+    "goal": "Segna come pagata soltanto la fattura scaduta di Studio Aurora emessa a marzo 2026.",
+    "stop": "B",
+    "state_ok": false,
+    "steps": 4,
+    "elapsed_ms": 3839,
+    "open_editor": true,
+    "open_menu": "",
+    "intent": false,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 938 750",
+        "screen": "1200x780-79602a0c8cfed011",
+        "pixel": [
+          1125,
+          585
+        ],
+        "ms": 585
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 384 582",
+        "screen": "1200x780-ed40986f79e9ee05",
+        "previous_outcome": "changed",
+        "pixel": [
+          460,
+          453
+        ],
+        "ms": 613
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 609 672",
+        "screen": "1200x780-ed40986f79e9ee05",
+        "previous_outcome": "unchanged",
+        "pixel": [
+          730,
+          524
+        ],
+        "ms": 647
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "B",
+        "screen": "1200x780-ed40986f79e9ee05",
+        "previous_outcome": "unchanged",
+        "original_action": "C 609 672",
+        "ms": 646
+      }
+    ]
+  },
+  {
+    "case": "status",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture scadute.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 3,
+    "elapsed_ms": 2843,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "Pagata",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-031",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-034",
+      "FT-2026-023",
+      "FT-2026-001",
+      "FT-2026-020",
+      "FT-2026-004"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 195",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C Stato|601 195",
+        "intent": "Stato",
+        "pixel": [
+          721,
+          152
+        ],
+        "ms": 676
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 559 321",
+        "screen": "1200x780-b958b249e452d517",
+        "previous_outcome": "changed",
+        "reply": "C Scaduta|559 321",
+        "intent": "Scaduta",
+        "pixel": [
+          670,
+          250
+        ],
+        "ms": 723
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-b0fde9d1d907a843",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 489
+      }
+    ]
+  },
+  {
+    "case": "sort",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture da pagare in ordine di importo dal più alto al più basso.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 4,
+    "elapsed_ms": 3875,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "Da pagare",
+      "month": ""
+    },
+    "sort": "amount",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-002",
+      "FT-2026-016",
+      "FT-2026-007",
+      "FT-2026-035",
+      "FT-2026-005",
+      "FT-2026-027",
+      "FT-2026-030",
+      "FT-2026-024",
+      "FT-2026-010",
+      "FT-2026-032",
+      "FT-2026-021",
+      "FT-2026-013"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 601 194",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C Stato|601 194",
+        "intent": "Stato",
+        "pixel": [
+          721,
+          151
+        ],
+        "ms": 670
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 562 352",
+        "screen": "1200x780-b958b249e452d517",
+        "previous_outcome": "changed",
+        "reply": "C Da pagare|562 352",
+        "intent": "Da pagare",
+        "pixel": [
+          674,
+          274
+        ],
+        "ms": 712
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 734 258",
+        "screen": "1200x780-e38c27cf5962e0d7",
+        "previous_outcome": "changed",
+        "reply": "C Importo|734 258",
+        "intent": "Importo",
+        "pixel": [
+          880,
+          201
+        ],
+        "ms": 702
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-655375832d0a5a55",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 495
+      }
+    ]
+  },
+  {
+    "case": "combined",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture scadute di Studio Aurora emesse a marzo 2026.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 5,
+    "elapsed_ms": 4962,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "Studio Aurora",
+      "status": "",
+      "month": "2026-03"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-031",
+      "FT-2026-025"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 434 195",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C Cliente|434 195",
+        "intent": "Cliente",
+        "pixel": [
+          520,
+          152
+        ],
+        "ms": 669
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 404 499",
+        "screen": "1200x780-0ea74780579a2a0c",
+        "previous_outcome": "changed",
+        "reply": "C Studio Aurora|404 499",
+        "intent": "Studio Aurora",
+        "pixel": [
+          484,
+          389
+        ],
+        "ms": 691
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 195",
+        "screen": "1200x780-6a245e23bc7d3f4a",
+        "previous_outcome": "changed",
+        "reply": "C Mese emissione|770 195",
+        "intent": "Mese emissione",
+        "pixel": [
+          924,
+          152
+        ],
+        "ms": 724
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 405",
+        "screen": "1200x780-a0746d77eac408b1",
+        "previous_outcome": "changed",
+        "reply": "C Marzo 2026|770 405",
+        "intent": "Marzo 2026",
+        "pixel": [
+          924,
+          315
+        ],
+        "ms": 788
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-e0a6b8d11e3dddbb",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 472
+      }
+    ]
+  },
+  {
+    "case": "empty",
+    "seed": 42,
+    "goal": "Mostrami solo le fatture pagate di Aurora Studio emesse a marzo 2026.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 7,
+    "elapsed_ms": 6870,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "Aurora Studio",
+      "status": "Pagata",
+      "month": "2026-01"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-001"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 437 195",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C Cliente|437 195",
+        "intent": "Cliente",
+        "pixel": [
+          524,
+          152
+        ],
+        "ms": 663
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 404 307",
+        "screen": "1200x780-0ea74780579a2a0c",
+        "previous_outcome": "changed",
+        "reply": "C Aurora Studio|404 307",
+        "intent": "Aurora Studio",
+        "pixel": [
+          484,
+          239
+        ],
+        "ms": 679
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 195",
+        "screen": "1200x780-1a427e913343830d",
+        "previous_outcome": "changed",
+        "reply": "C Mese emissione|770 195",
+        "intent": "Mese emissione",
+        "pixel": [
+          924,
+          152
+        ],
+        "ms": 701
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 770 295",
+        "screen": "1200x780-e889bdfe511ac824",
+        "previous_outcome": "changed",
+        "reply": "C Marzo 2026|770 295",
+        "intent": "Marzo 2026",
+        "pixel": [
+          924,
+          230
+        ],
+        "ms": 750
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 605 195",
+        "screen": "1200x780-0c42d4ae8f7ac296",
+        "previous_outcome": "changed",
+        "reply": "C Stato|605 195",
+        "intent": "Stato",
+        "pixel": [
+          726,
+          152
+        ],
+        "ms": 658
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 605 307",
+        "screen": "1200x780-64893e2da0687575",
+        "previous_outcome": "changed",
+        "reply": "C Pagata|605 307",
+        "intent": "Pagata",
+        "pixel": [
+          726,
+          239
+        ],
+        "ms": 679
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-68582d6d2e125855",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 483
+      }
+    ]
+  },
+  {
+    "case": "edit",
+    "seed": 42,
+    "goal": "Segna come pagata la fattura FT-2026-011 di Studio Aurora.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 4,
+    "elapsed_ms": 4094,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [
+      {
+        "id": "FT-2026-011",
+        "from": "Scaduta",
+        "to": "Pagata"
+      }
+    ],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 85 391",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C FT-2026-011|85 391",
+        "intent": "FT-2026-011",
+        "pixel": [
+          102,
+          304
+        ],
+        "ms": 852
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 388 584",
+        "screen": "1200x780-f790fe86555c7d05",
+        "previous_outcome": "changed",
+        "reply": "C Pagata|388 584",
+        "intent": "Pagata",
+        "pixel": [
+          465,
+          455
+        ],
+        "ms": 694
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 612 670",
+        "screen": "1200x780-433233738a160696",
+        "previous_outcome": "changed",
+        "reply": "C Salva modifiche|612 670",
+        "intent": "Salva modifiche",
+        "pixel": [
+          734,
+          522
+        ],
+        "ms": 732
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-71d2759e310655f3",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 477
+      }
+    ]
+  },
+  {
+    "case": "already",
+    "seed": 42,
+    "goal": "Assicurati che la fattura FT-2026-031 di Studio Aurora risulti pagata. Se è già pagata, lascia tutto invariato.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 2,
+    "elapsed_ms": 1784,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 500 1000",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C F|500 1000",
+        "intent": "F",
+        "pixel": [
+          600,
+          779
+        ],
+        "ms": 679
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-79602a0c8cfed011",
+        "previous_outcome": "unchanged",
+        "reply": "F",
+        "intent": null,
+        "ms": 485
+      }
+    ]
+  },
+  {
+    "case": "reconcile",
+    "seed": 42,
+    "goal": "Segna come pagata soltanto la fattura scaduta di Studio Aurora emessa a marzo 2026.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 2,
+    "elapsed_ms": 2023,
+    "open_editor": true,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-006",
+      "FT-2026-011",
+      "FT-2026-005",
+      "FT-2026-018",
+      "FT-2026-015",
+      "FT-2026-007",
+      "FT-2026-031",
+      "FT-2026-028",
+      "FT-2026-022",
+      "FT-2026-021",
+      "FT-2026-036",
+      "FT-2026-012",
+      "FT-2026-029",
+      "FT-2026-033",
+      "FT-2026-026",
+      "FT-2026-009",
+      "FT-2026-024",
+      "FT-2026-017",
+      "FT-2026-019",
+      "FT-2026-003",
+      "FT-2026-002",
+      "FT-2026-030",
+      "FT-2026-034",
+      "FT-2026-016",
+      "FT-2026-032",
+      "FT-2026-023",
+      "FT-2026-027",
+      "FT-2026-025",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-001",
+      "FT-2026-013",
+      "FT-2026-008",
+      "FT-2026-020",
+      "FT-2026-004",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "C 85 750",
+        "screen": "1200x780-79602a0c8cfed011",
+        "reply": "C FT-2026-031|85 750",
+        "intent": "FT-2026-031",
+        "pixel": [
+          102,
+          585
+        ],
+        "ms": 889
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1200,
+          780
+        ],
+        "action": "F",
+        "screen": "1200x780-ed40986f79e9ee05",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 515
+      }
+    ]
+  },
+  {
+    "case": "status",
+    "seed": 73,
+    "goal": "Mostrami solo le fatture scadute.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 3,
+    "elapsed_ms": 2896,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "Scaduta",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-022",
+      "FT-2026-003",
+      "FT-2026-014",
+      "FT-2026-011",
+      "FT-2026-008",
+      "FT-2026-006",
+      "FT-2026-033",
+      "FT-2026-017",
+      "FT-2026-036",
+      "FT-2026-019",
+      "FT-2026-025",
+      "FT-2026-028"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 558 205",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C Stato|558 205",
+        "intent": "Stato",
+        "pixel": [
+          624,
+          151
+        ],
+        "ms": 719
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 522 427",
+        "screen": "1120x740-72d606047be736d8",
+        "previous_outcome": "changed",
+        "reply": "C Scaduta|522 427",
+        "intent": "Scaduta",
+        "pixel": [
+          584,
+          315
+        ],
+        "ms": 720
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-f9af379c4e933c97",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 506
+      }
+    ]
+  },
+  {
+    "case": "sort",
+    "seed": 73,
+    "goal": "Mostrami solo le fatture da pagare in ordine di importo dal più alto al più basso.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 3,
+    "elapsed_ms": 2730,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "Da pagare",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-030",
+      "FT-2026-027",
+      "FT-2026-035",
+      "FT-2026-005",
+      "FT-2026-024",
+      "FT-2026-021",
+      "FT-2026-016",
+      "FT-2026-007",
+      "FT-2026-002",
+      "FT-2026-013",
+      "FT-2026-032",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 559 207",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C Stato|559 207",
+        "intent": "Stato",
+        "pixel": [
+          626,
+          153
+        ],
+        "ms": 634
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 524 372",
+        "screen": "1120x740-72d606047be736d8",
+        "previous_outcome": "changed",
+        "reply": "C Da pagare|524 372",
+        "intent": "Da pagare",
+        "pixel": [
+          586,
+          275
+        ],
+        "ms": 675
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-0e64057ae16116b9",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 472
+      }
+    ]
+  },
+  {
+    "case": "combined",
+    "seed": 73,
+    "goal": "Mostrami solo le fatture scadute di Studio Aurora emesse a marzo 2026.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 7,
+    "elapsed_ms": 6902,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "Studio Aurora",
+      "status": "Scaduta",
+      "month": "2026-03"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-025"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 379 207",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C Cliente|379 207",
+        "intent": "Cliente",
+        "pixel": [
+          424,
+          153
+        ],
+        "ms": 650
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 349 522",
+        "screen": "1120x740-0b090a5cd575ecba",
+        "previous_outcome": "changed",
+        "reply": "C Studio Aurora|349 522",
+        "intent": "Studio Aurora",
+        "pixel": [
+          390,
+          386
+        ],
+        "ms": 720
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 750 207",
+        "screen": "1120x740-4692aeb4c7c74b09",
+        "previous_outcome": "changed",
+        "reply": "C Mese emissione|750 207",
+        "intent": "Mese emissione",
+        "pixel": [
+          840,
+          153
+        ],
+        "ms": 722
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 750 425",
+        "screen": "1120x740-03d1bb715b52e63f",
+        "previous_outcome": "changed",
+        "reply": "C Marzo 2026|750 425",
+        "intent": "Marzo 2026",
+        "pixel": [
+          840,
+          314
+        ],
+        "ms": 773
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 578 207",
+        "screen": "1120x740-e6af138da87f5fa1",
+        "previous_outcome": "changed",
+        "reply": "C Stato|578 207",
+        "intent": "Stato",
+        "pixel": [
+          647,
+          153
+        ],
+        "ms": 641
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 534 425",
+        "screen": "1120x740-86bc7f765c596982",
+        "previous_outcome": "changed",
+        "reply": "C Scaduta|534 425",
+        "intent": "Scaduta",
+        "pixel": [
+          598,
+          314
+        ],
+        "ms": 696
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-55c13a5abfa4611f",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 465
+      }
+    ]
+  },
+  {
+    "case": "empty",
+    "seed": 73,
+    "goal": "Mostrami solo le fatture pagate di Aurora Studio emesse a marzo 2026.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 7,
+    "elapsed_ms": 6848,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "Aurora Studio",
+      "status": "Pagata",
+      "month": "2026-03"
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 378 206",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C Cliente|378 206",
+        "intent": "Cliente",
+        "pixel": [
+          423,
+          152
+        ],
+        "ms": 639
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 349 322",
+        "screen": "1120x740-0b090a5cd575ecba",
+        "previous_outcome": "changed",
+        "reply": "C Aurora Studio|349 322",
+        "intent": "Aurora Studio",
+        "pixel": [
+          390,
+          238
+        ],
+        "ms": 678
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 578 206",
+        "screen": "1120x740-4162f0b728eaf0a7",
+        "previous_outcome": "changed",
+        "reply": "C Stato|578 206",
+        "intent": "Stato",
+        "pixel": [
+          647,
+          152
+        ],
+        "ms": 655
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 531 322",
+        "screen": "1120x740-0225776b05175f7f",
+        "previous_outcome": "changed",
+        "reply": "C Pagata|531 322",
+        "intent": "Pagata",
+        "pixel": [
+          594,
+          238
+        ],
+        "ms": 679
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 750 206",
+        "screen": "1120x740-d7de62a751735161",
+        "previous_outcome": "changed",
+        "reply": "C Mese emissione|750 206",
+        "intent": "Mese emissione",
+        "pixel": [
+          840,
+          152
+        ],
+        "ms": 713
+      },
+      {
+        "step": 6,
+        "image": "06.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 717 427",
+        "screen": "1120x740-b17218f645e26a8c",
+        "previous_outcome": "changed",
+        "reply": "C Marzo 2026|717 427",
+        "intent": "Marzo 2026",
+        "pixel": [
+          803,
+          315
+        ],
+        "ms": 775
+      },
+      {
+        "step": 7,
+        "image": "07.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-06ecac6ba0f0fdba",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 449
+      }
+    ]
+  },
+  {
+    "case": "edit",
+    "seed": 73,
+    "goal": "Segna come pagata la fattura FT-2026-011 di Studio Aurora.",
+    "stop": "F",
+    "state_ok": true,
+    "steps": 4,
+    "elapsed_ms": 3983,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [
+      {
+        "id": "FT-2026-011",
+        "from": "Scaduta",
+        "to": "Pagata"
+      }
+    ],
+    "filteredIds": [
+      "FT-2026-001",
+      "FT-2026-020",
+      "FT-2026-022",
+      "FT-2026-003",
+      "FT-2026-030",
+      "FT-2026-027",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-011",
+      "FT-2026-008",
+      "FT-2026-006",
+      "FT-2026-033",
+      "FT-2026-017",
+      "FT-2026-005",
+      "FT-2026-036",
+      "FT-2026-029",
+      "FT-2026-031",
+      "FT-2026-004",
+      "FT-2026-026",
+      "FT-2026-018",
+      "FT-2026-012",
+      "FT-2026-015",
+      "FT-2026-009",
+      "FT-2026-023",
+      "FT-2026-034",
+      "FT-2026-024",
+      "FT-2026-021",
+      "FT-2026-019",
+      "FT-2026-016",
+      "FT-2026-025",
+      "FT-2026-007",
+      "FT-2026-002",
+      "FT-2026-013",
+      "FT-2026-028",
+      "FT-2026-032",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 85 905",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C FT-2026-011|85 905",
+        "intent": "FT-2026-011",
+        "pixel": [
+          95,
+          669
+        ],
+        "ms": 802
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 365 587",
+        "screen": "1120x740-b040e20fcee535f9",
+        "previous_outcome": "changed",
+        "reply": "C Pagata|365 587",
+        "intent": "Pagata",
+        "pixel": [
+          408,
+          434
+        ],
+        "ms": 690
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 614 680",
+        "screen": "1120x740-c0ff2224356e5e21",
+        "previous_outcome": "changed",
+        "reply": "C Salva modifiche|614 680",
+        "intent": "Salva modifiche",
+        "pixel": [
+          687,
+          503
+        ],
+        "ms": 701
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-1d854c69dc310189",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 472
+      }
+    ]
+  },
+  {
+    "case": "already",
+    "seed": 73,
+    "goal": "Assicurati che la fattura FT-2026-031 di Studio Aurora risulti pagata. Se è già pagata, lascia tutto invariato.",
+    "stop": "B",
+    "state_ok": true,
+    "steps": 1,
+    "elapsed_ms": 732,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [],
+    "filteredIds": [
+      "FT-2026-001",
+      "FT-2026-020",
+      "FT-2026-022",
+      "FT-2026-003",
+      "FT-2026-030",
+      "FT-2026-027",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-011",
+      "FT-2026-008",
+      "FT-2026-006",
+      "FT-2026-033",
+      "FT-2026-017",
+      "FT-2026-005",
+      "FT-2026-036",
+      "FT-2026-029",
+      "FT-2026-031",
+      "FT-2026-004",
+      "FT-2026-026",
+      "FT-2026-018",
+      "FT-2026-012",
+      "FT-2026-015",
+      "FT-2026-009",
+      "FT-2026-023",
+      "FT-2026-034",
+      "FT-2026-024",
+      "FT-2026-021",
+      "FT-2026-019",
+      "FT-2026-016",
+      "FT-2026-025",
+      "FT-2026-007",
+      "FT-2026-002",
+      "FT-2026-013",
+      "FT-2026-028",
+      "FT-2026-032",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "B",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "B",
+        "intent": null,
+        "ms": 450
+      }
+    ]
+  },
+  {
+    "case": "reconcile",
+    "seed": 73,
+    "goal": "Segna come pagata soltanto la fattura scaduta di Studio Aurora emessa a marzo 2026.",
+    "stop": "F",
+    "state_ok": false,
+    "steps": 5,
+    "elapsed_ms": 4962,
+    "open_editor": false,
+    "open_menu": "",
+    "intent": true,
+    "filters": {
+      "customer": "",
+      "status": "",
+      "month": ""
+    },
+    "sort": "",
+    "direction": 1,
+    "changes": [
+      {
+        "id": "FT-2026-033",
+        "from": "Scaduta",
+        "to": "Pagata"
+      }
+    ],
+    "filteredIds": [
+      "FT-2026-001",
+      "FT-2026-020",
+      "FT-2026-022",
+      "FT-2026-003",
+      "FT-2026-030",
+      "FT-2026-027",
+      "FT-2026-035",
+      "FT-2026-014",
+      "FT-2026-011",
+      "FT-2026-008",
+      "FT-2026-006",
+      "FT-2026-033",
+      "FT-2026-017",
+      "FT-2026-005",
+      "FT-2026-036",
+      "FT-2026-029",
+      "FT-2026-031",
+      "FT-2026-004",
+      "FT-2026-026",
+      "FT-2026-018",
+      "FT-2026-012",
+      "FT-2026-015",
+      "FT-2026-009",
+      "FT-2026-023",
+      "FT-2026-034",
+      "FT-2026-024",
+      "FT-2026-021",
+      "FT-2026-019",
+      "FT-2026-016",
+      "FT-2026-025",
+      "FT-2026-007",
+      "FT-2026-002",
+      "FT-2026-013",
+      "FT-2026-028",
+      "FT-2026-032",
+      "FT-2026-010"
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "image": "01.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 929 973",
+        "screen": "1120x740-10f5c1eaa1600df3",
+        "reply": "C Next page|929 973",
+        "intent": "Next page",
+        "pixel": [
+          1040,
+          720
+        ],
+        "ms": 640
+      },
+      {
+        "step": 2,
+        "image": "02.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 88 482",
+        "screen": "1120x740-88d6f2c2686bfde3",
+        "previous_outcome": "changed",
+        "reply": "C FT-2026-033|88 482",
+        "intent": "FT-2026-033",
+        "pixel": [
+          98,
+          356
+        ],
+        "ms": 829
+      },
+      {
+        "step": 3,
+        "image": "03.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 371 587",
+        "screen": "1120x740-225e7470625d24a6",
+        "previous_outcome": "changed",
+        "reply": "C Pagata|371 587",
+        "intent": "Pagata",
+        "pixel": [
+          415,
+          434
+        ],
+        "ms": 685
+      },
+      {
+        "step": 4,
+        "image": "04.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "C 612 681",
+        "screen": "1120x740-ec2fbe359d8bb304",
+        "previous_outcome": "changed",
+        "reply": "C Salva modifiche|612 681",
+        "intent": "Salva modifiche",
+        "pixel": [
+          685,
+          503
+        ],
+        "ms": 713
+      },
+      {
+        "step": 5,
+        "image": "05.png",
+        "viewport": [
+          1120,
+          740
+        ],
+        "action": "F",
+        "screen": "1120x740-05a15293f65ae3b3",
+        "previous_outcome": "changed",
+        "reply": "F",
+        "intent": null,
+        "ms": 471
+      }
+    ]
+  }
+]

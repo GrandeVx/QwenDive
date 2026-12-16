@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="548" viewBox="0 0 1200 548" role="img" aria-labelledby="title description">
+  <title id="title">QwenDive · Local realtime inference</title>
+  <desc id="description">A Mac streams a selected view and microphone via SSH. On GB10, independent vision and audio encoders feed one Venus decoder. Captions and proposed actions return to the Mac. Only Studio can edit its own page.</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#081d32"/><stop offset="1" stop-color="#063e48"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#75d9cf" opacity=".19"/></pattern>
+    <g id="arrow"><path d="M-9-6 0 0-9 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <style>text{font-family:Helvetica,Arial,sans-serif;fill:#f4fffe}.tag{font:bold 17px 'Courier New',monospace;letter-spacing:1.9px;fill:#77ebcf}.main{font-size:25px;font-weight:bold}.small{font-size:20px;fill:#b5d5dc}.box{fill:#0c3042;stroke:#397082;stroke-width:1.5}.route{fill:none;stroke:#6be8ce;stroke-width:3}.back{fill:none;stroke:#ff80b5;stroke-width:3}</style>
+  </defs>
+  <rect width="1200" height="548" rx="26" fill="url(#sea)"/>
+  <rect x="562" width="638" height="548" rx="26" fill="url(#grid)"/>
+  <g transform="translate(48 44)">
+    <circle cx="32" cy="32" r="27" stroke="#76ecd4" stroke-width="10" fill="none"/>
+    <path d="M2 32 Q16 22 32 32T62 32 M39 40 63 64" stroke="#76ecd4" stroke-width="8" fill="none"/>
+    <text x="85" y="52" style="font-size:63px;font-weight:bold;letter-spacing:-3px">QwenDive</text>
+  </g>
+  <text x="1151" y="68" text-anchor="end" class="tag">REALTIME INFERENCE LAB</text>
+  <text x="1151" y="100" text-anchor="end" class="small">One session · Two input streams</text>
+  <path d="M48 143H1152" stroke="#437082"/>
+  <text x="48" y="189" class="tag">01 / MAC CLIENT</text>
+  <text x="489" y="189" class="tag">02 / GB10 WORKER</text>
+  <rect x="48" y="213" width="277" height="90" rx="14" class="box"/>
+  <rect x="71" y="239" width="42" height="29" rx="4" fill="none" stroke="#7eeed5" stroke-width="3"/>
+  <path d="M92 269V276M79 277H105" class="route"/>
+  <text x="135" y="252" class="main">Screen</text>
+  <text x="135" y="279" class="small">Changed PNGs</text>
+  <rect x="48" y="332" width="277" height="90" rx="14" class="box"/>
+  <path d="M72 372v10m8-18v26m8-37v48m8-37v26m8-22v18m8-13v8" class="route" stroke-linecap="round"/>
+  <text x="135" y="371" class="main">Voice</text>
+  <text x="135" y="398" class="small">16 kHz PCM</text>
+  <path class="route" d="M325 258H476M325 377H476"/>
+  <g color="#6be8ce"><use href="#arrow" x="476" y="258"/><use href="#arrow" x="476" y="377"/></g>
+  <text x="403" y="324" text-anchor="middle" class="tag">SSH</text>
+  <rect x="489" y="213" width="266" height="90" rx="14" class="box"/>
+  <text x="514" y="252" class="main">Vision encoder</text>
+  <text x="514" y="279" class="small">Reuse exact frames</text>
+  <rect x="489" y="332" width="266" height="90" rx="14" class="box"/>
+  <text x="514" y="371" class="main">Audio encoder</text>
+  <text x="514" y="398" class="small">Keep speech history</text>
+  <path class="route" d="M755 258H787Q803 258 803 274V361Q803 377 787 377H755M803 318H843"/>
+  <use href="#arrow" color="#6be8ce" x="843" y="318"/>
+  <rect x="856" y="213" width="296" height="209" rx="17" fill="#123d49" stroke="#78e4cc" stroke-width="2"/>
+  <text x="884" y="254" class="tag">ONE KV WRITER</text>
+  <text x="884" y="304" style="font-size:38px;font-weight:bold">Venus Omni</text>
+  <text x="884" y="346" class="small">Commit a turn or listen</text>
+  <text x="884" y="379" class="small">Cancel stale generation</text>
+  <path class="back" d="M1004 422V469Q1004 490 983 490H851M387 490H206Q185 490 185 469V436"/>
+  <path d="M178 445 185 435 192 445" class="back"/>
+  <path d="M420 471 431 506 436 493 452 489Z" fill="#ff80b5"/>
+  <text x="466" y="497" style="fill:#ffabd0;font-size:23px;font-weight:bold">Captions and proposed actions</text>
+</svg>

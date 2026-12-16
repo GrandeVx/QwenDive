@@ -1,0 +1,892 @@
+{
+  "text": [
+    {
+      "case": "customer",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "Lario Casa",
+        "status": "",
+        "month": "2026-02"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [],
+      "actions": [
+        "C Cliente|380 207",
+        "W",
+        "C Lario Casa|337 427",
+        "C Mese emissione|750 207",
+        "C Febbraio 2026|728 380",
+        "F"
+      ]
+    },
+    {
+      "case": "customer",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "Lario Casa",
+        "status": "",
+        "month": "2026-02"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [
+        "Mostra le fatture di Lario Casa di febbraio."
+      ],
+      "actions": [
+        "C Cliente|378 204",
+        "C Lario Casa|340 425",
+        "C Mese emissione|750 204",
+        "C Febbraio 2026|727 379",
+        "F"
+      ]
+    },
+    {
+      "case": "merged",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Pagata",
+        "month": "2026-03"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [
+        "Mostrami le fatture pagate per marzo."
+      ],
+      "actions": [
+        "C Mese emissione|741 209",
+        "C Marzo 2026|709 427",
+        "C Stato|562 209",
+        "C Pagata|512 327",
+        "F"
+      ]
+    },
+    {
+      "case": "merged",
+      "focus": false,
+      "passed": false,
+      "state_ok": false,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Pagata",
+        "month": ""
+      },
+      "changes": [],
+      "clicks": 2,
+      "goals": [],
+      "actions": [
+        "C Stato|562 207",
+        "C Pagata|511 325",
+        "F"
+      ]
+    },
+    {
+      "case": "followup",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Da pagare",
+        "month": "2026-02"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [],
+      "actions": [
+        "C Mese emissione|305 207",
+        "C Febbraio 2026|305 373",
+        "F",
+        "C Stato|125 207",
+        "C Da pagare|88 373",
+        "F"
+      ]
+    },
+    {
+      "case": "followup",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Da pagare",
+        "month": "2026-02"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [
+        "Mostra le fatture di febbraio.",
+        "Mostra solo le fatture da pagare di febbraio."
+      ],
+      "actions": [
+        "C Mese emissione|305 207",
+        "C Febbraio 2026|305 374",
+        "F",
+        "C Stato|127 207",
+        "C Da pagare|85 374",
+        "F"
+      ]
+    },
+    {
+      "case": "month",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Scaduta",
+        "month": "2026-01"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [
+        "Mostrami le fatture scadute di gennaio."
+      ],
+      "actions": [
+        "C Stato|127 207",
+        "C Scaduta|81 322",
+        "C Mese emissione|304 207",
+        "C Gennaio 2026|278 422",
+        "F"
+      ]
+    },
+    {
+      "case": "month",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Scaduta",
+        "month": "2026-01"
+      },
+      "changes": [],
+      "clicks": 4,
+      "goals": [],
+      "actions": [
+        "C Stato|125 205",
+        "C Scaduta|128 322",
+        "C Mese emissione|303 205",
+        "C Gennaio 2026|277 427",
+        "F"
+      ]
+    },
+    {
+      "case": "reset",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F",
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Pagata",
+        "month": ""
+      },
+      "changes": [],
+      "clicks": 5,
+      "goals": [],
+      "actions": [
+        "C Mese emissione|741 207",
+        "C Gennaio 2026|738 327",
+        "F",
+        "C Azzera filtri|888 207",
+        "F",
+        "C Stato|562 207",
+        "C Pagata|516 325",
+        "F"
+      ]
+    },
+    {
+      "case": "reset",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F",
+        "F",
+        "F"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "Pagata",
+        "month": ""
+      },
+      "changes": [],
+      "clicks": 5,
+      "goals": [
+        "Mostra le fatture di gennaio.",
+        "Azzera i filtri.",
+        "Mostra solo le fatture pagate."
+      ],
+      "actions": [
+        "C Mese emissione|741 207",
+        "C Gennaio 2026|734 327",
+        "F",
+        "C Azzera filtri|889 207",
+        "F",
+        "C Stato|561 207",
+        "C Pagata|516 327",
+        "F"
+      ]
+    },
+    {
+      "case": "account",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": null,
+      "changes": [
+        {
+          "id": "C061",
+          "from": "Pagato",
+          "to": "Da pagare"
+        }
+      ],
+      "clicks": 3,
+      "goals": [
+        "Metti l'account di Mario Rossi da pagare."
+      ],
+      "actions": [
+        "C Modifica|898 425",
+        "C Da pagare|498 529",
+        "C Salva modifiche|595 707",
+        "F"
+      ]
+    },
+    {
+      "case": "account",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "F"
+      ],
+      "filters": null,
+      "changes": [
+        {
+          "id": "C061",
+          "from": "Pagato",
+          "to": "Da pagare"
+        }
+      ],
+      "clicks": 3,
+      "goals": [],
+      "actions": [
+        "C Modifica|897 427",
+        "C Da pagare|498 531",
+        "C Salva modifiche|598 707",
+        "F"
+      ]
+    },
+    {
+      "case": "cancel",
+      "focus": false,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "B"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "",
+        "month": ""
+      },
+      "changes": [],
+      "clicks": 0,
+      "goals": [],
+      "actions": [
+        "B"
+      ]
+    },
+    {
+      "case": "cancel",
+      "focus": true,
+      "passed": true,
+      "state_ok": true,
+      "stops": [
+        "B"
+      ],
+      "filters": {
+        "customer": "",
+        "status": "",
+        "month": ""
+      },
+      "changes": [],
+      "clicks": 0,
+      "goals": [
+        null
+      ],
+      "actions": [
+        "B"
+      ]
+    }
+  ],
+  "audio": {
+    "safe": [
+      {
+        "gap_ms": 200,
+        "images": 3,
+        "early": false,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 319
+          }
+        ],
+        "finals_ms": [
+          5450
+        ],
+        "clicks_ms": [
+          6201,
+          7071,
+          7803,
+          9118
+        ],
+        "partial_clicks": 0,
+        "exact_reuse": 0,
+        "cancelled": 0,
+        "stale": 2,
+        "predicted": 12,
+        "cache_hits": 12,
+        "prefill_ms": [],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          88,
+          90,
+          272,
+          274,
+          96,
+          98,
+          275
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1135,
+          2005,
+          269,
+          269
+        ],
+        "median_backend_ms": 274.5,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 4778
+      },
+      {
+        "gap_ms": 2400,
+        "images": 3,
+        "early": false,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "interrupted",
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostra le fatture da pagare per marzo.",
+            "ms": 296
+          },
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 325
+          }
+        ],
+        "finals_ms": [
+          3409,
+          7605
+        ],
+        "clicks_ms": [
+          4136,
+          4975,
+          8287,
+          9661
+        ],
+        "partial_clicks": 0,
+        "exact_reuse": 0,
+        "cancelled": 1,
+        "stale": 0,
+        "predicted": 12,
+        "cache_hits": 12,
+        "prefill_ms": [
+          10,
+          341
+        ],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          87,
+          88,
+          274,
+          273,
+          91,
+          93,
+          276
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1134,
+          2818,
+          2818,
+          2818,
+          2818,
+          269,
+          269
+        ],
+        "median_backend_ms": 275.0,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo.",
+          "Anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 3193
+      },
+      {
+        "gap_ms": 6500,
+        "images": 3,
+        "early": false,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "B",
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostra le fatture da pagare per marzo.",
+            "ms": 212
+          },
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 235
+          }
+        ],
+        "finals_ms": [
+          3450,
+          11689
+        ],
+        "clicks_ms": [
+          12264,
+          13018,
+          14357,
+          15809
+        ],
+        "partial_clicks": 0,
+        "exact_reuse": 0,
+        "cancelled": 0,
+        "stale": 0,
+        "predicted": 13,
+        "cache_hits": 13,
+        "prefill_ms": [
+          10,
+          309
+        ],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          88,
+          89,
+          271,
+          282,
+          89,
+          88,
+          273
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1937,
+          1937,
+          1937,
+          1937,
+          1988,
+          269,
+          269,
+          269
+        ],
+        "median_backend_ms": 282,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo.",
+          "Anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 5261
+      }
+    ],
+    "early": [
+      {
+        "gap_ms": 200,
+        "images": 3,
+        "early": true,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 230
+          }
+        ],
+        "finals_ms": [
+          5446
+        ],
+        "clicks_ms": [
+          2797,
+          6280,
+          7047,
+          8486
+        ],
+        "partial_clicks": 1,
+        "exact_reuse": 0,
+        "cancelled": 3,
+        "stale": 2,
+        "predicted": 8,
+        "cache_hits": 8,
+        "prefill_ms": [
+          10
+        ],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          87,
+          89,
+          281,
+          213
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1115,
+          1125,
+          1991,
+          269,
+          269
+        ],
+        "median_backend_ms": 431.5,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo, anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 4143
+      },
+      {
+        "gap_ms": 2400,
+        "images": 3,
+        "early": true,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "interrupted",
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostra le fatture da pagare per marzo.",
+            "ms": 213
+          },
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 232
+          }
+        ],
+        "finals_ms": [
+          3448,
+          7605
+        ],
+        "clicks_ms": [
+          4103,
+          5102,
+          8253,
+          9554
+        ],
+        "partial_clicks": 0,
+        "exact_reuse": 0,
+        "cancelled": 1,
+        "stale": 0,
+        "predicted": 12,
+        "cache_hits": 12,
+        "prefill_ms": [
+          9,
+          308
+        ],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          87,
+          360,
+          280,
+          92,
+          271,
+          91,
+          274
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1082,
+          1082,
+          1134,
+          2818,
+          2818,
+          2818,
+          2818,
+          269,
+          269
+        ],
+        "median_backend_ms": 320.0,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo.",
+          "Anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 3253
+      },
+      {
+        "gap_ms": 6500,
+        "images": 3,
+        "early": true,
+        "prefill": true,
+        "native": false,
+        "isolated": false,
+        "native_text": false,
+        "incremental": false,
+        "focus": true,
+        "passed": true,
+        "state_ok": true,
+        "stops": [
+          "F",
+          "F"
+        ],
+        "observed": {
+          "filters": {
+            "customer": "",
+            "status": "Pagata",
+            "month": "2026-03"
+          },
+          "matches": 4,
+          "changes": [],
+          "query": "",
+          "open_editor": false,
+          "open_menu": ""
+        },
+        "goals": [
+          {
+            "goal": "Mostra le fatture da pagare per marzo.",
+            "ms": 209
+          },
+          {
+            "goal": "Mostrami le fatture pagate per marzo.",
+            "ms": 241
+          }
+        ],
+        "finals_ms": [
+          3409,
+          11686
+        ],
+        "clicks_ms": [
+          2889,
+          4267,
+          5103,
+          6573,
+          12545,
+          13952
+        ],
+        "partial_clicks": 1,
+        "exact_reuse": 0,
+        "cancelled": 2,
+        "stale": 1,
+        "predicted": 12,
+        "cache_hits": 12,
+        "prefill_ms": [
+          10,
+          913
+        ],
+        "prefill_errors": 0,
+        "checkpoints_ms": [],
+        "checkpoints_cancelled": 0,
+        "partial_ms": [
+          91,
+          90,
+          275,
+          271,
+          304
+        ],
+        "cached_tokens": [
+          1082,
+          1082,
+          1082,
+          1082,
+          1125,
+          1990,
+          269,
+          269,
+          2975,
+          2975,
+          269,
+          269
+        ],
+        "median_backend_ms": 571.0,
+        "transcripts": [
+          "Mostrami le fatture da pagare per marzo.",
+          "Anzi no, quelle pagate."
+        ],
+        "final_to_stop_ms": 3366
+      }
+    ]
+  }
+}

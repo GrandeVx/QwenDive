@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamenti clienti · Partita</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --ink:#183045; --muted:#506573; --teal:#00685e; --line:#d6e0e3 }
+  body { margin:0; background:#f2f6f7; color:var(--ink); font:16px/1.45 system-ui,sans-serif }
+  header { background:var(--ink); color:white }
+  header div, main { width:min(1060px,92%); margin:auto }
+  header div, .heading, footer { display:flex; align-items:center; justify-content:space-between }
+  header div { height:66px; font-size:14px }
+  .brand { display:flex; align-items:center; gap:9px; font-size:25px; letter-spacing:-1.1px }
+  .heading { margin:32px 0 20px; align-items:baseline }
+  h1,h2 { margin:0; line-height:1.2; letter-spacing:-.04em }
+  .heading span,small { font-size:14px; color:var(--muted) }
+  #notice:not(:empty) { margin-bottom:16px; background:#d9f3e8; color:#07523e; border-left:4px solid var(--teal); padding:12px 16px; font-weight:600 }
+  table { width:100%; border-spacing:0; text-align:left; background:white; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-variant-numeric:tabular-nums }
+  th,td { padding:16px 22px }
+  thead th { padding-block:13px; font-size:14px; color:var(--muted); background:#e8eff1; font-weight:600 }
+  tbody :is(th,td) { border-top:1px solid var(--line) }
+  tbody tr:hover { background:#f8fbfb }
+  .amount, tr > :last-child { text-align:right }
+  .amount { white-space:nowrap; font-weight:600 }
+  .invoice { color:var(--muted); font-size:15px }
+  button { font:inherit; font-weight:600; color:var(--teal); cursor:pointer; background:white; border:1px solid #afc5c6; border-radius:7px; padding:8px 15px; font-size:15px }
+  button:hover { background:#edf6f5 }
+  button:focus-visible, input:focus-visible { outline:3px solid #2274c5; outline-offset:3px }
+  .name { color:var(--ink); font-size:17px; padding:5px 0; border:none; background:none }
+  .name:hover { text-decoration:underline; text-underline-offset:4px }
+  .status { display:inline-flex; align-items:center; gap:8px; padding:5px 11px; border-radius:20px; font-size:14px; font-weight:600; white-space:nowrap; color:#08604a; background:#def4ea }
+  .status::before { content:""; width:8px; height:8px; background:currentColor; border-radius:50% }
+  [data-state="Da pagare"] { color:#895000; background:#fff0cd }
+  [data-state="Sospeso"] { color:#674782; background:#f0e9fa }
+  dialog { width:min(420px,94%); padding:26px; border:none; border-radius:16px; color:inherit; box-shadow:0 20px 70px #112e4244 }
+  dialog::backdrop { background:#102a40a6 }
+  small { display:block; margin-top:5px }
+  fieldset { border:none; padding:0; margin:24px 0; min-width:0 }
+  legend { padding:0; font-weight:600 }
+  label { display:flex; align-items:center; gap:12px; padding:13px; border:1px solid var(--line); border-radius:8px; margin-top:9px; cursor:pointer }
+  label:has(:checked) { border-color:var(--teal); background:#edf8f5; font-weight:600 }
+  input { margin:0; width:19px; height:19px; accent-color:var(--teal) }
+  footer { gap:10px }
+  button[type=submit] { background:var(--teal); color:white; border-color:transparent }
+  button[type=submit]:hover { background:#004e47 }
+  @media(max-width:760px) {
+    th,td { padding:14px 9px }
+    h1 { font-size:24px }
+  }
+  @media(max-width:620px) {
+    header div { height:56px; font-size:12px }
+    .heading { margin:22px 0 16px }
+    table,tbody { display:block }
+    thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+    tbody tr { display:grid; grid-template-columns:1fr auto; align-items:center; padding:10px 14px; row-gap:3px }
+    tbody tr + tr { border-top:1px solid var(--line) }
+    tbody :is(th,td) { border:0; padding:0 }
+    .invoice { grid-row:2; font-size:13px }
+    .amount { grid-area:1/2 }
+    .state { grid-area:3/1 }
+    tr > td:last-child { grid-area:3/2 }
+    dialog { padding:18px }
+    footer button { padding:10px }
+  }
+</style>
+<header><div>
+  <strong class="brand">
+    <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+      <path fill="#79deca" d="M1 6 16 1v25L1 31z"/>
+      <path fill="white" d="M9 8h19v13L9 27zm5 4v3h9v-3z" fill-rule="evenodd"/>
+    </svg>Partita
+  </strong>
+  Studio Bellini
+</div></header>
+<main>
+  <div class="heading"><h1>Pagamenti clienti</h1><span>5 clienti</span></div>
+  <div id="notice" role="status" aria-atomic="true"></div>
+  <table aria-label="Pagamenti clienti">
+    <thead><tr><th>Cliente</th><th>Fattura</th><th class="amount">Importo</th><th>Stato</th><th>Azioni</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<dialog aria-labelledby="customer" aria-describedby="details">
+  <form>
+    <h2 id="customer"></h2>
+    <small id="details"></small>
+    <fieldset><legend>Stato del pagamento</legend></fieldset>
+    <footer>
+      <button type="button">Annulla</button>
+      <button type="submit">Salva modifiche</button>
+    </footer>
+  </form>
+</dialog>
+<script>
+  const params = new URLSearchParams(location.search);
+  const key = 'partita:' + (params.get('run') ?? 'default');
+  const invoices = [
+    ['C104', 'Maria Rossi', 'Da pagare', 'FT 126', '860,00 €'],
+    ['C087', 'Luca Conti', 'Pagato', 'FT 125', '1.420,00 €'],
+    ['C112', 'Mario Russo', 'Sospeso', 'FT 124', '345,00 €'],
+    ['C061', 'Mario Rossi', 'Pagato', 'FT 123', '1.180,00 €'],
+    ['C093', 'Elena Bassi', 'Da pagare', 'FT 122', '670,00 €']
+  ];
+  const state = JSON.parse(sessionStorage.getItem(key)) ?? {
+    accounts: invoices.map(([id,name,status]) => ({id,name,status})),
+    changes: []
+  };
+  sessionStorage.setItem(key, JSON.stringify(state));
+  window.snapshot = () => structuredClone(state);
+
+  let seed = Number(params.get('seed')) | 0;
+  function shuffle(items) {
+    if (params.has('seed')) {
+      for (let i = items.length - 1; i > 0; i--) {
+        let x = seed += 0x6d2b79f5;
+        x = Math.imul(x ^ x >>> 15, x | 1);
+        x ^= x + Math.imul(x ^ x >>> 7, x | 61);
+        const j = Math.floor(((x ^ x >>> 14) >>> 0) / 4294967296 * (i + 1));
+        [items[i],items[j]] = [items[j],items[i]];
+      }
+    }
+    return items;
+  }
+
+  const dialog = document.querySelector('dialog');
+  const form = dialog.querySelector('form');
+  const notice = document.querySelector('#notice');
+  const rows = document.querySelector('tbody');
+  for (const status of shuffle(['Pagato','Da pagare','Sospeso'])) {
+    form.querySelector('fieldset').insertAdjacentHTML('beforeend',
+      `<label><input type="radio" name="payment" value="${status}" required>${status}</label>`);
+  }
+
+  let selected;
+  for (const [id,name,,invoice,amount] of shuffle(invoices)) {
+    const account = state.accounts.find(item => item.id === id);
+    const row = rows.insertRow();
+    row.innerHTML = `
+      <th scope="row"><button class="name">${name}</button></th>
+      <td class="invoice">${invoice}</td>
+      <td class="amount">${amount}</td>
+      <td class="state"><span class="status"></span></td>
+      <td><button>Modifica</button></td>`;
+    const badge = row.querySelector('.status');
+    badge.dataset.state = badge.textContent = account.status;
+    for (const button of row.querySelectorAll('button')) {
+      button.onclick = () => {
+        selected = {account,badge};
+        form.querySelector('h2').textContent = name;
+        form.querySelector('small').textContent = `Fattura ${invoice} · ${amount}`;
+        form.elements.payment.value = account.status;
+        dialog.showModal();
+      };
+    }
+  }
+
+  form.querySelector('button[type=button]').onclick = () => dialog.close();
+  form.onsubmit = event => {
+    event.preventDefault();
+    const {account,badge} = selected;
+    const {id,name,status:from} = account;
+    const to = form.elements.payment.value;
+    if (from !== to) state.changes.push({id,from,to});
+    account.status = to;
+    sessionStorage.setItem(key, JSON.stringify(state));
+    badge.dataset.state = badge.textContent = to;
+    dialog.close();
+    notice.textContent = `✓ Modifiche salvate per ${name}. Stato del pagamento: ${to}.`;
+  };
+</script>
+</html>

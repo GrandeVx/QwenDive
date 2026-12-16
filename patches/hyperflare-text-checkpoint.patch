@@ -1,0 +1,133 @@
+diff --git a/helios/src/frontend/mod.rs b/helios/src/frontend/mod.rs
+index b0136cf..1ebc6f1 100644
+--- a/helios/src/frontend/mod.rs
++++ b/helios/src/frontend/mod.rs
+@@ -1152,9 +1152,21 @@ impl Frontend {
+         &self,
+         messages: &[Json],
+         options: &Map<String, Json>,
++    ) -> Result<RenderedPrompt> {
++        self.render_chat_with_prefix(messages, options, None)
++    }
++
++    pub(crate) fn render_chat_with_prefix(
++        &self,
++        messages: &[Json],
++        options: &Map<String, Json>,
++        prefix_bytes: Option<usize>,
+     ) -> Result<RenderedPrompt> {
+         match self.prompt_encoder {
+             PromptEncoder::Jinja => {}
++            _ if prefix_bytes.is_some() => {
++                return Err(deepseek::invalid("text checkpoints require a Jinja template"));
++            }
+             PromptEncoder::TmlV0 => return tml::render(self, messages, options),
+             PromptEncoder::DeepseekV4 | PromptEncoder::DeepseekV41 => {
+                 return deepseek::render(self, messages, options);
+@@ -1165,13 +1177,27 @@ impl Frontend {
+                 "Cannot apply chat template to an empty conversation. Provide at least one message.",
+             ))));
+         }
+-        self.render_jinja(messages, options)
++        let prefix = if let Some(bytes) = prefix_bytes {
++            let part = messages.last()
++                .and_then(|message| message.get("content"))
++                .and_then(Json::as_array)
++                .and_then(|parts| parts.last())
++                .and_then(|part| part.get("text"))
++                .and_then(Json::as_str)
++                .filter(|text| bytes > 0 && text.is_char_boundary(bytes))
++                .ok_or_else(|| deepseek::invalid("invalid byte boundary in the last text part"))?;
++            Some((part, bytes))
++        } else {
++            None
++        };
++        self.render_jinja(messages, options, prefix)
+     }
+
+     fn render_jinja(
+         &self,
+         messages: &[Json],
+         options: &Map<String, Json>,
++        prefix: Option<(&str, usize)>,
+     ) -> Result<RenderedPrompt> {
+         let mut context = self.defaults.clone();
+         context.extend(options.clone());
+@@ -1377,8 +1403,18 @@ impl Frontend {
+                 break;
+             }
+         }
+-        let message_boundaries =
++        let mut message_boundaries =
+             boundaries::token_ends(&byte_boundaries, &hint_bytes, &offsets, text.len())?;
++        if let Some((part, bytes)) = prefix {
++            // Use the original tokenizer offsets, including merges across the cut.
++            let start = text.rfind(part)
++                .ok_or_else(|| deepseek::invalid("the last text part was transformed"))?;
++            let cut = boundaries::token_ends(&[], &[start + bytes], &offsets, text.len())?
++                .pop()
++                .ok_or_else(|| deepseek::invalid("no interior text checkpoint"))?;
++            message_boundaries.retain(|&end| end < cut);
++            message_boundaries.push(cut);
++        }
+         Ok(RenderedPrompt {
+             message_boundaries,
+             text,
+diff --git a/helios/src/server/protocol/decode.rs b/helios/src/server/protocol/decode.rs
+index bffd037..b80d901 100644
+--- a/helios/src/server/protocol/decode.rs
++++ b/helios/src/server/protocol/decode.rs
+@@ -1349,6 +1349,15 @@ mod native_prompt_tests {
+             assert_eq!(marked.prompt.conditioning, plain.prompt.conditioning);
+             assert_eq!(marked.prompt.conditioned_inputs.len(), 2);
+             let cut = marked.prompt.conditioned_inputs[1].token_span.end;
++            let mut cached_request = plain_request.clone();
++            cached_request.options.template.insert("cache_text_prefix_bytes".into(), json!(8));
++            let cached = prepare(&cached_request);
++            assert_eq!(cached.rendered_prompt, plain.rendered_prompt);
++            assert_eq!(cached.prompt.tokens, plain.prompt.tokens);
++            assert_eq!(cached.prompt.conditioning, plain.prompt.conditioning);
++            assert!(cached.prompt.preserve_message_anchor);
++            let anchor = *cached.prompt.message_boundaries.last().unwrap();
++            assert!(anchor > cut && anchor < cached.prompt.tokens.len());
+             assert!(marked.prompt.conditioned_inputs[1].token_span.len() > 1);
+             assert!(!plain.prompt.message_boundaries.contains(&cut));
+             assert!(
+diff --git a/helios/src/server/request.rs b/helios/src/server/request.rs
+index bde28ab..6317d59 100644
+--- a/helios/src/server/request.rs
++++ b/helios/src/server/request.rs
+@@ -172,7 +172,14 @@ pub(super) fn prepare_validated_inference(
+     }
+     let object = &object;
+     let structured = opts.constraint.is_some();
+-    let (normalized, raw, options) = template_inputs(frontend, request, index)?;
++    let (normalized, raw, mut options) = template_inputs(frontend, request, index)?;
++    let prefix_bytes = match options.remove("cache_text_prefix_bytes") {
++        None => None,
++        Some(value) => Some(value.as_u64()
++            .and_then(|n| usize::try_from(n).ok())
++            .filter(|_| raw.is_none())
++            .ok_or("cache_text_prefix_bytes requires a chat request and a byte count")?),
++    };
+     let (rendered, echo) = if let Some(raw) = raw {
+         let (mut token_ids, echo, decoded_text) = match raw {
+             RawPrompt::Text(text) => (frontend.encode(text, true)?, text.clone(), None),
+@@ -211,7 +218,7 @@ pub(super) fn prepare_validated_inference(
+             echo,
+         )
+     } else {
+-        (frontend.render_chat(&normalized, &options)?, String::new())
++        (frontend.render_chat_with_prefix(&normalized, &options, prefix_bytes)?, String::new())
+     };
+     let images = describe_images(&rendered.image_sources, processor, input_store)?;
+     let mut output = if raw.is_some() {
+@@ -424,7 +431,7 @@ pub(super) fn prepare_validated_inference(
+                 .cloned()
+         })
+         .flatten();
+-    let preserve_message_anchor = output
++    let preserve_message_anchor = prefix_bytes.is_some() || output
+         .as_ref()
+         .is_some_and(|o| o.content.start == crate::output::tagged::OutputStart::Reasoning);
+     Ok(PreparedInference {
