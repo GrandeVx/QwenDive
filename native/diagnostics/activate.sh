@@ -7,7 +7,7 @@ exec 9>"$base/.session.lock"
 flock -n 9 || exit 75
 profile=${1:-revision}
 case "$profile" in
-    sync|dialogue) test -s "$base/revision/speech.pt" ;;
+    sync|dialogue|dialogue-1s) test -s "$base/revision/speech.pt" ;;
     revision) test -s out/speech.pt ;;
     *) exit 2 ;;
 esac
@@ -16,7 +16,7 @@ stage=$(mktemp -d "$base/.$profile.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 cp out/qwendive "$stage/"
 if [[ "$profile" == revision ]]; then cp out/speech.pt "$stage/"; fi
-if [[ "$profile" == dialogue ]]; then
+if [[ "$profile" == dialogue || "$profile" == dialogue-1s ]]; then
     # Encode the stock Venus conversation prefix with the installed checkpoint.
     docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONPATH=/deps \
         -v "$HOME/qwendive-omni/deps:/deps:ro" -v "$HOME/qwendive-venus:/venus:ro" \

@@ -108,7 +108,8 @@ final class Desktop: NSObject, NSWindowDelegate {
     let profile = NSPopUpButton()
     let modes = ProcessInfo.processInfo.environment["QWENDIVE_CONTROL"] == "1"
         ? (ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1"
-            ? [("Conversazione · Solo lettura", "dialogue"), ("Controllo Mac · Sincronizzato", "actions")]
+            ? [("Conversazione · 1 s", "dialogue-1s"), ("Conversazione · 500 ms", "dialogue"),
+               ("Controllo Mac · Sincronizzato", "actions")]
             : [(ProcessInfo.processInfo.environment["QWENDIVE_REVISE"] == "1"
                 ? "Controllo Mac · Audio rivisto" : "Controllo Mac · 500 ms", "actions")])
         : ProcessInfo.processInfo.environment["QWENDIVE_NATIVE"] == "1" ? [
@@ -133,7 +134,8 @@ final class Desktop: NSObject, NSWindowDelegate {
     let pointer = NSPanel(contentRect: NSRect(x:0,y:0,width:42,height:42),
                           styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
     var selectedMode: String { profile.selectedItem == nil ? "" : modes[profile.indexOfSelectedItem].1 }
-    var continuous: Bool { ["vision", "open", "fast", "responsive", "actions", "dialogue"].contains(selectedMode) }
+    var dialogue: Bool { selectedMode == "dialogue" || selectedMode == "dialogue-1s" }
+    var continuous: Bool { dialogue || ["vision", "open", "fast", "responsive", "actions"].contains(selectedMode) }
     var liveHD: Bool { selectedMode == "live" || continuous }
     var previousCaption: (text: String, pinnable: Bool)?
     var sharedScreen: NSScreen? {
@@ -580,7 +582,7 @@ final class Desktop: NSObject, NSWindowDelegate {
         voiceUntil = ProcessInfo.processInfo.systemUptime + 0.4
         detail = 0
         hidePointer()
-        if (answering && !liveHD) || selectedMode == "dialogue" ||
+        if (answering && !liveHD) || dialogue ||
             (controlling && ProcessInfo.processInfo.environment["QWENDIVE_SYNC"] == "1") {
             caption.stringValue = ""
             pin.isEnabled = false
@@ -604,7 +606,7 @@ final class Desktop: NSObject, NSWindowDelegate {
             caption.stringValue = liveHD
                 ? "Venus è sul bordo destro del monitor. Chiedi in inglese “Point to the title”. Il cerchio rosa indica il punto scelto."
                 : "Puoi fare una domanda in inglese su ciò che vedi."
-            if selectedMode == "dialogue" {
+            if dialogue {
                 caption.stringValue = "Fai una domanda in inglese su ciò che vedi. Per proporre azioni passa a Controllo Mac dopo aver fermato la sessione."
             } else if controlling {
                 caption.stringValue = "Parla in inglese. Il punto rosa mostra la proposta. Conferma o scarta. Esc interrompe il controllo."
@@ -718,7 +720,7 @@ Task { @MainActor in
     let desktop = Desktop()
     if CommandLine.arguments.contains("--control-check") {
         desktop.launch()
-        if desktop.selectedMode == "dialogue" {
+        if desktop.dialogue {
             precondition(desktop.confirm.isHidden && !desktop.pin.isHidden)
             desktop.active = true
             @MainActor func feedback(_ revision:Int, _ status:String, _ text:String? = nil) {
@@ -737,6 +739,9 @@ Task { @MainActor in
             precondition(desktop.caption.stringValue == "Delayed answer")
             desktop.active = false
             desktop.profile.selectItem(at:1)
+            desktop.selectProfile()
+            precondition(desktop.dialogue && desktop.confirm.isHidden)
+            desktop.profile.selectItem(at:2)
             desktop.selectProfile()
             precondition(!desktop.confirm.isHidden && desktop.pin.isHidden)
         }

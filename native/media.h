@@ -30,7 +30,7 @@ struct Encoders {
     }
 
     Tensor audio(const std::vector<int16_t>& pcm, int window_blocks=1) {
-        TORCH_CHECK(pcm.size()==1600 && window_blocks>=1 && window_blocks<=5);
+        TORCH_CHECK(pcm.size()==1600 && window_blocks>=1 && window_blocks<=10);
         auto samples = at::from_blob(const_cast<int16_t*>(pcm.data()),{1600},at::kShort).to(at::kFloat)/32768;
         history = at::cat({history,samples});
         // First chunk has 135 ms left padding + signal, aligned down to 130 ms.

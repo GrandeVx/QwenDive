@@ -2,13 +2,14 @@
 #include <ATen/Parallel.h>
 
 int main(int argc, char** argv) try {
-    const bool dialogue = argc==2 && std::string(argv[1])=="--sync-dialogue";
+    const bool second = argc==2 && std::string(argv[1])=="--sync-dialogue-1s";
+    const bool dialogue = second || (argc==2 && std::string(argv[1])=="--sync-dialogue");
     const bool sync_media = dialogue || (argc==2 && std::string(argv[1])=="--sync-media");
-    unsigned window = sync_media ? 5 : 1;
+    unsigned window = second ? 10 : sync_media ? 5 : 1;
     if (!sync_media && argc!=1) {
         TORCH_CHECK(argc==3 && std::string(argv[1])=="--audio-window" &&
                     std::string(argv[2]).size()==1 && argv[2][0]>='1' && argv[2][0]<='5',
-                    "Expected --audio-window 1..5, --sync-media or --sync-dialogue");
+                    "Expected --audio-window 1..5, --sync-media, --sync-dialogue or --sync-dialogue-1s");
         window = argv[2][0]-'0';
     }
     at::InferenceMode guard;

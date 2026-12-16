@@ -6,7 +6,9 @@ source realtime/host.sh
 mode=${1:-}
 if [[ -z "$mode" ]]; then
     printf '\nQwenDive  /  Experimental realtime inference\n\n'
+    printf 'S  Synchronized session · conversation or approved Mac control (GB10)\n'
     printf '1  Offline Studio · interactive replay, no hardware or permissions\n'
+    printf '\nOther experiments and checks\n'
     printf '2  Live Studio · microphone and the fictional page only\n'
     printf '3  Desktop · microphone and one display, observation only\n'
     printf '4  Check installation · no recording\n'
@@ -15,12 +17,13 @@ if [[ -z "$mode" ]]; then
     read -r -p "Select [1] " mode
 fi
 case "${mode:-1}" in
+    s|S|sync) export QWENDIVE_NATIVE=1 QWENDIVE_CONTROL=1 QWENDIVE_SYNC=1; mode=desktop ;;
     8|native-actions) export QWENDIVE_NATIVE=1 QWENDIVE_CONTROL=1; mode=desktop ;;
     6|native-studio) export QWENDIVE_NATIVE=1; mode=studio ;;
     7|native-desktop) export QWENDIVE_NATIVE=1; mode=desktop ;;
     1|offline) exec open fixtures/studio/index.html ;;
     2|studio|3|desktop|4|doctor|5|check) ;;
-    *) echo "Use offline, studio, desktop, native-studio, native-desktop, native-actions, doctor or check."; exit 2 ;;
+    *) echo "Use sync, offline, studio, desktop, native-studio, native-desktop, native-actions, doctor or check."; exit 2 ;;
 esac
 if [[ ! -x .venv/bin/python ]]; then
     echo "Run bash setup.sh mac in the project directory first."

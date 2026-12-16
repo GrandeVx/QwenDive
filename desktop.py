@@ -127,8 +127,8 @@ class Session:
         self.number = number
         # Both synchronized launchers use the same media protocol. The
         # conversation worker has a separate prompt and a captions-only client.
-        self.dialogue = profile == "dialogue"
-        if self.dialogue:
+        self.dialogue_ms = {"dialogue": 500, "dialogue-1s": 1000}.get(profile, 0)
+        if self.dialogue_ms:
             profile = "actions"
         self.observer = profile in OBSERVATION or profile == "live"
         self.retain = profile in OBSERVATION or profile == "actions"
@@ -328,7 +328,7 @@ class Session:
                 sync = reply.get("sync_media")
                 suppressed = stale or reply.get("revoked") or (sync and not revision)
                 update = {} if suppressed else turns.update(reply)
-                if self.dialogue:
+                if self.dialogue_ms:
                     update = {k: v for k, v in update.items() if k == "caption"}
                 if ("point" in update or "action" in update) and (reply["committed_frame"] != link.frame
                                           or not self.frame or hashlib.sha256(self.frame).digest() != link.previous):
@@ -350,7 +350,8 @@ class Session:
                     stats.update(point_sent="point" in update, point_rejected="point_missing" in update,
                                  overlays_shown=self.shown)
                 if sync and not stale:
-                    stats["dialogue"] = self.dialogue
+                    stats["dialogue"] = bool(self.dialogue_ms)
+                    stats["decision_ms"] = self.dialogue_ms or 500
                     stats["feedback"] = feedback.update(reply, bool(update)) if revision else "idle"
                 print(json.dumps(stats), flush=True)
                 self.send(id=self.number, epoch=epoch, **stats, **update)
@@ -359,7 +360,7 @@ class Session:
 
     def run(self):
         try:
-            with connect(self.opened, dialogue=self.dialogue) as link:
+            with connect(self.opened, dialogue_ms=self.dialogue_ms) as link:
                 if self.done.is_set():
                     return
                 link.start(self.profile, adaptive=self.adaptive)

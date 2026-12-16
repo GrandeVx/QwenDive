@@ -92,7 +92,7 @@ struct Session {
         retain(mode>=2), autonomous(mode==3 || mode==4 || mode==6),
         responsive(mode==5), actions(mode==6), sync_media(sync && actions),
         dialogue(sync_media && wait_for_voice),
-        period(mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
+        period(dialogue ? window : mode==4 ? 2 : 5), audio_window(actions ? window : 1) {
         enc.reset();
         llm.reset(mode);
         c10::cuda::getCurrentCUDAStream().synchronize();
@@ -133,9 +133,9 @@ struct Session {
         if (submitted && !retain) ++dropped;
         latest = std::make_shared<Picture>(Picture{id,false,std::make_shared<std::string>(std::move(bytes))});
         if (retain) {
-            // At 5 Hz up to three distinct images can arrive during 500 ms.
+            // Keep up to five changes per second or three per half second.
             // Bound bursts even if a sender ignores the requested cadence.
-            if (changes.size()==3) {
+            if (changes.size()==(period==10 ? 5 : 3)) {
                 if (auto it = std::find(pinned.begin(), pinned.end(), changes.front()); it!=pinned.end())
                     pinned.erase(it);
                 changes.erase(changes.begin());
@@ -165,7 +165,10 @@ struct Session {
         input.close = input.seq%period==0 || input.release;
         if (input.close) {
             if (retain) {
-                changes.swap(input.screens);
+                // Keep the visual encoder live. The 1 s conversation format
+                // pairs ten speech tokens with just the most recent image.
+                if (period==10) changes.clear();
+                else changes.swap(input.screens);
                 if (input.screens.empty()) input.screens.push_back(latest);
             } else if (!voice.active && voice.voiced>=10 && detailed!=voice.revision) {
                 input.picture = std::make_shared<Picture>(Picture{latest->id,true,latest->bytes});

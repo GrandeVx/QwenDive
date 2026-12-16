@@ -6,9 +6,9 @@ mounts=()
 case "$profile" in
     revision) args=(--audio-window 5) ;;
     sync) args=(--sync-media) ;;
-    dialogue)
-        args=(--sync-dialogue)
-        mounts=(-v "$HOME/qwendive-native/dialogue/prompt:/engine/actions:ro")
+    dialogue|dialogue-1s)
+        args=("--sync-$profile")
+        mounts=(-v "$HOME/qwendive-native/$profile/prompt:/engine/actions:ro")
         ;;
     *) exit 2 ;;
 esac

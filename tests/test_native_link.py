@@ -171,7 +171,7 @@ class NativeProtocol(unittest.TestCase):
                        held=False, listen=False, audio_tokens=1, image_tokens=64, prefill_ms=0,
                        decode_ms=0, sync_media=True, phase="idle", voice=False))
 
-        for mode in ("actions", "dialogue"):
+        for mode in ("actions", "dialogue", "dialogue-1s"):
             send = Mock()
             session = Session(1, send, mode)
             session.frame = b"image"
@@ -181,6 +181,7 @@ class NativeProtocol(unittest.TestCase):
             self.assertFalse(session.fault)
             rows = [call.kwargs for call in send.call_args_list]
             self.assertEqual(len(rows), 8)
+            self.assertEqual(rows[1]["decision_ms"], 1000 if mode == "dialogue-1s" else 500)
             self.assertEqual([r["caption"] for r in rows if "caption" in r], ["Hello"])
             self.assertNotIn("proposal", rows[1])
             if mode == "actions":

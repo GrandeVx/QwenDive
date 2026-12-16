@@ -65,7 +65,7 @@ def export_speech(model, out, bins=80):
     heads = speech.heads
     width = model.apm.config.d_model//heads
     past = torch.zeros(2*n, 1, heads, 25, width, device="cuda", dtype=torch.bfloat16)
-    mel = torch.randn(1, bins, 54, dtype=torch.bfloat16, device="cuda")
+    mel = torch.randn(1, bins, 104, dtype=torch.bfloat16, device="cuda")
     example = (mel[:, :, :14].contiguous(), torch.arange(5, device="cuda"), past)
     # Freezing changes BF16 results for 20- and 25-position windows on GB10.
     # The checkpoint directory name contains hyphens, which LibTorch rejects
@@ -82,7 +82,7 @@ def export_speech(model, out, bins=80):
     trace = torch.jit.load(str(out/"speech.pt"))
     # Match the native worker, which disables JIT graph specialization.
     with torch.jit.optimized_execution(False):
-        for count in range(1, 6):
+        for count in range(1, 11):
             for offset in (0, 25):
                 x = mel[:, :, :10*count+(4 if offset else 2)].contiguous()
                 pos = torch.arange(offset, offset+5*count, device="cuda")

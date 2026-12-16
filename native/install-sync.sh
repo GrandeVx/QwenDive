@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source realtime/host.sh
 profile=${1:-sync}
-case "$profile" in sync|dialogue) ;; *) exit 2 ;; esac
+case "$profile" in sync|dialogue|dialogue-1s) ;; *) exit 2 ;; esac
 ssh_spark() { ssh -T -oBatchMode=yes -- "$OMNI_HOST" "$@"; }
 dir=$(ssh_spark 'umask 077; mktemp -d /tmp/qd-sync.XXXXXXXX')
 [[ "$dir" =~ ^/tmp/qd-sync\.[A-Za-z0-9]{8}$ ]]

@@ -44,5 +44,22 @@ class SyncTests(unittest.TestCase):
                 patch("realtime.link.subprocess.Popen") as popen, patch("realtime.link.NativeLink"):
             with connect():
                 self.assertEqual(popen.call_args.args[0][-1], "bash qwendive-native/sync/run.sh")
-            with connect(dialogue=True):
+            with connect(dialogue_ms=500):
                 self.assertEqual(popen.call_args.args[0][-1], "bash qwendive-native/dialogue/run.sh")
+            with connect(dialogue_ms=1000):
+                self.assertEqual(popen.call_args.args[0][-1], "bash qwendive-native/dialogue-1s/run.sh")
+
+    def test_second_combines_ten_revision_hops_with_latest_frame(self):
+        rows = [dict(self.rows()[0], seq=i, audio_window_blocks=i, unit_closed=False,
+                     context_tokens=8, arrival_ms=100*i+150) for i in range(1, 11)]
+        rows[-1].update(unit_closed=True, observed_frames=[7], context_tokens=90)
+        result = summarize(rows, True, 10)
+        self.assertEqual(result["decisions"], 1)
+        self.assertEqual(result["output"], {1: "word"})
+        for key, value in (("audio_window_blocks", 5), ("observed_frames", [6, 7]),
+                           ("context_tokens", 89), ("ahead_ms", 99)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                summarize(rows[:-1]+[dict(rows[-1], **{key: value})], True, 10)
+        rows[4]["unit_closed"] = True
+        with self.assertRaises(ValueError):
+            summarize(rows, True, 10)
