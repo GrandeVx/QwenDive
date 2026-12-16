@@ -1,0 +1,38 @@
+{"step": 1, "emitted_listen": false, "text": "Search for 'Ocean Studio'", "end": false, "tokens": 8, "phase": "answer", "listen": 15.75, "speak": 16.0, "top": 151706}
+{"step": 2, "emitted_listen": false, "text": " in the search bar.", "end": false, "tokens": 7, "phase": "answer", "listen": 13.8125, "speak": 16.875, "top": 151706}
+{"step": 3, "emitted_listen": false, "text": "", "end": true, "tokens": 3, "phase": "idle", "listen": 10.0625, "speak": 12.875, "top": 151706}
+{"step": 4, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 10.0625, "speak": 8.9375, "top": 151705}
+{"step": 5, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 14.25, "speak": 12.0, "top": 151705}
+{"step": 6, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 13.8125, "speak": 12.625, "top": 151705}
+{"step": 7, "emitted_listen": false, "text": "742", "end": false, "tokens": 5, "phase": "answer", "listen": 16.75, "speak": 17.25, "top": 151706}
+{"step": 8, "emitted_listen": false, "text": " subscribers.", "end": false, "tokens": 4, "phase": "answer", "listen": 7.0625, "speak": 10.25, "top": 151706}
+{"step": 9, "emitted_listen": false, "text": "", "end": true, "tokens": 3, "phase": "idle", "listen": 14.3125, "speak": 14.9375, "top": 151706}
+{"step": 10, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 11.1875, "speak": 9.3125, "top": 151705}
+{"step": 11, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 16.0, "speak": 15.4375, "top": 151705}
+{"step": 12, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 15.0, "speak": 10.5625, "top": 151705}
+{"step": 13, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 18.625, "speak": 16.875, "top": 151705}
+{"step": 14, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 14.75, "speak": 11.9375, "top": 151705}
+{"step": 15, "emitted_listen": false, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.3125, "speak": 10.625, "top": 151718}
+{"step": 16, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 17.75, "speak": 16.375, "top": 151705}
+{"step": 17, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 15.5625, "speak": 12.0, "top": 151705}
+{"step": 18, "emitted_listen": false, "text": "The channel name is 'Ocean Studio'.", "end": false, "tokens": 10, "phase": "answer", "listen": 16.875, "speak": 18.0, "top": 151706}
+{"step": 19, "emitted_listen": false, "text": "", "end": true, "tokens": 3, "phase": "idle", "listen": 4.53125, "speak": 17.75, "top": 151706}
+{"step": 20, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 15.9375, "speak": 14.75, "top": 151705}
+{"step": 21, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 10.5625, "speak": 6.28125, "top": 151705}
+{"step": 22, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 13.1875, "speak": 10.375, "top": 151705}
+{"step": 23, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 13.5625, "speak": 12.0, "top": 151705}
+{"step": 24, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.3125, "speak": 8.8125, "top": 151705}
+{"step": 25, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.75, "speak": 10.0625, "top": 151705}
+{"step": 26, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.75, "speak": 9.625, "top": 151705}
+{"step": 27, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 14.4375, "speak": 14.125, "top": 151705}
+{"step": 28, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 13.625, "speak": 10.5, "top": 151705}
+{"step": 29, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "voice", "listen": 13.875, "speak": 10.9375, "top": 151705}
+{"step": 30, "emitted_listen": false, "text": "12 videos.", "end": false, "tokens": 6, "phase": "answer", "listen": 17.0, "speak": 18.0, "top": 151706}
+{"step": 31, "emitted_listen": false, "text": "", "end": true, "tokens": 3, "phase": "idle", "listen": 5.34375, "speak": 19.5, "top": 151706}
+{"step": 32, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 13.125, "speak": 7.40625, "top": 151705}
+{"step": 33, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 15.3125, "speak": 14.0, "top": 151705}
+{"step": 34, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 11.5, "speak": 7.03125, "top": 151705}
+{"step": 35, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 10.3125, "speak": 6.65625, "top": 151705}
+{"step": 36, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 11.1875, "speak": 7.34375, "top": 151705}
+{"step": 37, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.75, "speak": 9.625, "top": 151705}
+{"step": 38, "emitted_listen": true, "text": "", "end": false, "tokens": 1, "phase": "idle", "listen": 12.1875, "speak": 7.25, "top": 151705}

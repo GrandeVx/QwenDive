@@ -1,6 +1,6 @@
 # Provare QwenDive
 
-[README](../README.md) · [Installazione](setup.md) · [I 27 esperimenti](../results/README.md)
+[README](../README.md) · [Installazione](setup.md) · [I 28 esperimenti](../results/README.md)
 
 QwenDive nasce per costruire un **motore di inferenza audio-video in tempo reale** ispirato al [lavoro di OpenAI su Skydive](https://openai.com/index/meet-skydive/). L'obiettivo è dare a un unico modello accesso continuo a ciò che vedi e dici, anche mentre risponde o agisce. Il client Mac serve a misurare il comportamento del motore. Oggi usiamo Realtime-Venus-Omni sulla Spark, in vista di un modello a pesi aperti capace di colmare il divario con [GPT‑6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive).
 

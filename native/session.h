@@ -346,6 +346,11 @@ struct Session {
                 if (close && !forced) {
                     start = Clock::now();
                     ++decisions;
+#ifdef QD_TRACE_LOGITS
+                    // Isolated, serial replay only. Read before any decoder policy.
+                    std::cerr << b.seq << ' ' << logits[llm.listen].item<float>() << ' '
+                              << logits[llm.speak].item<float>() << ' ' << logits.argmax().item<int>() << std::endl;
+#endif
                     // Bias speech once per turn, after the acoustic release in responsive mode.
                     retry = !started && (b.release || (!responsive && !autonomous && decisions==4 && a.voiced>=10));
                     int cursor = llm.pos;

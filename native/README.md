@@ -20,6 +20,8 @@ The [installer](install.sh) refuses to overwrite an existing installation. It co
 
 ## Mac control
 
+[Diagnostic replay](../results/logits.md) compares raw listen and speak preferences with the original Venus decoder and separates them from actual text output.
+
 The [control launcher](../mac/native-actions.command) selects native profile 6 (`actions`) with a [dedicated prompt](actions.txt). The matching worker and tokenized `actions` file are both required. It shares the 500 ms autonomous scheduler, encodes speech every 100 ms and retains up to three changed images per unit. It does not use the adaptive speech bias, turn gate or repetition reset. Each decision allows up to 16 output tokens. After a model-selected action prefix, the decoder constrains the coordinate syntax. Audio and images keep arriving while the user reviews a proposal.
 
 Only complete, current proposals reach the Mac. The host checks frame identity, voice revision and session. The pink marker is a preview. The panel retains a single proposal for up to 12 seconds. A new voice onset, a different captured frame, a reset or stop cancels it. Even an unrelated animation can invalidate an action. Keep the display still and the panel away from the target. During control, the system cursor and QwenDive panels are excluded from the input. Check every target before approving. Changes between captures can still make a click land elsewhere.

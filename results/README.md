@@ -2,12 +2,13 @@
 
 [Project home](../README.md) · [Design review](../docs/design.md) · [Experiment commands](../EXPERIMENTS.md)
 
-These 27 reports cover the December 15–16, 2026 experiments. Start with [Studio](studio.md) for user-visible behavior and [Flow](flow.md) for the current scheduling design. The studies used different prompts, fixtures and timing boundaries. Read the protocol in each report before comparing numbers. The repository includes selected synthetic traces, annotations and aggregates. Private desktop and microphone sessions are excluded.
+These 28 reports cover the December 15–16, 2026 experiments. Start with [Studio](studio.md) for user-visible behavior and [Flow](flow.md) for the current scheduling design. The studies used different prompts, fixtures and timing boundaries. Read the protocol in each report before comparing numbers. The repository includes selected synthetic traces, annotations and aggregates. Private desktop and microphone sessions are excluded.
 
 ## Native audio and vision on Venus
 
 | Study | Main observation or question |
 |---|---|
+| [Listen and speak logits](logits.md) | Matched histories, encoder swaps and empty speech blocks in Mac control |
 | [Continuous observation](continuity.md) | Brief visual events, independent listen decisions, adaptive pauses and streamed text |
 | [Native runtime](runtime.md) | Mac-to-GB10 speech, moving screens, cache rollover, interruption, reset and Studio actions |
 | [CUDA C++ on GB10](native.md) | Single-token kernels, whole-model replays, numerical differences and paced screen changes |
